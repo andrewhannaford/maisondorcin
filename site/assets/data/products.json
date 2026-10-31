@@ -1,0 +1,1327 @@
+{
+ "_comment": "PLACEHOLDER DATA: every product, name and price here is SAMPLE content for design purposes. The owner must replace it. To use a real photo, set \"images\": [\"assets/img/products/my-photo.webp\", ...] on a product (2+ images enables the thumbnail strip); otherwise the generated gold-line art is used. Prices are USD. price = basePrice + sum(option.add) (bundle sets multiply by `multiplier`). Ratings/reviews were removed (they were invented). To show real reviews later: set showReviews:true in assets/js/config.js and add to a product \"rating\": 4.8 and \"reviews\": [{\"name\":\"Aisha, Brooklyn\",\"text\":\"...\",\"rating\":5}]; nothing review-related renders otherwise.",
+ "placeholder": true,
+ "currency": "USD",
+ "products": [
+  {
+   "id": "body-wave-lace-front-wig",
+   "name": "Body Wave Lace Front Wig",
+   "category": "wigs",
+   "texture": "body-wave",
+   "lace": "lace-front",
+   "laceLabel": "13x4 Transparent Lace Front",
+   "basePrice": 229,
+   "options": [
+    {
+     "id": "length",
+     "label": "Length",
+     "values": [
+      {
+       "label": "14\"",
+       "value": 14,
+       "add": 0
+      },
+      {
+       "label": "16\"",
+       "value": 16,
+       "add": 14
+      },
+      {
+       "label": "18\"",
+       "value": 18,
+       "add": 28
+      },
+      {
+       "label": "20\"",
+       "value": 20,
+       "add": 42
+      },
+      {
+       "label": "22\"",
+       "value": 22,
+       "add": 56
+      },
+      {
+       "label": "24\"",
+       "value": 24,
+       "add": 70
+      },
+      {
+       "label": "26\"",
+       "value": 26,
+       "add": 84
+      },
+      {
+       "label": "28\"",
+       "value": 28,
+       "add": 98
+      },
+      {
+       "label": "30\"",
+       "value": 30,
+       "add": 112
+      }
+     ]
+    },
+    {
+     "id": "density",
+     "label": "Density",
+     "values": [
+      {
+       "label": "150%",
+       "value": 150,
+       "add": 0
+      },
+      {
+       "label": "180%",
+       "value": 180,
+       "add": 45
+      },
+      {
+       "label": "200%",
+       "value": 200,
+       "add": 90
+      }
+     ]
+    }
+   ],
+   "lengths": [
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+   ],
+   "badge": "Best Seller",
+   "bestseller": true,
+   "description": "Soft, bouncy body waves with a natural hairline. A versatile everyday wig that styles beautifully.",
+   "details": [
+    "Human hair wig, pre-styled and ready to wear",
+    "Texture: Body Wave",
+    "Lace: 13x4 Transparent Lace Front"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "wig",
+    "texture": "body-wave"
+   },
+   "images": [],
+   "placeholder": true
+  },
+  {
+   "id": "deep-wave-hd-lace-wig",
+   "name": "Deep Wave HD Lace Closure Wig",
+   "category": "wigs",
+   "texture": "deep-wave",
+   "lace": "hd-lace",
+   "laceLabel": "5x5 HD Lace Closure",
+   "basePrice": 289,
+   "options": [
+    {
+     "id": "length",
+     "label": "Length",
+     "values": [
+      {
+       "label": "14\"",
+       "value": 14,
+       "add": 0
+      },
+      {
+       "label": "16\"",
+       "value": 16,
+       "add": 14
+      },
+      {
+       "label": "18\"",
+       "value": 18,
+       "add": 28
+      },
+      {
+       "label": "20\"",
+       "value": 20,
+       "add": 42
+      },
+      {
+       "label": "22\"",
+       "value": 22,
+       "add": 56
+      },
+      {
+       "label": "24\"",
+       "value": 24,
+       "add": 70
+      },
+      {
+       "label": "26\"",
+       "value": 26,
+       "add": 84
+      },
+      {
+       "label": "28\"",
+       "value": 28,
+       "add": 98
+      },
+      {
+       "label": "30\"",
+       "value": 30,
+       "add": 112
+      }
+     ]
+    },
+    {
+     "id": "density",
+     "label": "Density",
+     "values": [
+      {
+       "label": "150%",
+       "value": 150,
+       "add": 0
+      },
+      {
+       "label": "180%",
+       "value": 180,
+       "add": 45
+      },
+      {
+       "label": "200%",
+       "value": 200,
+       "add": 90
+      }
+     ]
+    }
+   ],
+   "lengths": [
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+   ],
+   "badge": "New",
+   "bestseller": true,
+   "description": "Defined, springy deep waves on a melt-into-skin HD lace closure.",
+   "details": [
+    "Human hair wig, pre-styled and ready to wear",
+    "Texture: Deep Wave",
+    "Lace: 5x5 HD Lace Closure"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "wig",
+    "texture": "deep-wave"
+   },
+   "images": [],
+   "placeholder": true
+  },
+  {
+   "id": "water-wave-glueless-wig",
+   "name": "Glueless Water Wave Wig",
+   "category": "wigs",
+   "texture": "water-wave",
+   "lace": "glueless",
+   "laceLabel": "Glueless, pre-cut lace",
+   "basePrice": 259,
+   "options": [
+    {
+     "id": "length",
+     "label": "Length",
+     "values": [
+      {
+       "label": "14\"",
+       "value": 14,
+       "add": 0
+      },
+      {
+       "label": "16\"",
+       "value": 16,
+       "add": 14
+      },
+      {
+       "label": "18\"",
+       "value": 18,
+       "add": 28
+      },
+      {
+       "label": "20\"",
+       "value": 20,
+       "add": 42
+      },
+      {
+       "label": "22\"",
+       "value": 22,
+       "add": 56
+      },
+      {
+       "label": "24\"",
+       "value": 24,
+       "add": 70
+      },
+      {
+       "label": "26\"",
+       "value": 26,
+       "add": 84
+      },
+      {
+       "label": "28\"",
+       "value": 28,
+       "add": 98
+      },
+      {
+       "label": "30\"",
+       "value": 30,
+       "add": 112
+      }
+     ]
+    },
+    {
+     "id": "density",
+     "label": "Density",
+     "values": [
+      {
+       "label": "150%",
+       "value": 150,
+       "add": 0
+      },
+      {
+       "label": "180%",
+       "value": 180,
+       "add": 45
+      },
+      {
+       "label": "200%",
+       "value": 200,
+       "add": 90
+      }
+     ]
+    }
+   ],
+   "lengths": [
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+   ],
+   "badge": "Glueless",
+   "bestseller": true,
+   "description": "Wet-look water waves with a glueless cap: put it on and go, no adhesive needed.",
+   "details": [
+    "Human hair wig, pre-styled and ready to wear",
+    "Texture: Water Wave",
+    "Lace: Glueless, pre-cut lace"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "wig",
+    "texture": "water-wave"
+   },
+   "images": [],
+   "placeholder": true
+  },
+  {
+   "id": "straight-hd-lace-front-wig",
+   "name": "Straight HD Lace Front Wig",
+   "category": "wigs",
+   "texture": "straight",
+   "lace": "hd-lace",
+   "laceLabel": "13x4 HD Lace Front",
+   "basePrice": 269,
+   "options": [
+    {
+     "id": "length",
+     "label": "Length",
+     "values": [
+      {
+       "label": "14\"",
+       "value": 14,
+       "add": 0
+      },
+      {
+       "label": "16\"",
+       "value": 16,
+       "add": 14
+      },
+      {
+       "label": "18\"",
+       "value": 18,
+       "add": 28
+      },
+      {
+       "label": "20\"",
+       "value": 20,
+       "add": 42
+      },
+      {
+       "label": "22\"",
+       "value": 22,
+       "add": 56
+      },
+      {
+       "label": "24\"",
+       "value": 24,
+       "add": 70
+      },
+      {
+       "label": "26\"",
+       "value": 26,
+       "add": 84
+      },
+      {
+       "label": "28\"",
+       "value": 28,
+       "add": 98
+      },
+      {
+       "label": "30\"",
+       "value": 30,
+       "add": 112
+      }
+     ]
+    },
+    {
+     "id": "density",
+     "label": "Density",
+     "values": [
+      {
+       "label": "150%",
+       "value": 150,
+       "add": 0
+      },
+      {
+       "label": "180%",
+       "value": 180,
+       "add": 45
+      },
+      {
+       "label": "200%",
+       "value": 200,
+       "add": 90
+      }
+     ]
+    }
+   ],
+   "lengths": [
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+   ],
+   "badge": null,
+   "bestseller": false,
+   "description": "Sleek, silky straight hair with an invisible HD lace front.",
+   "details": [
+    "Human hair wig, pre-styled and ready to wear",
+    "Texture: Straight",
+    "Lace: 13x4 HD Lace Front"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "wig",
+    "texture": "straight"
+   },
+   "images": [],
+   "placeholder": true
+  },
+  {
+   "id": "loose-wave-glueless-wig",
+   "name": "Loose Wave Glueless Wig",
+   "category": "wigs",
+   "texture": "loose-wave",
+   "lace": "glueless",
+   "laceLabel": "Glueless, pre-cut lace",
+   "basePrice": 249,
+   "options": [
+    {
+     "id": "length",
+     "label": "Length",
+     "values": [
+      {
+       "label": "14\"",
+       "value": 14,
+       "add": 0
+      },
+      {
+       "label": "16\"",
+       "value": 16,
+       "add": 14
+      },
+      {
+       "label": "18\"",
+       "value": 18,
+       "add": 28
+      },
+      {
+       "label": "20\"",
+       "value": 20,
+       "add": 42
+      },
+      {
+       "label": "22\"",
+       "value": 22,
+       "add": 56
+      },
+      {
+       "label": "24\"",
+       "value": 24,
+       "add": 70
+      },
+      {
+       "label": "26\"",
+       "value": 26,
+       "add": 84
+      },
+      {
+       "label": "28\"",
+       "value": 28,
+       "add": 98
+      },
+      {
+       "label": "30\"",
+       "value": 30,
+       "add": 112
+      }
+     ]
+    },
+    {
+     "id": "density",
+     "label": "Density",
+     "values": [
+      {
+       "label": "150%",
+       "value": 150,
+       "add": 0
+      },
+      {
+       "label": "180%",
+       "value": 180,
+       "add": 45
+      },
+      {
+       "label": "200%",
+       "value": 200,
+       "add": 90
+      }
+     ]
+    }
+   ],
+   "lengths": [
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+   ],
+   "badge": "Glueless",
+   "bestseller": false,
+   "description": "Relaxed, flowing loose waves in an easy glueless cap.",
+   "details": [
+    "Human hair wig, pre-styled and ready to wear",
+    "Texture: Loose Wave",
+    "Lace: Glueless, pre-cut lace"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "wig",
+    "texture": "loose-wave"
+   },
+   "images": [],
+   "placeholder": true
+  },
+  {
+   "id": "kinky-curly-lace-front-wig",
+   "name": "Kinky Curly Lace Front Wig",
+   "category": "wigs",
+   "texture": "kinky-curly",
+   "lace": "lace-front",
+   "laceLabel": "13x4 Transparent Lace Front",
+   "basePrice": 239,
+   "options": [
+    {
+     "id": "length",
+     "label": "Length",
+     "values": [
+      {
+       "label": "14\"",
+       "value": 14,
+       "add": 0
+      },
+      {
+       "label": "16\"",
+       "value": 16,
+       "add": 14
+      },
+      {
+       "label": "18\"",
+       "value": 18,
+       "add": 28
+      },
+      {
+       "label": "20\"",
+       "value": 20,
+       "add": 42
+      },
+      {
+       "label": "22\"",
+       "value": 22,
+       "add": 56
+      },
+      {
+       "label": "24\"",
+       "value": 24,
+       "add": 70
+      },
+      {
+       "label": "26\"",
+       "value": 26,
+       "add": 84
+      },
+      {
+       "label": "28\"",
+       "value": 28,
+       "add": 98
+      },
+      {
+       "label": "30\"",
+       "value": 30,
+       "add": 112
+      }
+     ]
+    },
+    {
+     "id": "density",
+     "label": "Density",
+     "values": [
+      {
+       "label": "150%",
+       "value": 150,
+       "add": 0
+      },
+      {
+       "label": "180%",
+       "value": 180,
+       "add": 45
+      },
+      {
+       "label": "200%",
+       "value": 200,
+       "add": 90
+      }
+     ]
+    }
+   ],
+   "lengths": [
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+   ],
+   "badge": null,
+   "bestseller": true,
+   "description": "Full, textured kinky curls that blend with natural hair for a lived-in look.",
+   "details": [
+    "Human hair wig, pre-styled and ready to wear",
+    "Texture: Kinky Curly",
+    "Lace: 13x4 Transparent Lace Front"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "wig",
+    "texture": "kinky-curly"
+   },
+   "images": [],
+   "placeholder": true
+  },
+  {
+   "id": "kinky-straight-lace-wig",
+   "name": "Kinky Straight Lace Front Wig",
+   "category": "wigs",
+   "texture": "kinky-straight",
+   "lace": "lace-front",
+   "laceLabel": "13x4 Transparent Lace Front",
+   "basePrice": 239,
+   "options": [
+    {
+     "id": "length",
+     "label": "Length",
+     "values": [
+      {
+       "label": "14\"",
+       "value": 14,
+       "add": 0
+      },
+      {
+       "label": "16\"",
+       "value": 16,
+       "add": 14
+      },
+      {
+       "label": "18\"",
+       "value": 18,
+       "add": 28
+      },
+      {
+       "label": "20\"",
+       "value": 20,
+       "add": 42
+      },
+      {
+       "label": "22\"",
+       "value": 22,
+       "add": 56
+      },
+      {
+       "label": "24\"",
+       "value": 24,
+       "add": 70
+      },
+      {
+       "label": "26\"",
+       "value": 26,
+       "add": 84
+      },
+      {
+       "label": "28\"",
+       "value": 28,
+       "add": 98
+      },
+      {
+       "label": "30\"",
+       "value": 30,
+       "add": 112
+      }
+     ]
+    },
+    {
+     "id": "density",
+     "label": "Density",
+     "values": [
+      {
+       "label": "150%",
+       "value": 150,
+       "add": 0
+      },
+      {
+       "label": "180%",
+       "value": 180,
+       "add": 45
+      },
+      {
+       "label": "200%",
+       "value": 200,
+       "add": 90
+      }
+     ]
+    }
+   ],
+   "lengths": [
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+   ],
+   "badge": "New",
+   "bestseller": false,
+   "description": "A blown-out, kinky straight texture with body and movement.",
+   "details": [
+    "Human hair wig, pre-styled and ready to wear",
+    "Texture: Kinky Straight",
+    "Lace: 13x4 Transparent Lace Front"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "wig",
+    "texture": "kinky-straight"
+   },
+   "images": [],
+   "placeholder": true
+  },
+  {
+   "id": "body-wave-bundles",
+   "name": "Body Wave Bundles",
+   "category": "bundles",
+   "texture": "body-wave",
+   "lace": "none",
+   "laceLabel": "Bundles (no lace)",
+   "basePrice": 72,
+   "options": [
+    {
+     "id": "length",
+     "label": "Length",
+     "values": [
+      {
+       "label": "12\"",
+       "value": 12,
+       "add": 0
+      },
+      {
+       "label": "14\"",
+       "value": 14,
+       "add": 9
+      },
+      {
+       "label": "16\"",
+       "value": 16,
+       "add": 18
+      },
+      {
+       "label": "18\"",
+       "value": 18,
+       "add": 27
+      },
+      {
+       "label": "20\"",
+       "value": 20,
+       "add": 36
+      },
+      {
+       "label": "22\"",
+       "value": 22,
+       "add": 45
+      },
+      {
+       "label": "24\"",
+       "value": 24,
+       "add": 54
+      },
+      {
+       "label": "26\"",
+       "value": 26,
+       "add": 63
+      },
+      {
+       "label": "28\"",
+       "value": 28,
+       "add": 72
+      },
+      {
+       "label": "30\"",
+       "value": 30,
+       "add": 81
+      }
+     ]
+    },
+    {
+     "id": "bundles",
+     "label": "Bundle set",
+     "values": [
+      {
+       "label": "1 bundle",
+       "value": 1,
+       "add": 0
+      },
+      {
+       "label": "3 bundles",
+       "value": 3,
+       "add": 0,
+       "multiplier": 3
+      },
+      {
+       "label": "3 bundles + closure",
+       "value": 4,
+       "add": 0,
+       "multiplier": 3,
+       "plus": 75
+      }
+     ]
+    }
+   ],
+   "lengths": [
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+   ],
+   "badge": "Best Seller",
+   "bestseller": true,
+   "description": "Full, soft body wave bundles. Mix lengths for a natural, tapered look.",
+   "details": [
+    "Human hair, sold per bundle or as a set",
+    "Wefted for sewing in or making custom units",
+    "Texture: Body Wave",
+    "Per-bundle price shown; sets are priced automatically"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "bundle",
+    "texture": "body-wave"
+   },
+   "images": [],
+   "placeholder": true
+  },
+  {
+   "id": "straight-bundles",
+   "name": "Straight Bundles",
+   "category": "bundles",
+   "texture": "straight",
+   "lace": "none",
+   "laceLabel": "Bundles (no lace)",
+   "basePrice": 68,
+   "options": [
+    {
+     "id": "length",
+     "label": "Length",
+     "values": [
+      {
+       "label": "12\"",
+       "value": 12,
+       "add": 0
+      },
+      {
+       "label": "14\"",
+       "value": 14,
+       "add": 9
+      },
+      {
+       "label": "16\"",
+       "value": 16,
+       "add": 18
+      },
+      {
+       "label": "18\"",
+       "value": 18,
+       "add": 27
+      },
+      {
+       "label": "20\"",
+       "value": 20,
+       "add": 36
+      },
+      {
+       "label": "22\"",
+       "value": 22,
+       "add": 45
+      },
+      {
+       "label": "24\"",
+       "value": 24,
+       "add": 54
+      },
+      {
+       "label": "26\"",
+       "value": 26,
+       "add": 63
+      },
+      {
+       "label": "28\"",
+       "value": 28,
+       "add": 72
+      },
+      {
+       "label": "30\"",
+       "value": 30,
+       "add": 81
+      }
+     ]
+    },
+    {
+     "id": "bundles",
+     "label": "Bundle set",
+     "values": [
+      {
+       "label": "1 bundle",
+       "value": 1,
+       "add": 0
+      },
+      {
+       "label": "3 bundles",
+       "value": 3,
+       "add": 0,
+       "multiplier": 3
+      },
+      {
+       "label": "3 bundles + closure",
+       "value": 4,
+       "add": 0,
+       "multiplier": 3,
+       "plus": 75
+      }
+     ]
+    }
+   ],
+   "lengths": [
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+   ],
+   "badge": null,
+   "bestseller": false,
+   "description": "Silky straight bundles that hold a press or a curl.",
+   "details": [
+    "Human hair, sold per bundle or as a set",
+    "Wefted for sewing in or making custom units",
+    "Texture: Straight",
+    "Per-bundle price shown; sets are priced automatically"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "bundle",
+    "texture": "straight"
+   },
+   "images": [],
+   "placeholder": true
+  },
+  {
+   "id": "hd-closure-body-wave",
+   "name": "5x5 HD Lace Closure, Body Wave",
+   "category": "closures",
+   "texture": "body-wave",
+   "lace": "hd-lace",
+   "laceLabel": "5x5 HD Lace Closure",
+   "basePrice": 95,
+   "options": [
+    {
+     "id": "length",
+     "label": "Length",
+     "values": [
+      {
+       "label": "12\"",
+       "value": 12,
+       "add": 0
+      },
+      {
+       "label": "14\"",
+       "value": 14,
+       "add": 8
+      },
+      {
+       "label": "16\"",
+       "value": 16,
+       "add": 16
+      },
+      {
+       "label": "18\"",
+       "value": 18,
+       "add": 24
+      },
+      {
+       "label": "20\"",
+       "value": 20,
+       "add": 32
+      },
+      {
+       "label": "22\"",
+       "value": 22,
+       "add": 40
+      },
+      {
+       "label": "24\"",
+       "value": 24,
+       "add": 48
+      }
+     ]
+    },
+    {
+     "id": "part",
+     "label": "Part",
+     "values": [
+      {
+       "label": "Free part",
+       "value": "free",
+       "add": 0
+      },
+      {
+       "label": "Middle part",
+       "value": "middle",
+       "add": 0
+      },
+      {
+       "label": "Side part",
+       "value": "side",
+       "add": 0
+      }
+     ]
+    }
+   ],
+   "lengths": [
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+   ],
+   "badge": null,
+   "bestseller": false,
+   "description": "A thin, near-invisible HD closure that finishes a bundle install seamlessly.",
+   "details": [
+    "Lace: 5x5 HD Lace Closure",
+    "Human hair, hand-tied on lace",
+    "Texture: Body Wave",
+    "Pairs with matching bundles"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "closure",
+    "texture": "body-wave"
+   },
+   "images": [],
+   "placeholder": true
+  },
+  {
+   "id": "hd-frontal-deep-wave",
+   "name": "13x4 HD Lace Frontal, Deep Wave",
+   "category": "closures",
+   "texture": "deep-wave",
+   "lace": "hd-lace",
+   "laceLabel": "13x4 HD Lace Frontal",
+   "basePrice": 125,
+   "options": [
+    {
+     "id": "length",
+     "label": "Length",
+     "values": [
+      {
+       "label": "12\"",
+       "value": 12,
+       "add": 0
+      },
+      {
+       "label": "14\"",
+       "value": 14,
+       "add": 8
+      },
+      {
+       "label": "16\"",
+       "value": 16,
+       "add": 16
+      },
+      {
+       "label": "18\"",
+       "value": 18,
+       "add": 24
+      },
+      {
+       "label": "20\"",
+       "value": 20,
+       "add": 32
+      },
+      {
+       "label": "22\"",
+       "value": 22,
+       "add": 40
+      },
+      {
+       "label": "24\"",
+       "value": 24,
+       "add": 48
+      }
+     ]
+    },
+    {
+     "id": "part",
+     "label": "Part",
+     "values": [
+      {
+       "label": "Free part",
+       "value": "free",
+       "add": 0
+      },
+      {
+       "label": "Middle part",
+       "value": "middle",
+       "add": 0
+      },
+      {
+       "label": "Side part",
+       "value": "side",
+       "add": 0
+      }
+     ]
+    }
+   ],
+   "lengths": [
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+   ],
+   "badge": "New",
+   "bestseller": false,
+   "description": "Ear-to-ear HD frontal for a fully versatile hairline and parting.",
+   "details": [
+    "Lace: 13x4 HD Lace Frontal",
+    "Human hair, hand-tied on lace",
+    "Texture: Deep Wave",
+    "Pairs with matching bundles"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "closure",
+    "texture": "deep-wave"
+   },
+   "images": [],
+   "placeholder": true
+  },
+  {
+   "id": "edge-control",
+   "name": "Edge Control",
+   "category": "beauty",
+   "texture": "none",
+   "lace": "none",
+   "laceLabel": "n/a",
+   "basePrice": 14,
+   "options": [
+    {
+     "id": "size",
+     "label": "Size",
+     "values": [
+      {
+       "label": "2 oz",
+       "value": "2oz",
+       "add": 0
+      },
+      {
+       "label": "4 oz",
+       "value": "4oz",
+       "add": 6
+      }
+     ]
+    }
+   ],
+   "lengths": [],
+   "badge": "Best Seller",
+   "bestseller": true,
+   "description": "A flexible-hold edge control for slick, smooth edges without flaking.",
+   "details": [
+    "Beauty and hair care essential"
+   ],
+   "care": "Patch test before first use. Store in a cool, dry place.",
+   "art": {
+    "kind": "jar",
+    "texture": "none"
+   },
+   "images": [],
+   "placeholder": true
+  },
+  {
+   "id": "hair-growth-oil",
+   "name": "Nourishing Hair Oil",
+   "category": "beauty",
+   "texture": "none",
+   "lace": "none",
+   "laceLabel": "n/a",
+   "basePrice": 22,
+   "options": [
+    {
+     "id": "size",
+     "label": "Size",
+     "values": [
+      {
+       "label": "2 oz",
+       "value": "2oz",
+       "add": 0
+      },
+      {
+       "label": "4 oz",
+       "value": "4oz",
+       "add": 10
+      }
+     ]
+    }
+   ],
+   "lengths": [],
+   "badge": null,
+   "bestseller": false,
+   "description": "A lightweight oil for scalp and strands, to add shine and softness.",
+   "details": [
+    "Beauty and hair care essential"
+   ],
+   "care": "Patch test before first use. Store in a cool, dry place.",
+   "art": {
+    "kind": "dropper",
+    "texture": "none"
+   },
+   "images": [],
+   "placeholder": true
+  },
+  {
+   "id": "moisture-shampoo",
+   "name": "Moisture Shampoo",
+   "category": "beauty",
+   "texture": "none",
+   "lace": "none",
+   "laceLabel": "n/a",
+   "basePrice": 19,
+   "options": [
+    {
+     "id": "size",
+     "label": "Size",
+     "values": [
+      {
+       "label": "8 oz",
+       "value": "8oz",
+       "add": 0
+      },
+      {
+       "label": "16 oz",
+       "value": "16oz",
+       "add": 11
+      }
+     ]
+    }
+   ],
+   "lengths": [],
+   "badge": null,
+   "bestseller": false,
+   "description": "A gentle cleansing shampoo for natural hair, wigs and bundles.",
+   "details": [
+    "Beauty and hair care essential"
+   ],
+   "care": "Patch test before first use. Store in a cool, dry place.",
+   "art": {
+    "kind": "pump",
+    "texture": "none"
+   },
+   "images": [],
+   "placeholder": true
+  }
+ ]
+}
