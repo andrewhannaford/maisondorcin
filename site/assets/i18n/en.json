@@ -1,0 +1,330 @@
+{
+  "_meta": {
+    "language": "English",
+    "note": "Source language. Every key used by the site must exist here; fr.json and ht.json fall back to these values when a key is missing."
+  },
+  "meta": {
+    "home": {
+      "title": "Maison Dorcin | Ti-Clémance, New York — Natural Hair • Beauty • Lifestyle",
+      "desc": "Human hair wigs, bundles, closures and beauty products. Retail and wholesale from New York and Haiti. Order on WhatsApp."
+    },
+    "shop": {
+      "title": "Shop | Maison Dorcin",
+      "desc": "Shop wigs, bundles, closures, frontals and beauty products by texture, length and lace type."
+    },
+    "product": {
+      "title": "Product | Maison Dorcin",
+      "desc": "Choose your length, density and lace, then order via WhatsApp."
+    },
+    "contact": {
+      "title": "Visit & Contact | Maison Dorcin",
+      "desc": "Maison Dorcin locations and WhatsApp numbers: New York, Hinche, Delmas 19 and St. Raphaël."
+    },
+    "nf": {
+      "title": "Page not found | Maison Dorcin",
+      "desc": "Page not found."
+    }
+  },
+  "brand": {
+    "tagline": "Natural Hair • Beauty • Lifestyle"
+  },
+  "a11y": {
+    "skip": "Skip to content"
+  },
+  "common": {
+    "loading": "Loading…",
+    "quantity": "Quantity",
+    "qty_dec": "Decrease quantity",
+    "qty_inc": "Increase quantity",
+    "close": "Close"
+  },
+  "err": {
+    "load_title": "Could not load products",
+    "load_text": "Could not load products. Check your connection and try again.",
+    "load_toast": "Could not load products. Please try again.",
+    "connection": "Check your connection and try again.",
+    "retry": "Retry"
+  },
+  "announce": {
+    "region": "Announcements",
+    "prev": "Previous announcement",
+    "next": "Next announcement",
+    "items": [
+      "Natural Hair • Beauty • Lifestyle",
+      "Retail & wholesale. Order on WhatsApp",
+      "Serving New York and Haiti",
+      {
+        "t": "Cheve Natirèl ak Pwodwi Bote",
+        "lang": "ht"
+      }
+    ]
+  },
+  "hdr": {
+    "menu_open": "Open menu",
+    "menu_close": "Close menu",
+    "home_aria": "Maison Dorcin, Ti-Clémance, home",
+    "search": "Search",
+    "bag_open": "Open your order",
+    "bag_count_one": "Open your order, {n} item",
+    "bag_count_other": "Open your order, {n} items"
+  },
+  "lang": {
+    "label": "Language",
+    "current": "Language: {name}"
+  },
+  "nav": {
+    "shop": "Shop",
+    "wigs": "Wigs",
+    "bundles": "Bundles",
+    "closures": "Closures & Frontals",
+    "beauty": "Beauty",
+    "wholesale": "Wholesale",
+    "contact": "Visit & Contact",
+    "shop_all": "Shop all",
+    "by_texture": "Shop by texture",
+    "by_type": "Shop by type",
+    "main_aria": "Main",
+    "mobile_aria": "Mobile",
+    "shop_menu_aria": "Shop menu",
+    "menu": "Menu",
+    "chat": "Chat on WhatsApp"
+  },
+  "mega": {
+    "feat_text": "Soft, full waves with natural movement."
+  },
+  "tex": {
+    "straight": "Straight",
+    "body-wave": "Body Wave",
+    "deep-wave": "Deep Wave",
+    "loose-wave": "Loose Wave",
+    "water-wave": "Water Wave",
+    "kinky-curly": "Kinky Curly",
+    "kinky-straight": "Kinky Straight",
+    "art_alt": "{name} texture illustration"
+  },
+  "lace": {
+    "lace-front": "Lace Front",
+    "hd-lace": "HD Lace",
+    "glueless": "Glueless"
+  },
+  "cat": {
+    "wigs": "Wigs",
+    "bundles": "Bundles",
+    "closures": "Closures & Frontals",
+    "beauty": "Beauty Products"
+  },
+  "art": {
+    "suffix": "(illustration)"
+  },
+  "card": {
+    "quick": "Quick add",
+    "quick_aria": "Quick add {name}",
+    "from": "From",
+    "view_details": "View full details"
+  },
+  "stars": {
+    "aria": "Rated {r} out of 5"
+  },
+  "bag": {
+    "title": "Your order",
+    "close": "Close your order",
+    "steps_aria": "How ordering works",
+    "step1": "Add items",
+    "step2": "Send on WhatsApp",
+    "step3": "We confirm & you pay",
+    "subtotal": "Subtotal",
+    "nopay": "No online payment. We confirm availability and the final total first.",
+    "order_from": "Order from",
+    "send": "Send order on WhatsApp",
+    "wholesale": "Wholesale inquiry",
+    "empty_title": "Your order is empty",
+    "empty_text": "Choose your texture, length and lace, add it to your order, then send it on WhatsApp.",
+    "shop": "Shop all hair",
+    "qty_for": "Quantity for {name}",
+    "remove": "Remove"
+  },
+  "wa": {
+    "hello": "Hello Maison Dorcin!",
+    "order": {
+      "intro": "Hello Maison Dorcin! I would like to place an order:",
+      "line": "{n}. {name} ({opts}) x{qty} - {price}",
+      "subtotal": "Subtotal: {total}",
+      "location": "Preferred location: {loc}",
+      "outro": "Please confirm availability, the final total and how to pay. Thank you!"
+    },
+    "wholesale": "Hello Maison Dorcin! I'm interested in wholesale (An Gwo). Could you share wholesale pricing, minimum orders and availability? Thank you!",
+    "updates": "Hello Maison Dorcin! Please add me to your new arrivals updates.",
+    "ask": "Hello Maison Dorcin! I have a question about: {name} ({opts}).",
+    "contact_name": "My name is {name}."
+  },
+  "loc": {
+    "call": "Call",
+    "note_default": "Message us on WhatsApp to arrange a visit or pickup.",
+    "address": "22 Charlemagne Peralte, Hinche, Haiti",
+    "note": {
+      "new-york": "Main line",
+      "hinche": "22 Charlemagne Peralte, Hinche, Haiti",
+      "delmas": "Port-au-Prince",
+      "st-raphael": "Message us on WhatsApp to arrange a visit or pickup."
+    }
+  },
+  "foot": {
+    "eyebrow": "Stay in touch",
+    "title": "Get new arrivals on WhatsApp",
+    "text": "New arrivals and wholesale updates — on WhatsApp.",
+    "cta": "Get updates on WhatsApp",
+    "about": "{tagline}. Retail and wholesale hair, wigs and beauty products from New York and Haiti.",
+    "shop": "Shop",
+    "maison": "Maison",
+    "contact": "Contact"
+  },
+  "search": {
+    "label": "Search products",
+    "dialog": "Search",
+    "placeholder": "Search wigs, bundles, textures…",
+    "close": "Close search",
+    "beauty": "Beauty",
+    "from": "from",
+    "none": "No matches yet. Try \"body wave\" or \"glueless\"."
+  },
+  "home": {
+    "hero_eyebrow": "Ti-Clémance · New York",
+    "hero_h1": "Hair worth<br>wearing like <span class=\"gold-text nowrap\">a crown</span>",
+    "hero_lead": "Human hair wigs, bundles, closures and beauty essentials from New York and Haiti, for everyday wear and for your salon.",
+    "hero_cta1": "Shop Wigs",
+    "hero_cta2": "Wholesale inquiries",
+    "hero_rule": "Natural hair & beauty products",
+    "hero_alt": "Model with long, glossy black body-wave hair and a gold swoosh frame",
+    "hero_tag": "Natural Hair • Beauty • Lifestyle",
+    "trust_aria": "Why shop with us",
+    "trust1_t": "100% Human Hair",
+    "trust1_s": "Natural look and feel",
+    "trust2_t": "Wholesale & Retail",
+    "trust2_s": "An Gwo & An Detay",
+    "trust3_t": "Ships US & Haiti",
+    "trust3_s": "Confirmed on WhatsApp",
+    "trust4_t": "Order on WhatsApp",
+    "trust4_s": "Four locations to choose",
+    "tex_eyebrow": "Shop by texture",
+    "tex_title": "Find your wave",
+    "tile_shop": "Shop",
+    "tile_all_sub": "Natural hair & beauty",
+    "best_eyebrow": "Most loved",
+    "best_title": "Best sellers",
+    "best_error": "Best sellers could not load right now.",
+    "best_browse": "Browse the shop",
+    "best_refresh": "or refresh the page.",
+    "story_alt1": "Bright showroom with a wall of wigs on display and a reception desk",
+    "story_alt2": "Matte black Maison Dorcin shopping bag with gold foil logo",
+    "story_eyebrow": "Our story",
+    "story_title": "Ti-Clémance, from New York to Haiti",
+    "story_p1": "Maison Dorcin is a natural hair and beauty house with a home in New York and roots in Haiti. We bring together quality hair, care products and a warm, personal way of shopping.",
+    "story_p2": "Whether you are choosing your first wig or stocking a salon, we are here to help you find the right texture, length and finish, in person or over WhatsApp.",
+    "route1": "New York",
+    "route2": "Haiti",
+    "salon_eyebrow": "The salon",
+    "salon_title": "Visit us",
+    "salon_lead": "A calm, warm space to browse, try on and talk through your look with someone who knows hair.",
+    "salon_li1": "Try textures and lengths before you decide",
+    "salon_li2": "Beauty products and hair care, in person",
+    "salon_li3": "Four locations across New York and Haiti",
+    "salon_cta": "Find a location",
+    "salon_alt": "Warm, beige salon interior with arched backlit mirrors and cream chairs on gold bases",
+    "whole_eyebrow": "For salons & resellers",
+    "whole_title": "Wholesale & retail",
+    "whole_lead": "Stocking a salon or building your own hair business? Ask about wholesale bundles, closures, frontals and beauty products.",
+    "whole_li1": "Wholesale pricing and minimums shared on request",
+    "whole_li2": "Bundles, closures, frontals, wigs and beauty products",
+    "whole_li3": "Talk directly with our team on WhatsApp",
+    "whole_btn": "Wholesale · {loc}",
+    "whole_panel": "Wholesale & retail",
+    "visit_eyebrow": "Visit & contact",
+    "visit_title": "Four ways to reach us",
+    "visit_lead": "Message the location nearest you on WhatsApp, or call.",
+    "follow": "Follow along",
+    "reviews_eyebrow": "Kind words",
+    "reviews_title": "What customers say"
+  },
+  "shop": {
+    "eyebrow": "The collection",
+    "title_all": "Shop All",
+    "search": "Search",
+    "sub": "Wigs, bundles, closures, frontals and beauty products.",
+    "filters": "Filters",
+    "close_filters": "Close filters",
+    "products_aria": "Products",
+    "active_aria": "Active filters",
+    "g_category": "Product type",
+    "g_texture": "Texture",
+    "g_length": "Length",
+    "g_lace": "Lace type",
+    "sort": "Sort",
+    "sort_aria": "Sort products",
+    "sort_featured": "Featured",
+    "sort_best": "Best selling",
+    "sort_asc": "Price: low to high",
+    "sort_desc": "Price: high to low",
+    "sort_new": "Newest",
+    "of": "of {total}",
+    "unit_one": "product",
+    "unit_other": "products",
+    "show_one": "Show {n} result",
+    "show_other": "Show {n} results",
+    "remove_filter": "Remove filter {name}",
+    "clear_search": "Clear search",
+    "clear_all": "Clear all",
+    "clear_filters": "Clear all filters",
+    "empty_title": "No matches",
+    "empty_text": "Try removing a filter or two."
+  },
+  "pdp": {
+    "crumbs_aria": "Breadcrumb",
+    "crumb_home": "Home",
+    "crumb_shop": "Shop",
+    "nf_title": "Product not found",
+    "nf_text": "We could not find that item.",
+    "nf_doc": "Product not found | Maison Dorcin",
+    "nf_crumb": "Not found",
+    "err_title": "Could not load this product",
+    "beauty_suffix": "Beauty",
+    "images": "Product images",
+    "show_image": "Show image {n}",
+    "add": "Add to order",
+    "add_total": "Add to order · {total}",
+    "order_note": "Order on WhatsApp · we confirm availability, then you pay — no online payment",
+    "ask": "Ask about this on WhatsApp",
+    "perk_ship": "Ships to the US and Haiti, confirmed on WhatsApp",
+    "perk_whole": "Wholesale available (An Gwo)",
+    "details": "Details",
+    "care": "Care",
+    "shipping": "Shipping & pickup",
+    "shipping_text": "We ship within the US and to Haiti, and you can arrange pickup at any of our four locations. Timing and shipping costs are confirmed with you on WhatsApp before you pay.",
+    "reviews": "Reviews ({n})",
+    "rating": "{r} ({n} reviews)",
+    "related_eyebrow": "You may also love",
+    "related_title": "Complete the look"
+  },
+  "contact": {
+    "eyebrow": "Visit & contact",
+    "h1": "Find Maison Dorcin",
+    "sub": "Message us on WhatsApp or call the location nearest you. Natural Hair • Beauty • Lifestyle.",
+    "form_eyebrow": "Send a message",
+    "form_title": "Tell us what you need",
+    "form_lead": "This opens WhatsApp with your message ready to send. Nothing is stored on this website.",
+    "f_loc": "Location",
+    "f_name": "Your name",
+    "f_msg": "Message",
+    "f_ph": "Tell us what you are looking for",
+    "send": "Message on WhatsApp",
+    "addr_title": "Hinche address",
+    "addr_html": "22 Charlemagne Peralte<br>Hinche, Haiti",
+    "maps": "Open in Maps",
+    "follow": "Follow us",
+    "whole_card": "Wholesale & retail. Ask us about stocking your salon."
+  },
+  "nf": {
+    "eyebrow": "Page not found",
+    "text": "This page has wandered off. Let us help you find your way back.",
+    "home": "Back home"
+  }
+}

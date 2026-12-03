@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Shop | Maison Dorcin</title>
-<meta name="description" content="Shop wigs, bundles, closures, frontals and beauty products by texture, length and lace type.">
+<title data-i18n="meta.shop.title">Shop | Maison Dorcin</title>
+<meta name="description" content="Shop wigs, bundles, closures, frontals and beauty products by texture, length and lace type." data-i18n-attr="content:meta.shop.desc">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="canonical" href="https://maisondorcin.com/shop.html">
 <meta property="og:type" content="website">
@@ -20,36 +20,37 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="shop">
-<noscript><div class="noscript"><p><b>This shop needs JavaScript to browse and build an order.</b> You can still reach us directly:</p><ul><li>New York: <a href="https://wa.me/18627040412?text=Hello%20Maison%20Dorcin%21">WhatsApp</a> · <a href="tel:+18627040412">+1 862 704 0412</a></li><li>Hinche: <a href="https://wa.me/50940797914?text=Hello%20Maison%20Dorcin%21">WhatsApp</a> · <a href="tel:+50940797914">+509 40 79 7914</a></li></ul></div></noscript>
+<noscript><div class="noscript"><p lang="en"><b>This shop needs JavaScript to browse and build an order.</b> You can still reach us directly:</p><p lang="fr"><b>Cette boutique a besoin de JavaScript pour parcourir les produits et préparer une commande.</b> Vous pouvez tout de même nous joindre directement :</p><p lang="ht"><b>Boutik sa a bezwen JavaScript pou ou ka gade pwodwi epi prepare kòmand ou.</b> Ou ka toujou kontakte nou dirèkteman:</p><ul><li>New York: <a href="https://wa.me/18627040412?text=Hello%20Maison%20Dorcin%21">WhatsApp</a> · <a href="tel:+18627040412">+1 862 704 0412</a></li><li>Hinche: <a href="https://wa.me/50940797914?text=Hello%20Maison%20Dorcin%21">WhatsApp</a> · <a href="tel:+50940797914">+509 40 79 7914</a></li></ul></div></noscript>
 <div id="md-header"></div>
-<section class="phero phero--shop"><div class="wrap"><p class="eyebrow" style="color:var(--gold-text)">The collection</p><h1 id="shop-title">Shop All</h1><div class="orn"><i></i></div><p id="shop-sub">Wigs, bundles, closures, frontals and beauty products.</p></div></section>
+<section class="phero phero--shop"><div class="wrap"><p class="eyebrow" data-i18n="shop.eyebrow">The collection</p><h1 id="shop-title">Shop All</h1><div class="orn"><i></i></div><p id="shop-sub" data-i18n="shop.sub">Wigs, bundles, closures, frontals and beauty products.</p></div></section>
 <main id="main" class="wrap">
   <div class="shop">
-    <aside class="filters" id="filters" aria-label="Filters">
-      <div class="filters__head"><h2 class="drawer__title h-md">Filters</h2><button class="icon-btn" type="button" data-fclose aria-label="Close filters" style="color:var(--text)"></button></div>
+    <aside class="filters" id="filters" aria-label="Filters" data-i18n-attr="aria-label:shop.filters">
+      <div class="filters__head"><h2 class="drawer__title h-md" data-i18n="shop.filters">Filters</h2><button class="icon-btn" type="button" data-fclose aria-label="Close filters" data-i18n-attr="aria-label:shop.close_filters" style="color:var(--text)"></button></div>
       <div class="filters__scroll" id="fgroups"></div>
-      <div class="filters__foot"><button class="btn btn--line" type="button" data-clear>Clear all</button><button class="btn btn--dark" type="button" data-fclose id="show-n">Show results</button></div>
+      <div class="filters__foot"><button class="btn btn--line" type="button" data-clear data-i18n="shop.clear_all">Clear all</button><button class="btn btn--dark" type="button" data-fclose id="show-n">Show results</button></div>
     </aside>
-    <section aria-label="Products">
+    <section aria-label="Products" data-i18n-attr="aria-label:shop.products_aria">
       <div class="toolbar">
         <button class="btn btn--line btn--sm filter-btn" type="button" id="open-filters" data-drawer="filters" aria-controls="filters" aria-expanded="false"></button>
         <p class="toolbar__count" id="count" role="status" aria-live="polite"></p>
-        <label class="sort"><span>Sort</span><select id="sort" aria-label="Sort products"><option value="featured">Featured</option><option value="best">Best selling</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="new">Newest</option></select></label>
+        <label class="sort"><span data-i18n="shop.sort">Sort</span><select id="sort" aria-label="Sort products" data-i18n-attr="aria-label:shop.sort_aria"><option value="featured" data-i18n="shop.sort_featured">Featured</option><option value="best" data-i18n="shop.sort_best">Best selling</option><option value="price-asc" data-i18n="shop.sort_asc">Price: low to high</option><option value="price-desc" data-i18n="shop.sort_desc">Price: high to low</option><option value="new" data-i18n="shop.sort_new">Newest</option></select></label>
       </div>
-      <div class="active" id="active" aria-label="Active filters"></div>
+      <div class="active" id="active" aria-label="Active filters" data-i18n-attr="aria-label:shop.active_aria"></div>
       <div class="grid" id="grid"></div>
-      <div class="empty" id="empty" hidden><h3 class="h-md" style="margin-bottom:10px">No matches</h3><p class="note">Try removing a filter or two.</p><button class="btn btn--dark" type="button" data-clear>Clear all filters</button></div>
+      <div class="empty" id="empty" hidden><h3 class="h-md" style="margin-bottom:10px" data-i18n="shop.empty_title">No matches</h3><p class="note" data-i18n="shop.empty_text">Try removing a filter or two.</p><button class="btn btn--dark" type="button" data-clear data-i18n="shop.clear_filters">Clear all filters</button></div>
     </section>
   </div>
 </main>
 <div id="md-footer"></div>
-<script src="assets/js/config.js?v=3" defer></script>
-<script src="assets/js/art.js?v=3" defer></script>
-<script src="assets/js/app.js?v=3" defer></script>
-<script src="assets/js/shop.js?v=3" defer></script>
+<script src="assets/js/config.js?v=4" defer></script>
+<script src="assets/js/i18n.js?v=4" defer></script>
+<script src="assets/js/art.js?v=4" defer></script>
+<script src="assets/js/app.js?v=4" defer></script>
+<script src="assets/js/shop.js?v=4" defer></script>
 </body>
 </html>

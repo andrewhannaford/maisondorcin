@@ -1,0 +1,330 @@
+{
+  "_meta": {
+    "language": "Kreyòl ayisyen",
+    "reviewed": false,
+    "note": "Machine-drafted; needs native-speaker review"
+  },
+  "meta": {
+    "home": {
+      "title": "Maison Dorcin | Ti-Clémance, New York — Cheve Natirèl ak Pwodwi Bote",
+      "desc": "Perik cheve moun, bundles, closures ak pwodwi bote. Vant an detay ak an gwo soti New York ak Ayiti. Kòmande sou WhatsApp."
+    },
+    "shop": {
+      "title": "Achte | Maison Dorcin",
+      "desc": "Achte perik, bundles, closures, frontals ak pwodwi bote selon tekstir, longè ak kalite lace."
+    },
+    "product": {
+      "title": "Pwodwi | Maison Dorcin",
+      "desc": "Chwazi longè, dansite ak lace ou, epi kòmande sou WhatsApp."
+    },
+    "contact": {
+      "title": "Vizite ak Kontak | Maison Dorcin",
+      "desc": "Adrès ak nimewo WhatsApp Maison Dorcin: New York, Hinche, Delmas 19 ak St. Raphaël."
+    },
+    "nf": {
+      "title": "Paj la pa jwenn | Maison Dorcin",
+      "desc": "Paj la pa jwenn."
+    }
+  },
+  "brand": {
+    "tagline": "Cheve Natirèl ak Pwodwi Bote"
+  },
+  "a11y": {
+    "skip": "Ale nan kontni an"
+  },
+  "common": {
+    "loading": "Ap chaje…",
+    "quantity": "Kantite",
+    "qty_dec": "Diminye kantite a",
+    "qty_inc": "Ogmante kantite a",
+    "close": "Fèmen"
+  },
+  "err": {
+    "load_title": "Nou pa t ka chaje pwodwi yo",
+    "load_text": "Nou pa t ka chaje pwodwi yo. Tcheke koneksyon ou epi eseye ankò.",
+    "load_toast": "Nou pa t ka chaje pwodwi yo. Tanpri eseye ankò.",
+    "connection": "Tcheke koneksyon ou epi eseye ankò.",
+    "retry": "Eseye ankò"
+  },
+  "announce": {
+    "region": "Anons",
+    "prev": "Anons anvan an",
+    "next": "Anons apre a",
+    "items": [
+      {
+        "t": "Cheve Natirèl ak Pwodwi Bote",
+        "lang": "ht"
+      },
+      "An gwo ak an detay. Kòmande sou WhatsApp",
+      "Nou sèvi New York ak Ayiti"
+    ]
+  },
+  "hdr": {
+    "menu_open": "Louvri meni an",
+    "menu_close": "Fèmen meni an",
+    "home_aria": "Maison Dorcin, Ti-Clémance, paj dakèy",
+    "search": "Chèche",
+    "bag_open": "Louvri kòmand ou",
+    "bag_count_one": "Louvri kòmand ou, {n} atik",
+    "bag_count_other": "Louvri kòmand ou, {n} atik"
+  },
+  "lang": {
+    "label": "Lang",
+    "current": "Lang: {name}"
+  },
+  "nav": {
+    "shop": "Achte",
+    "wigs": "Perik",
+    "bundles": "Bundles",
+    "closures": "Closures ak Frontals",
+    "beauty": "Bote",
+    "wholesale": "An Gwo",
+    "contact": "Vizite ak Kontak",
+    "shop_all": "Wè tout",
+    "by_texture": "Achte selon tekstir",
+    "by_type": "Achte selon kalite",
+    "main_aria": "Prensipal",
+    "mobile_aria": "Mobil",
+    "shop_menu_aria": "Meni achte",
+    "menu": "Meni",
+    "chat": "Pale nou sou WhatsApp"
+  },
+  "mega": {
+    "feat_text": "Onn dou ki plen, ak mouvman natirèl."
+  },
+  "tex": {
+    "straight": "Dwat",
+    "body-wave": "Body Wave",
+    "deep-wave": "Deep Wave",
+    "loose-wave": "Loose Wave",
+    "water-wave": "Water Wave",
+    "kinky-curly": "Kinky Curly",
+    "kinky-straight": "Kinky Straight",
+    "art_alt": "Desen tekstir {name}"
+  },
+  "lace": {
+    "lace-front": "Lace Front",
+    "hd-lace": "HD Lace",
+    "glueless": "San lakòl"
+  },
+  "cat": {
+    "wigs": "Perik",
+    "bundles": "Bundles",
+    "closures": "Closures ak Frontals",
+    "beauty": "Pwodwi Bote"
+  },
+  "art": {
+    "suffix": "(desen)"
+  },
+  "card": {
+    "quick": "Ajoute rapid",
+    "quick_aria": "Ajoute rapid: {name}",
+    "from": "Apati de",
+    "view_details": "Gade tout detay yo"
+  },
+  "stars": {
+    "aria": "Nòt {r} sou 5"
+  },
+  "bag": {
+    "title": "Kòmand ou",
+    "close": "Fèmen kòmand ou",
+    "steps_aria": "Kijan pou kòmande",
+    "step1": "Ajoute atik yo",
+    "step2": "Voye sou WhatsApp",
+    "step3": "Nou konfime, ou peye",
+    "subtotal": "Sou-total",
+    "nopay": "Pa gen peman sou entènèt. Nou konfime disponiblite a ak total final la anvan.",
+    "order_from": "Kòmande nan",
+    "send": "Voye kòmand lan sou WhatsApp",
+    "wholesale": "Demann pou vant an gwo",
+    "empty_title": "Kòmand ou vid",
+    "empty_text": "Chwazi tekstir, longè ak lace ou, ajoute l nan kòmand ou, epi voye l sou WhatsApp.",
+    "shop": "Wè tout cheve yo",
+    "qty_for": "Kantite pou {name}",
+    "remove": "Retire"
+  },
+  "wa": {
+    "hello": "Bonjou Maison Dorcin!",
+    "order": {
+      "intro": "Bonjou Maison Dorcin! Mwen ta renmen pase yon kòmand:",
+      "line": "{n}. {name} ({opts}) x{qty} - {price}",
+      "subtotal": "Sou-total: {total}",
+      "location": "Kote mwen prefere: {loc}",
+      "outro": "Tanpri konfime disponiblite a, total final la ak kijan pou m peye. Mèsi!"
+    },
+    "wholesale": "Bonjou Maison Dorcin! Mwen enterese nan vant an gwo (An Gwo). Eske nou ka voye pri an gwo, kantite minimòm yo ak sa ki disponib? Mèsi!",
+    "updates": "Bonjou Maison Dorcin! Tanpri ajoute m nan lis nouvo pwodwi nou yo.",
+    "ask": "Bonjou Maison Dorcin! Mwen gen yon kesyon sou: {name} ({opts}).",
+    "contact_name": "Non mwen se {name}."
+  },
+  "loc": {
+    "call": "Rele",
+    "note_default": "Voye yon mesaj ba nou sou WhatsApp pou fikse yon vizit oswa pou vin pran kòmand ou.",
+    "address": "22 Charlemagne Peralte, Hinche, Ayiti",
+    "note": {
+      "new-york": "Liy prensipal",
+      "hinche": "22 Charlemagne Peralte, Hinche, Ayiti",
+      "delmas": "Pòtoprens",
+      "st-raphael": "Voye yon mesaj ba nou sou WhatsApp pou fikse yon vizit oswa pou vin pran kòmand ou."
+    }
+  },
+  "foot": {
+    "eyebrow": "Rete an kontak",
+    "title": "Resevwa nouvo pwodwi yo sou WhatsApp",
+    "text": "Nouvo pwodwi ak nouvèl vant an gwo — sou WhatsApp.",
+    "cta": "Resevwa nouvèl sou WhatsApp",
+    "about": "{tagline}. Cheve, perik ak pwodwi bote an detay ak an gwo soti New York ak Ayiti.",
+    "shop": "Achte",
+    "maison": "Maison",
+    "contact": "Kontak"
+  },
+  "search": {
+    "label": "Chèche pwodwi",
+    "dialog": "Rechèch",
+    "placeholder": "Chèche perik, bundles, tekstir…",
+    "close": "Fèmen rechèch la",
+    "beauty": "Bote",
+    "from": "apati de",
+    "none": "Poko gen rezilta. Eseye \"body wave\" oswa \"san lakòl\"."
+  },
+  "home": {
+    "hero_eyebrow": "Ti-Clémance · New York",
+    "hero_h1": "Cheve ki merite<br>pote tankou <span class=\"gold-text nowrap\">yon kouwòn</span>",
+    "hero_lead": "Perik cheve moun, bundles, closures ak esansyèl bote ki soti New York ak Ayiti, pou chak jou ak pou salon ou.",
+    "hero_cta1": "Wè perik yo",
+    "hero_cta2": "Demann an gwo",
+    "hero_rule": "",
+    "hero_alt": "Modèl ak long cheve nwa klere Body Wave, nan yon kadr an lò",
+    "hero_tag": "New York · Ayiti",
+    "trust_aria": "Poukisa achte nan men nou",
+    "trust1_t": "100% Cheve Moun",
+    "trust1_s": "Gade ak santi natirèl",
+    "trust2_t": "An Gwo & An Detay",
+    "trust2_s": "Pou salon ak pou kliyan",
+    "trust3_t": "Nou voye Ozetazini ak Ayiti",
+    "trust3_s": "Konfime sou WhatsApp",
+    "trust4_t": "Kòmande sou WhatsApp",
+    "trust4_s": "Kat kote pou chwazi",
+    "tex_eyebrow": "Achte selon tekstir",
+    "tex_title": "Jwenn onn ou",
+    "tile_shop": "Wè",
+    "tile_all_sub": "Cheve natirèl ak bote",
+    "best_eyebrow": "Pi renmen yo",
+    "best_title": "Pi vann yo",
+    "best_error": "Nou pa t ka chaje pi vann yo kounye a.",
+    "best_browse": "Gade tout boutik la",
+    "best_refresh": "oswa rafrechi paj la.",
+    "story_alt1": "Salon egzibisyon klere ak yon miray perik ak yon biwo akèy",
+    "story_alt2": "Sak Maison Dorcin nwa mat ak logo an lò",
+    "story_eyebrow": "Istwa nou",
+    "story_title": "Ti-Clémance, soti New York rive Ayiti",
+    "story_p1": "Maison Dorcin se yon kay cheve natirèl ak bote ki gen yon baz nan New York e ki gen rasin li nan Ayiti. Nou ba ou bon jan cheve, pwodwi swen ak yon fason chalè e pèsonèl pou achte.",
+    "story_p2": "Kit ou ap chwazi premye perik ou oswa ap ranpli yon salon, nou la pou ede w jwenn bon tekstir la, bon longè a ak bon finisyon an, an pèsòn oswa sou WhatsApp.",
+    "route1": "New York",
+    "route2": "Ayiti",
+    "salon_eyebrow": "Salon an",
+    "salon_title": "Vin vizite nou",
+    "salon_lead": "Yon espas kalm e chalè pou gade, eseye epi pale sou look ou ak yon moun ki konn cheve.",
+    "salon_li1": "Eseye tekstir ak longè anvan ou deside",
+    "salon_li2": "Pwodwi bote ak swen cheve, an pèsòn",
+    "salon_li3": "Kat kote nan New York ak Ayiti",
+    "salon_cta": "Jwenn yon kote",
+    "salon_alt": "Andedan yon salon beige ki chalè, ak miwa awondi ki gen limyè dèyè ak chèz krèm sou baz an lò",
+    "whole_eyebrow": "Pou salon ak revandè",
+    "whole_title": "An gwo ak an detay",
+    "whole_lead": "Ou ap ranpli yon salon oswa ap bati pwòp biznis cheve ou? Mande nou sou bundles, closures, frontals ak pwodwi bote an gwo.",
+    "whole_li1": "Nou voye pri an gwo ak kantite minimòm yo lè ou mande",
+    "whole_li2": "Bundles, closures, frontals, perik ak pwodwi bote",
+    "whole_li3": "Pale dirèkteman ak ekip nou an sou WhatsApp",
+    "whole_btn": "An gwo · {loc}",
+    "whole_panel": "",
+    "visit_eyebrow": "Vizite ak kontak",
+    "visit_title": "Kat fason pou jwenn nou",
+    "visit_lead": "Voye yon mesaj bay kote ki pi pre ou a sou WhatsApp, oswa rele.",
+    "follow": "Swiv nou",
+    "reviews_eyebrow": "Bon pawòl",
+    "reviews_title": "Sa kliyan yo di"
+  },
+  "shop": {
+    "eyebrow": "Koleksyon an",
+    "title_all": "Tout Pwodwi yo",
+    "search": "Rechèch",
+    "sub": "Perik, bundles, closures, frontals ak pwodwi bote.",
+    "filters": "Filt",
+    "close_filters": "Fèmen filt yo",
+    "products_aria": "Pwodwi",
+    "active_aria": "Filt ki aktif",
+    "g_category": "Kalite pwodwi",
+    "g_texture": "Tekstir",
+    "g_length": "Longè",
+    "g_lace": "Kalite lace",
+    "sort": "Triye",
+    "sort_aria": "Triye pwodwi yo",
+    "sort_featured": "Chwa nou",
+    "sort_best": "Pi vann",
+    "sort_asc": "Pri: piti rive gwo",
+    "sort_desc": "Pri: gwo rive piti",
+    "sort_new": "Pi nouvo",
+    "of": "sou {total}",
+    "unit_one": "pwodwi",
+    "unit_other": "pwodwi",
+    "show_one": "Montre {n} rezilta",
+    "show_other": "Montre {n} rezilta",
+    "remove_filter": "Retire filt {name}",
+    "clear_search": "Efase rechèch la",
+    "clear_all": "Efase tout",
+    "clear_filters": "Efase tout filt yo",
+    "empty_title": "Pa gen rezilta",
+    "empty_text": "Eseye retire yon filt oswa de."
+  },
+  "pdp": {
+    "crumbs_aria": "Chemen paj la",
+    "crumb_home": "Akèy",
+    "crumb_shop": "Achte",
+    "nf_title": "Pwodwi a pa jwenn",
+    "nf_text": "Nou pa t jwenn atik sa a.",
+    "nf_doc": "Pwodwi a pa jwenn | Maison Dorcin",
+    "nf_crumb": "Pa jwenn",
+    "err_title": "Nou pa t ka chaje pwodwi sa a",
+    "beauty_suffix": "",
+    "images": "Foto pwodwi a",
+    "show_image": "Montre foto {n}",
+    "add": "Ajoute nan kòmand lan",
+    "add_total": "Ajoute nan kòmand lan · {total}",
+    "order_note": "Kòmande sou WhatsApp · nou konfime disponiblite a, apre sa ou peye — pa gen peman sou entènèt",
+    "ask": "Poze yon kesyon sou WhatsApp",
+    "perk_ship": "Nou voye Ozetazini ak Ayiti, konfime sou WhatsApp",
+    "perk_whole": "Nou vann an gwo tou",
+    "details": "Detay",
+    "care": "Swen",
+    "shipping": "Livrezon ak pran sou plas",
+    "shipping_text": "Nou voye Ozetazini ak Ayiti, epi ou ka fikse pou vin pran kòmand ou nan nenpòt nan kat kote nou yo. N ap konfime delè a ak frè livrezon yo avèk ou sou WhatsApp anvan ou peye.",
+    "reviews": "Avi ({n})",
+    "rating": "{r} ({n} avi)",
+    "related_eyebrow": "Ou ka renmen tou",
+    "related_title": "Konplete look la"
+  },
+  "contact": {
+    "eyebrow": "Vizite ak kontak",
+    "h1": "Jwenn Maison Dorcin",
+    "sub": "Voye yon mesaj ba nou sou WhatsApp oswa rele kote ki pi pre ou a. Cheve Natirèl ak Pwodwi Bote.",
+    "form_eyebrow": "Voye yon mesaj",
+    "form_title": "Di nou sa ou bezwen",
+    "form_lead": "Sa a louvri WhatsApp ak mesaj ou pare pou voye. Nou pa sere anyen sou sit sa a.",
+    "f_loc": "Kote",
+    "f_name": "Non ou",
+    "f_msg": "Mesaj",
+    "f_ph": "Di nou sa w ap chèche",
+    "send": "Voye mesaj sou WhatsApp",
+    "addr_title": "Adrès Hinche",
+    "addr_html": "22 Charlemagne Peralte<br>Hinche, Ayiti",
+    "maps": "Louvri nan Maps",
+    "follow": "Swiv nou",
+    "whole_card": "Mande nou kijan nou ka founi salon ou."
+  },
+  "nf": {
+    "eyebrow": "Paj la pa jwenn",
+    "text": "Paj sa a pèdi wout li. Kite nou ede w jwenn chemen retou a.",
+    "home": "Tounen nan akèy"
+  }
+}

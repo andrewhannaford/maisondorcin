@@ -1,0 +1,331 @@
+{
+  "_meta": {
+    "language": "Français",
+    "reviewed": false,
+    "note": "Machine-drafted; needs native-speaker review"
+  },
+  "meta": {
+    "home": {
+      "title": "Maison Dorcin | Ti-Clémance, New York — Cheveux naturels • Beauté • Lifestyle",
+      "desc": "Perruques en cheveux humains, tissages, closures et produits de beauté. Vente au détail et en gros depuis New York et Haïti. Commandez sur WhatsApp."
+    },
+    "shop": {
+      "title": "Boutique | Maison Dorcin",
+      "desc": "Découvrez nos perruques, tissages, closures, frontals et produits de beauté par texture, longueur et type de dentelle."
+    },
+    "product": {
+      "title": "Produit | Maison Dorcin",
+      "desc": "Choisissez votre longueur, votre densité et votre dentelle, puis commandez via WhatsApp."
+    },
+    "contact": {
+      "title": "Visite et contact | Maison Dorcin",
+      "desc": "Adresses et numéros WhatsApp de Maison Dorcin : New York, Hinche, Delmas 19 et St. Raphaël."
+    },
+    "nf": {
+      "title": "Page introuvable | Maison Dorcin",
+      "desc": "Page introuvable."
+    }
+  },
+  "brand": {
+    "tagline": "Cheveux naturels • Beauté • Lifestyle"
+  },
+  "a11y": {
+    "skip": "Aller au contenu"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "quantity": "Quantité",
+    "qty_dec": "Diminuer la quantité",
+    "qty_inc": "Augmenter la quantité",
+    "close": "Fermer"
+  },
+  "err": {
+    "load_title": "Impossible de charger les produits",
+    "load_text": "Impossible de charger les produits. Vérifiez votre connexion et réessayez.",
+    "load_toast": "Impossible de charger les produits. Veuillez réessayer.",
+    "connection": "Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer"
+  },
+  "announce": {
+    "region": "Annonces",
+    "prev": "Annonce précédente",
+    "next": "Annonce suivante",
+    "items": [
+      "Cheveux naturels • Beauté • Lifestyle",
+      "Vente au détail et en gros. Commandez sur WhatsApp",
+      "New York et Haïti à votre service",
+      {
+        "t": "Cheve Natirèl ak Pwodwi Bote",
+        "lang": "ht"
+      }
+    ]
+  },
+  "hdr": {
+    "menu_open": "Ouvrir le menu",
+    "menu_close": "Fermer le menu",
+    "home_aria": "Maison Dorcin, Ti-Clémance, accueil",
+    "search": "Rechercher",
+    "bag_open": "Ouvrir votre commande",
+    "bag_count_one": "Ouvrir votre commande, {n} article",
+    "bag_count_other": "Ouvrir votre commande, {n} articles"
+  },
+  "lang": {
+    "label": "Langue",
+    "current": "Langue : {name}"
+  },
+  "nav": {
+    "shop": "Boutique",
+    "wigs": "Perruques",
+    "bundles": "Tissages",
+    "closures": "Closures et frontals",
+    "beauty": "Beauté",
+    "wholesale": "Vente en gros",
+    "contact": "Visite et contact",
+    "shop_all": "Tout voir",
+    "by_texture": "Acheter par texture",
+    "by_type": "Acheter par type",
+    "main_aria": "Principale",
+    "mobile_aria": "Mobile",
+    "shop_menu_aria": "Menu boutique",
+    "menu": "Menu",
+    "chat": "Discuter sur WhatsApp"
+  },
+  "mega": {
+    "feat_text": "Des ondulations souples et pleines, au mouvement naturel."
+  },
+  "tex": {
+    "straight": "Lisse",
+    "body-wave": "Body Wave",
+    "deep-wave": "Deep Wave",
+    "loose-wave": "Loose Wave",
+    "water-wave": "Water Wave",
+    "kinky-curly": "Kinky Curly",
+    "kinky-straight": "Kinky Straight",
+    "art_alt": "Illustration de la texture {name}"
+  },
+  "lace": {
+    "lace-front": "Lace Front",
+    "hd-lace": "HD Lace",
+    "glueless": "Sans colle"
+  },
+  "cat": {
+    "wigs": "Perruques",
+    "bundles": "Tissages",
+    "closures": "Closures et frontals",
+    "beauty": "Produits de beauté"
+  },
+  "art": {
+    "suffix": "(illustration)"
+  },
+  "card": {
+    "quick": "Ajout rapide",
+    "quick_aria": "Ajout rapide : {name}",
+    "from": "À partir de",
+    "view_details": "Voir tous les détails"
+  },
+  "stars": {
+    "aria": "Noté {r} sur 5"
+  },
+  "bag": {
+    "title": "Votre commande",
+    "close": "Fermer votre commande",
+    "steps_aria": "Comment commander",
+    "step1": "Ajoutez vos articles",
+    "step2": "Envoyez sur WhatsApp",
+    "step3": "Nous confirmons, vous payez",
+    "subtotal": "Sous-total",
+    "nopay": "Aucun paiement en ligne. Nous confirmons d'abord la disponibilité et le total final.",
+    "order_from": "Commander auprès de",
+    "send": "Envoyer la commande sur WhatsApp",
+    "wholesale": "Demande de vente en gros",
+    "empty_title": "Votre commande est vide",
+    "empty_text": "Choisissez votre texture, votre longueur et votre dentelle, ajoutez-les à votre commande, puis envoyez-la sur WhatsApp.",
+    "shop": "Voir tous les cheveux",
+    "qty_for": "Quantité pour {name}",
+    "remove": "Retirer"
+  },
+  "wa": {
+    "hello": "Bonjour Maison Dorcin !",
+    "order": {
+      "intro": "Bonjour Maison Dorcin ! Je souhaite passer la commande suivante :",
+      "line": "{n}. {name} ({opts}) x{qty} - {price}",
+      "subtotal": "Sous-total : {total}",
+      "location": "Boutique souhaitée : {loc}",
+      "outro": "Pourriez-vous me confirmer la disponibilité, le total final et les modalités de paiement ? Merci !"
+    },
+    "wholesale": "Bonjour Maison Dorcin ! La vente en gros (An Gwo) m'intéresse. Pourriez-vous m'indiquer vos tarifs de gros, les commandes minimales et les disponibilités ? Merci !",
+    "updates": "Bonjour Maison Dorcin ! Merci de m'ajouter à votre liste d'information sur les nouveautés.",
+    "ask": "Bonjour Maison Dorcin ! J'ai une question au sujet de : {name} ({opts}).",
+    "contact_name": "Je m'appelle {name}."
+  },
+  "loc": {
+    "call": "Appeler",
+    "note_default": "Écrivez-nous sur WhatsApp pour organiser une visite ou un retrait.",
+    "address": "22 Charlemagne Peralte, Hinche, Haïti",
+    "note": {
+      "new-york": "Ligne principale",
+      "hinche": "22 Charlemagne Peralte, Hinche, Haïti",
+      "delmas": "Port-au-Prince",
+      "st-raphael": "Écrivez-nous sur WhatsApp pour organiser une visite ou un retrait."
+    }
+  },
+  "foot": {
+    "eyebrow": "Restons en contact",
+    "title": "Recevez les nouveautés sur WhatsApp",
+    "text": "Nouveautés et offres de vente en gros, directement sur WhatsApp.",
+    "cta": "Recevoir les nouveautés sur WhatsApp",
+    "about": "{tagline}. Cheveux, perruques et produits de beauté en vente au détail et en gros depuis New York et Haïti.",
+    "shop": "Boutique",
+    "maison": "Maison",
+    "contact": "Contact"
+  },
+  "search": {
+    "label": "Rechercher des produits",
+    "dialog": "Recherche",
+    "placeholder": "Rechercher perruques, tissages, textures…",
+    "close": "Fermer la recherche",
+    "beauty": "Beauté",
+    "from": "à partir de",
+    "none": "Aucun résultat pour l'instant. Essayez « body wave » ou « sans colle »."
+  },
+  "home": {
+    "hero_eyebrow": "Ti-Clémance · New York",
+    "hero_h1": "Des cheveux à porter<br>comme <span class=\"gold-text nowrap\">une couronne</span>",
+    "hero_lead": "Perruques en cheveux humains, tissages, closures et essentiels beauté, de New York et d'Haïti, pour le quotidien comme pour votre salon.",
+    "hero_cta1": "Voir les perruques",
+    "hero_cta2": "Vente en gros",
+    "hero_rule": "Cheveux naturels et produits de beauté",
+    "hero_alt": "Mannequin aux longs cheveux noirs brillants en Body Wave, dans un cadre doré",
+    "hero_tag": "Cheveux naturels • Beauté • Lifestyle",
+    "trust_aria": "Pourquoi acheter chez nous",
+    "trust1_t": "100 % cheveux humains",
+    "trust1_s": "Aspect et toucher naturels",
+    "trust2_t": "Gros et détail",
+    "trust2_s": "An Gwo & An Detay",
+    "trust3_t": "Livraison US et Haïti",
+    "trust3_s": "Confirmée sur WhatsApp",
+    "trust4_t": "Commandez sur WhatsApp",
+    "trust4_s": "Quatre adresses au choix",
+    "tex_eyebrow": "Acheter par texture",
+    "tex_title": "Trouvez votre ondulation",
+    "tile_shop": "Voir",
+    "tile_all_sub": "Cheveux naturels et beauté",
+    "best_eyebrow": "Les plus aimés",
+    "best_title": "Meilleures ventes",
+    "best_error": "Impossible de charger les meilleures ventes pour le moment.",
+    "best_browse": "Parcourir la boutique",
+    "best_refresh": "ou actualisez la page.",
+    "story_alt1": "Showroom lumineux avec un mur de perruques exposées et un comptoir d'accueil",
+    "story_alt2": "Sac Maison Dorcin noir mat avec logo doré à chaud",
+    "story_eyebrow": "Notre histoire",
+    "story_title": "Ti-Clémance, de New York à Haïti",
+    "story_p1": "Maison Dorcin est une maison de cheveux naturels et de beauté, installée à New York et enracinée en Haïti. Nous réunissons des cheveux de qualité, des produits de soin et une façon chaleureuse et personnelle de faire ses achats.",
+    "story_p2": "Que vous choisissiez votre première perruque ou que vous approvisionniez un salon, nous vous aidons à trouver la bonne texture, la bonne longueur et la bonne finition, en boutique ou sur WhatsApp.",
+    "route1": "New York",
+    "route2": "Haïti",
+    "salon_eyebrow": "Le salon",
+    "salon_title": "Rendez-nous visite",
+    "salon_lead": "Un espace calme et chaleureux pour découvrir, essayer et parler de votre look avec quelqu'un qui connaît les cheveux.",
+    "salon_li1": "Essayez textures et longueurs avant de choisir",
+    "salon_li2": "Produits de beauté et soins capillaires, sur place",
+    "salon_li3": "Quatre adresses entre New York et Haïti",
+    "salon_cta": "Trouver une adresse",
+    "salon_alt": "Intérieur de salon beige et chaleureux, avec des miroirs arqués rétroéclairés et des fauteuils crème sur pieds dorés",
+    "whole_eyebrow": "Pour les salons et revendeurs",
+    "whole_title": "Vente en gros et au détail",
+    "whole_lead": "Vous approvisionnez un salon ou lancez votre activité capillaire ? Renseignez-vous sur nos tissages, closures, frontals et produits de beauté en gros.",
+    "whole_li1": "Tarifs de gros et minimums communiqués sur demande",
+    "whole_li2": "Tissages, closures, frontals, perruques et produits de beauté",
+    "whole_li3": "Échangez directement avec notre équipe sur WhatsApp",
+    "whole_btn": "Vente en gros · {loc}",
+    "whole_panel": "Vente en gros et au détail",
+    "visit_eyebrow": "Visite et contact",
+    "visit_title": "Quatre façons de nous joindre",
+    "visit_lead": "Écrivez à l'adresse la plus proche sur WhatsApp, ou appelez.",
+    "follow": "Suivez-nous",
+    "reviews_eyebrow": "Ils en parlent",
+    "reviews_title": "Ce que disent nos clients"
+  },
+  "shop": {
+    "eyebrow": "La collection",
+    "title_all": "Toute la boutique",
+    "search": "Recherche",
+    "sub": "Perruques, tissages, closures, frontals et produits de beauté.",
+    "filters": "Filtres",
+    "close_filters": "Fermer les filtres",
+    "products_aria": "Produits",
+    "active_aria": "Filtres actifs",
+    "g_category": "Type de produit",
+    "g_texture": "Texture",
+    "g_length": "Longueur",
+    "g_lace": "Type de dentelle",
+    "sort": "Trier",
+    "sort_aria": "Trier les produits",
+    "sort_featured": "Sélection",
+    "sort_best": "Meilleures ventes",
+    "sort_asc": "Prix croissant",
+    "sort_desc": "Prix décroissant",
+    "sort_new": "Nouveautés",
+    "of": "sur {total}",
+    "unit_one": "produit",
+    "unit_other": "produits",
+    "show_one": "Afficher {n} résultat",
+    "show_other": "Afficher {n} résultats",
+    "remove_filter": "Retirer le filtre {name}",
+    "clear_search": "Effacer la recherche",
+    "clear_all": "Tout effacer",
+    "clear_filters": "Effacer tous les filtres",
+    "empty_title": "Aucun résultat",
+    "empty_text": "Essayez de retirer un ou deux filtres."
+  },
+  "pdp": {
+    "crumbs_aria": "Fil d'Ariane",
+    "crumb_home": "Accueil",
+    "crumb_shop": "Boutique",
+    "nf_title": "Produit introuvable",
+    "nf_text": "Nous n'avons pas trouvé cet article.",
+    "nf_doc": "Produit introuvable | Maison Dorcin",
+    "nf_crumb": "Introuvable",
+    "err_title": "Impossible de charger ce produit",
+    "beauty_suffix": "Beauté",
+    "images": "Images du produit",
+    "show_image": "Afficher l'image {n}",
+    "add": "Ajouter à la commande",
+    "add_total": "Ajouter à la commande · {total}",
+    "order_note": "Commande sur WhatsApp · nous confirmons la disponibilité, puis vous payez — aucun paiement en ligne",
+    "ask": "Poser une question sur WhatsApp",
+    "perk_ship": "Livraison aux États-Unis et en Haïti, confirmée sur WhatsApp",
+    "perk_whole": "Vente en gros disponible (An Gwo)",
+    "details": "Détails",
+    "care": "Entretien",
+    "shipping": "Livraison et retrait",
+    "shipping_text": "Nous livrons aux États-Unis et en Haïti, et vous pouvez organiser un retrait à l'une de nos quatre adresses. Les délais et les frais de livraison vous sont confirmés sur WhatsApp avant le paiement.",
+    "reviews": "Avis ({n})",
+    "rating": "{r} ({n} avis)",
+    "related_eyebrow": "Vous aimerez aussi",
+    "related_title": "Complétez le look"
+  },
+  "contact": {
+    "eyebrow": "Visite et contact",
+    "h1": "Retrouvez Maison Dorcin",
+    "sub": "Écrivez-nous sur WhatsApp ou appelez l'adresse la plus proche. Cheveux naturels • Beauté • Lifestyle.",
+    "form_eyebrow": "Envoyer un message",
+    "form_title": "Dites-nous ce qu'il vous faut",
+    "form_lead": "Cela ouvre WhatsApp avec votre message prêt à envoyer. Rien n'est enregistré sur ce site.",
+    "f_loc": "Adresse",
+    "f_name": "Votre nom",
+    "f_msg": "Message",
+    "f_ph": "Dites-nous ce que vous cherchez",
+    "send": "Écrire sur WhatsApp",
+    "addr_title": "Adresse de Hinche",
+    "addr_html": "22 Charlemagne Peralte<br>Hinche, Haïti",
+    "maps": "Ouvrir dans Maps",
+    "follow": "Suivez-nous",
+    "whole_card": "Vente en gros et au détail. Demandez-nous comment approvisionner votre salon."
+  },
+  "nf": {
+    "eyebrow": "Page introuvable",
+    "text": "Cette page s'est égarée. Laissez-nous vous aider à retrouver votre chemin.",
+    "home": "Retour à l'accueil"
+  }
+}

@@ -1,39 +1,49 @@
 /* Maison Dorcin: home page */
 (function () {
   "use strict";
-  var MD = window.MD, C = window.MD_CONFIG, $ = MD.$, ROOT = MD.ROOT;
-  MD.whenReady(function () {
+  var MD = window.MD, C = window.MD_CONFIG, $ = MD.$, ROOT = MD.ROOT, esc = MD.esc;
+  var products = null;
+
+  function renderBest() {
+    if (!products) return;
+    var best = products.filter(function (p) { return p.bestseller; }).slice(0, 6);
+    $("#best").innerHTML = best.map(function (p) { return MD.card(p); }).join("");
+    MD.reveal(document);
+  }
+  /* everything on this page that JS builds; runs once at start and again whenever the language changes */
+  function render() {
     var grid = $("#tex-grid");
     grid.innerHTML = MD.TEXTURES.map(function (t) {
-      return '<a class="tex-tile rv" href="' + MD.esc(ROOT + "shop.html?texture=" + encodeURIComponent(t.key)) + '"><div class="arch">' + MD.art({ kind: "wig", texture: t.key }, "dark", t.label + " texture illustration") + '</div><div class="tex-tile__cap"><b>' + t.label + "</b><span>Shop</span></div></a>";
-    }).join("") + '<a class="tex-tile tex-tile--all rv" href="' + ROOT + 'shop.html"><div class="arch"><img src="' + ROOT + 'assets/img/emblem.webp" alt="" width="70" style="width:70px;height:auto"><b>Shop all</b><span class="kreyol" style="font-size:11px">Natural hair &amp; beauty</span></div></a>';
+      return '<a class="tex-tile rv" href="' + esc(ROOT + "shop.html?texture=" + encodeURIComponent(t.key)) + '"><div class="arch">' + MD.art({ kind: "wig", texture: t.key }, "light", MD.t("tex.art_alt", { name: t.label })) + '</div><div class="tex-tile__cap"><b>' + esc(t.label) + "</b><span>" + MD.th("home.tile_shop") + "</span></div></a>";
+    }).join("") + '<a class="tex-tile tex-tile--all rv" href="' + ROOT + 'shop.html"><div class="arch"><span class="tex-tile__disc"><img src="' + ROOT + 'assets/img/emblem.webp" alt="" width="52" height="55"></span><b>' + MD.th("nav.shop_all") + '</b><span class="kreyol" style="font-size:11px">' + MD.th("home.tile_all_sub") + '</span></div></a>';
 
     /* Customer quotes are dormant: nothing is rendered unless config.showReviews is true AND testimonials has real entries. */
+    var old = $("#reviews"); if (old) old.remove();
     var tm = Array.isArray(C.testimonials) ? C.testimonials.filter(function (t) { return t && t.quote; }) : [];
     if (C.showReviews && tm.length) {
       var sec = document.createElement("section"); sec.className = "section ivory"; sec.id = "reviews";
-      sec.innerHTML = '<div class="wrap"><div class="sec-head center rv"><p class="eyebrow">Kind words</p><h2 class="h-lg">What customers say</h2><div class="orn orn--center"><i></i></div></div><div class="quote-grid">' +
-        tm.map(function (t) { return '<figure class="quote rv" style="margin:0"><p>' + MD.esc(t.quote) + "</p><cite>" + MD.esc(t.name || "") + (t.city ? ", " + MD.esc(t.city) : "") + "</cite></figure>"; }).join("") + "</div></div>";
+      sec.innerHTML = '<div class="wrap"><div class="sec-head center rv"><p class="eyebrow">' + MD.th("home.reviews_eyebrow") + '</p><h2 class="h-lg">' + MD.th("home.reviews_title") + '</h2><div class="orn orn--center"><i></i></div></div><div class="quote-grid">' +
+        tm.map(function (t) { return '<figure class="quote rv" style="margin:0"><p>' + esc(t.quote) + "</p><cite>" + esc(t.name || "") + (t.city ? ", " + esc(t.city) : "") + "</cite></figure>"; }).join("") + "</div></div>";
       var vis = document.getElementById("visit"); if (vis && vis.parentNode) vis.parentNode.insertBefore(sec, vis);
     }
     $("#loc").innerHTML = MD.locationsHTML();
 
     var ny = C.locations[0], hi = C.locations[1];
-    $("#whole-btns").innerHTML = '<a class="btn btn--gold" target="_blank" rel="noopener" href="' + MD.wholesaleLink(ny.key) + '">' + MD.ico("wa") + "Wholesale · New York</a>" +
-      '<a class="btn btn--ghost" target="_blank" rel="noopener" href="' + MD.wholesaleLink(hi.key) + '">' + MD.ico("wa") + "Wholesale · Hinche</a>";
+    $("#whole-btns").innerHTML = '<a class="btn btn--dark" target="_blank" rel="noopener" href="' + MD.wholesaleLink(ny.key) + '">' + MD.ico("wa") + MD.th("home.whole_btn", { loc: ny.name }) + "</a>" +
+      '<a class="btn btn--line" target="_blank" rel="noopener" href="' + MD.wholesaleLink(hi.key) + '">' + MD.ico("wa") + MD.th("home.whole_btn", { loc: hi.name }) + "</a>";
 
     var soc = C.socials, keys = ["facebook", "instagram", "tiktok"];
-    $("#soc-strip").innerHTML = keys.map(function (k) { return '<a href="' + MD.esc(soc[k].url) + '" target="_blank" rel="noopener" aria-label="' + MD.esc(soc[k].label) + ": " + MD.esc(soc[k].handle) + '" style="color:var(--gold-deep);border-color:var(--gold-1)">' + MD.ico(k) + "</a>"; }).join("");
+    $("#soc-strip").innerHTML = keys.map(function (k) { return '<a href="' + esc(soc[k].url) + '" target="_blank" rel="noopener" aria-label="' + esc(soc[k].label) + ": " + esc(soc[k].handle) + '" style="color:var(--gold-deep);border-color:var(--gold-1)">' + MD.ico(k) + "</a>"; }).join("");
     $("#soc-handles").textContent = "Facebook: " + soc.facebook.handle + "  ·  Instagram: " + soc.instagram.handle + "  ·  TikTok: " + soc.tiktok.handle;
-
-    MD.load().then(function (ps) {
-      var best = ps.filter(function (p) { return p.bestseller; }).slice(0, 6);
-      $("#best").innerHTML = best.map(function (p) { return MD.card(p); }).join("");
-      MD.reveal(document);
-    }).catch(function (e) {
-      console.warn(e);
-      $("#best").innerHTML = '<p class="note best__err">Best sellers could not load right now. <a href="' + MD.esc(ROOT + "shop.html") + '">Browse the shop</a> or refresh the page.</p>';
-    });
+    if (MD.loadFailed) bestError(); else renderBest();
     MD.reveal(document);
+  }
+  function bestError() {
+    $("#best").innerHTML = '<p class="note best__err">' + MD.th("home.best_error") + ' <a href="' + esc(ROOT + "shop.html") + '">' + MD.th("home.best_browse") + "</a> " + MD.th("home.best_refresh") + "</p>";
+  }
+  MD.whenReady(function () {
+    render();
+    MD.load().then(function (ps) { products = ps; renderBest(); }).catch(function (e) { console.warn(e); bestError(); });
+    document.addEventListener("md:lang", render);
   });
 })();

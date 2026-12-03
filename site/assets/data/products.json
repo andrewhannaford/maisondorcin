@@ -1,7 +1,70 @@
 {
- "_comment": "PLACEHOLDER DATA: every product, name and price here is SAMPLE content for design purposes. The owner must replace it. To use a real photo, set \"images\": [\"assets/img/products/my-photo.webp\", ...] on a product (2+ images enables the thumbnail strip); otherwise the generated gold-line art is used. Prices are USD. price = basePrice + sum(option.add) (bundle sets multiply by `multiplier`). Ratings/reviews were removed (they were invented). To show real reviews later: set showReviews:true in assets/js/config.js and add to a product \"rating\": 4.8 and \"reviews\": [{\"name\":\"Aisha, Brooklyn\",\"text\":\"...\",\"rating\":5}]; nothing review-related renders otherwise.",
+ "_comment": "PLACEHOLDER DATA: every product, name and price here is SAMPLE content for design purposes. The owner must replace it. To use a real photo, set \"images\": [\"assets/img/products/my-photo.webp\", ...] on a product (2+ images enables the thumbnail strip); otherwise the generated gold-line art is used. Prices are USD. price = basePrice + sum(option.add) (bundle sets multiply by `multiplier`). Ratings/reviews were removed (they were invented). To show real reviews later: set showReviews:true in assets/js/config.js and add to a product \"rating\": 4.8 and \"reviews\": [{\"name\":\"Aisha, Brooklyn\",\"text\":\"...\",\"rating\":5}]; nothing review-related renders otherwise. TRANSLATIONS: each product may carry \"i18n\": {\"fr\": {...}, \"ht\": {...}} with name, laceLabel, badge, description, details (list) and care. Missing fields fall back to the English ones above. Shared option labels (Length, Density, Part, ...) are in the top-level \"i18n.options\".",
  "placeholder": true,
  "currency": "USD",
+ "i18n": {
+  "_comment": "Shared option labels for the fr/ht product text. Key = option id (or option id -> values keyed by the option value). Anything missing falls back to the English label in the product's own options.",
+  "options": {
+   "length": {
+    "label": {
+     "fr": "Longueur",
+     "ht": "Longè"
+    }
+   },
+   "density": {
+    "label": {
+     "fr": "Densité",
+     "ht": "Dansite"
+    }
+   },
+   "bundles": {
+    "label": {
+     "fr": "Lot de tissages",
+     "ht": "Seri bundles"
+    },
+    "values": {
+     "1": {
+      "fr": "1 tissage",
+      "ht": "1 bundle"
+     },
+     "3": {
+      "fr": "3 tissages",
+      "ht": "3 bundles"
+     },
+     "4": {
+      "fr": "3 tissages + closure",
+      "ht": "3 bundles + closure"
+     }
+    }
+   },
+   "part": {
+    "label": {
+     "fr": "Raie",
+     "ht": "Separasyon"
+    },
+    "values": {
+     "free": {
+      "fr": "Raie libre",
+      "ht": "Separasyon lib"
+     },
+     "middle": {
+      "fr": "Raie au milieu",
+      "ht": "Separasyon nan mitan"
+     },
+     "side": {
+      "fr": "Raie sur le côté",
+      "ht": "Separasyon sou kote"
+     }
+    }
+   },
+   "size": {
+    "label": {
+     "fr": "Taille",
+     "ht": "Gwosè"
+    }
+   }
+  }
+ },
  "products": [
   {
    "id": "body-wave-lace-front-wig",
@@ -110,7 +173,33 @@
     "texture": "body-wave"
    },
    "images": [],
-   "placeholder": true
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Perruque Lace Front Body Wave",
+     "description": "Des ondulations souples et pleines de rebond, avec une ligne frontale naturelle. Une perruque polyvalente pour tous les jours, facile à coiffer.",
+     "details": [
+      "Perruque en cheveux humains, coiffée et prête à porter",
+      "Texture : Body Wave",
+      "Dentelle : 13x4 Lace Front transparente"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "13x4 Lace Front transparente",
+     "badge": "Meilleure vente"
+    },
+    "ht": {
+     "name": "Perik Lace Front Body Wave",
+     "description": "Onn dou ki gen anpil mouvman, ak liy cheve natirèl devan. Yon perik ki bon pou chak jou epi ki fasil pou kowafe.",
+     "details": [
+      "Perik fèt ak cheve moun, deja kowafe e pare pou mete",
+      "Kalite cheve: Body Wave",
+      "Lace: 13x4 Lace Front transparan"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "13x4 Lace Front transparan",
+     "badge": "Pi vann"
+    }
+   }
   },
   {
    "id": "deep-wave-hd-lace-wig",
@@ -219,7 +308,33 @@
     "texture": "deep-wave"
    },
    "images": [],
-   "placeholder": true
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Perruque Closure HD Lace Deep Wave",
+     "description": "Des ondulations profondes, bien définies et élastiques, sur une closure HD Lace qui se fond dans la peau.",
+     "details": [
+      "Perruque en cheveux humains, coiffée et prête à porter",
+      "Texture : Deep Wave",
+      "Dentelle : 5x5 Closure HD Lace"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "5x5 Closure HD Lace",
+     "badge": "Nouveau"
+    },
+    "ht": {
+     "name": "Perik Closure HD Lace Deep Wave",
+     "description": "Onn pwofon ki byen defini, sou yon closure HD Lace ki fonn nèt sou po a.",
+     "details": [
+      "Perik fèt ak cheve moun, deja kowafe e pare pou mete",
+      "Kalite cheve: Deep Wave",
+      "Lace: 5x5 Closure HD Lace"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "5x5 Closure HD Lace",
+     "badge": "Nouvo"
+    }
+   }
   },
   {
    "id": "water-wave-glueless-wig",
@@ -328,7 +443,33 @@
     "texture": "water-wave"
    },
    "images": [],
-   "placeholder": true
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Perruque sans colle Water Wave",
+     "description": "Des ondulations effet mouillé avec un bonnet sans colle : on l'enfile et c'est parti, sans adhésif.",
+     "details": [
+      "Perruque en cheveux humains, coiffée et prête à porter",
+      "Texture : Water Wave",
+      "Dentelle : Sans colle, dentelle prédécoupée"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "Sans colle, dentelle prédécoupée",
+     "badge": "Sans colle"
+    },
+    "ht": {
+     "name": "Perik Water Wave San Lakòl",
+     "description": "Onn dlo ki gen yon aparans mouye, ak yon bonè san lakòl: mete l epi ale, ou pa bezwen lakòl.",
+     "details": [
+      "Perik fèt ak cheve moun, deja kowafe e pare pou mete",
+      "Kalite cheve: Water Wave",
+      "Lace: San lakòl, lace deja koupe"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "San lakòl, lace deja koupe",
+     "badge": "San lakòl"
+    }
+   }
   },
   {
    "id": "straight-hd-lace-front-wig",
@@ -437,7 +578,31 @@
     "texture": "straight"
    },
    "images": [],
-   "placeholder": true
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Perruque Lace Front HD lisse",
+     "description": "Des cheveux lisses, soyeux et brillants, avec un lace front HD invisible.",
+     "details": [
+      "Perruque en cheveux humains, coiffée et prête à porter",
+      "Texture : Lisse",
+      "Dentelle : 13x4 Lace Front HD"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "13x4 Lace Front HD"
+    },
+    "ht": {
+     "name": "Perik Lace Front HD Dwat",
+     "description": "Cheve dwat ki dous e ki klere, ak yon lace front HD ou pa wè.",
+     "details": [
+      "Perik fèt ak cheve moun, deja kowafe e pare pou mete",
+      "Kalite cheve: Dwat",
+      "Lace: 13x4 Lace Front HD"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "13x4 Lace Front HD"
+    }
+   }
   },
   {
    "id": "loose-wave-glueless-wig",
@@ -546,7 +711,33 @@
     "texture": "loose-wave"
    },
    "images": [],
-   "placeholder": true
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Perruque sans colle Loose Wave",
+     "description": "Des ondulations souples et fluides dans un bonnet sans colle, facile à porter.",
+     "details": [
+      "Perruque en cheveux humains, coiffée et prête à porter",
+      "Texture : Loose Wave",
+      "Dentelle : Sans colle, dentelle prédécoupée"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "Sans colle, dentelle prédécoupée",
+     "badge": "Sans colle"
+    },
+    "ht": {
+     "name": "Perik Loose Wave San Lakòl",
+     "description": "Onn lach ki koule bèl nan yon bonè san lakòl ki fasil pou mete.",
+     "details": [
+      "Perik fèt ak cheve moun, deja kowafe e pare pou mete",
+      "Kalite cheve: Loose Wave",
+      "Lace: San lakòl, lace deja koupe"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "San lakòl, lace deja koupe",
+     "badge": "San lakòl"
+    }
+   }
   },
   {
    "id": "kinky-curly-lace-front-wig",
@@ -655,7 +846,31 @@
     "texture": "kinky-curly"
    },
    "images": [],
-   "placeholder": true
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Perruque Lace Front Kinky Curly",
+     "description": "Des boucles crépues généreuses et texturées qui se fondent avec les cheveux naturels pour un rendu naturel.",
+     "details": [
+      "Perruque en cheveux humains, coiffée et prête à porter",
+      "Texture : Kinky Curly",
+      "Dentelle : 13x4 Lace Front transparente"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "13x4 Lace Front transparente"
+    },
+    "ht": {
+     "name": "Perik Lace Front Kinky Curly",
+     "description": "Boukl sere ki plen e ki gen anpil tèks, ki melanje ak cheve natirèl ou pou yon look natirèl.",
+     "details": [
+      "Perik fèt ak cheve moun, deja kowafe e pare pou mete",
+      "Kalite cheve: Kinky Curly",
+      "Lace: 13x4 Lace Front transparan"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "13x4 Lace Front transparan"
+    }
+   }
   },
   {
    "id": "kinky-straight-lace-wig",
@@ -764,7 +979,33 @@
     "texture": "kinky-straight"
    },
    "images": [],
-   "placeholder": true
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Perruque Lace Front Kinky Straight",
+     "description": "Une texture crépue lissée au brushing, avec du volume et du mouvement.",
+     "details": [
+      "Perruque en cheveux humains, coiffée et prête à porter",
+      "Texture : Kinky Straight",
+      "Dentelle : 13x4 Lace Front transparente"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "13x4 Lace Front transparente",
+     "badge": "Nouveau"
+    },
+    "ht": {
+     "name": "Perik Lace Front Kinky Straight",
+     "description": "Yon tèks kinky ki lis apre bwoushin, ak volim ak mouvman.",
+     "details": [
+      "Perik fèt ak cheve moun, deja kowafe e pare pou mete",
+      "Kalite cheve: Kinky Straight",
+      "Lace: 13x4 Lace Front transparan"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "13x4 Lace Front transparan",
+     "badge": "Nouvo"
+    }
+   }
   },
   {
    "id": "body-wave-bundles",
@@ -883,7 +1124,35 @@
     "texture": "body-wave"
    },
    "images": [],
-   "placeholder": true
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Tissages Body Wave",
+     "description": "Des tissages Body Wave pleins et doux. Mélangez les longueurs pour un effet dégradé naturel.",
+     "details": [
+      "Cheveux humains, vendus à l'unité ou en lot",
+      "Tissés en trame, pour la couture ou la fabrication de perruques sur mesure",
+      "Texture : Body Wave",
+      "Prix affiché par tissage ; les lots sont calculés automatiquement"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "Tissages (sans dentelle)",
+     "badge": "Meilleure vente"
+    },
+    "ht": {
+     "name": "Bundles Body Wave",
+     "description": "Bundles Body Wave ki plen e ki dous. Melanje longè yo pou yon look natirèl ki degrade.",
+     "details": [
+      "Cheve moun, ki vann pa bundle oswa an seri",
+      "Gen trèm pou koud oswa pou fè perik sou mezi",
+      "Kalite cheve: Body Wave",
+      "Se pri chak bundle ki afiche; pri seri yo kalkile otomatikman"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "Bundles (san lace)",
+     "badge": "Pi vann"
+    }
+   }
   },
   {
    "id": "straight-bundles",
@@ -1002,7 +1271,33 @@
     "texture": "straight"
    },
    "images": [],
-   "placeholder": true
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Tissages lisses",
+     "description": "Des tissages lisses et soyeux qui tiennent le lissage comme la boucle.",
+     "details": [
+      "Cheveux humains, vendus à l'unité ou en lot",
+      "Tissés en trame, pour la couture ou la fabrication de perruques sur mesure",
+      "Texture : Lisse",
+      "Prix affiché par tissage ; les lots sont calculés automatiquement"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "Tissages (sans dentelle)"
+    },
+    "ht": {
+     "name": "Bundles Dwat",
+     "description": "Bundles dwat ki dous kon swa, ki kenbe yon pres oswa yon boukl.",
+     "details": [
+      "Cheve moun, ki vann pa bundle oswa an seri",
+      "Gen trèm pou koud oswa pou fè perik sou mezi",
+      "Kalite cheve: Dwat",
+      "Se pri chak bundle ki afiche; pri seri yo kalkile otomatikman"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "Bundles (san lace)"
+    }
+   }
   },
   {
    "id": "hd-closure-body-wave",
@@ -1100,7 +1395,33 @@
     "texture": "body-wave"
    },
    "images": [],
-   "placeholder": true
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Closure HD Lace 5x5, Body Wave",
+     "description": "Une closure HD fine, presque invisible, qui finit votre pose de tissages en toute discrétion.",
+     "details": [
+      "Dentelle : 5x5 Closure HD Lace",
+      "Cheveux humains, noués à la main sur la dentelle",
+      "Texture : Body Wave",
+      "Se marie avec les tissages assortis"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "5x5 Closure HD Lace"
+    },
+    "ht": {
+     "name": "Closure HD Lace 5x5, Body Wave",
+     "description": "Yon closure HD ki mens, prèske envizib, ki fini enstalasyon bundles yo san pwoblèm.",
+     "details": [
+      "Lace: 5x5 Closure HD Lace",
+      "Cheve moun, nwe alamen sou lace la",
+      "Kalite cheve: Body Wave",
+      "Mache ak bundles ki menm kalite a"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "5x5 Closure HD Lace"
+    }
+   }
   },
   {
    "id": "hd-frontal-deep-wave",
@@ -1198,7 +1519,35 @@
     "texture": "deep-wave"
    },
    "images": [],
-   "placeholder": true
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Frontal HD Lace 13x4, Deep Wave",
+     "description": "Un frontal HD d'une oreille à l'autre pour une ligne frontale et une raie entièrement modulables.",
+     "details": [
+      "Dentelle : 13x4 Frontal HD Lace",
+      "Cheveux humains, noués à la main sur la dentelle",
+      "Texture : Deep Wave",
+      "Se marie avec les tissages assortis"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "13x4 Frontal HD Lace",
+     "badge": "Nouveau"
+    },
+    "ht": {
+     "name": "Frontal HD Lace 13x4, Deep Wave",
+     "description": "Yon frontal HD ki ale soti nan yon zòrèy rive nan lòt la pou yon liy cheve ak yon separasyon ou ka fè jan ou vle.",
+     "details": [
+      "Lace: 13x4 Frontal HD Lace",
+      "Cheve moun, nwe alamen sou lace la",
+      "Kalite cheve: Deep Wave",
+      "Mache ak bundles ki menm kalite a"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "13x4 Frontal HD Lace",
+     "badge": "Nouvo"
+    }
+   }
   },
   {
    "id": "edge-control",
@@ -1239,7 +1588,27 @@
     "texture": "none"
    },
    "images": [],
-   "placeholder": true
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Edge Control, gel pour contours",
+     "description": "Un gel pour contours à tenue souple, pour des contours lisses et bien posés, sans effet pelliculaire.",
+     "details": [
+      "Un essentiel beauté et soin des cheveux"
+     ],
+     "care": "Faites un test cutané avant la première utilisation. Conservez dans un endroit frais et sec.",
+     "badge": "Meilleure vente"
+    },
+    "ht": {
+     "name": "Edge Control",
+     "description": "Yon edge control ki kenbe san di, pou kwen cheve yo rete lis san flokon.",
+     "details": [
+      "Yon pwodwi esansyèl pou bote ak swen cheve"
+     ],
+     "care": "Fè yon tès sou po ou anvan ou itilize l pou premye fwa. Kenbe l nan yon kote ki frè e ki sèk.",
+     "badge": "Pi vann"
+    }
+   }
   },
   {
    "id": "hair-growth-oil",
@@ -1280,7 +1649,25 @@
     "texture": "none"
    },
    "images": [],
-   "placeholder": true
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Huile nourrissante pour cheveux",
+     "description": "Une huile légère pour le cuir chevelu et les longueurs, qui apporte brillance et douceur.",
+     "details": [
+      "Un essentiel beauté et soin des cheveux"
+     ],
+     "care": "Faites un test cutané avant la première utilisation. Conservez dans un endroit frais et sec."
+    },
+    "ht": {
+     "name": "Lwil pou Nouri Cheve",
+     "description": "Yon lwil ki lejè pou po tèt ak cheve a, ki ajoute klète ak dousè.",
+     "details": [
+      "Yon pwodwi esansyèl pou bote ak swen cheve"
+     ],
+     "care": "Fè yon tès sou po ou anvan ou itilize l pou premye fwa. Kenbe l nan yon kote ki frè e ki sèk."
+    }
+   }
   },
   {
    "id": "moisture-shampoo",
@@ -1321,7 +1708,25 @@
     "texture": "none"
    },
    "images": [],
-   "placeholder": true
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Shampoing hydratant",
+     "description": "Un shampoing doux pour cheveux naturels, perruques et tissages.",
+     "details": [
+      "Un essentiel beauté et soin des cheveux"
+     ],
+     "care": "Faites un test cutané avant la première utilisation. Conservez dans un endroit frais et sec."
+    },
+    "ht": {
+     "name": "Chanpou Idratan",
+     "description": "Yon chanpou dou pou cheve natirèl, perik ak bundles.",
+     "details": [
+      "Yon pwodwi esansyèl pou bote ak swen cheve"
+     ],
+     "care": "Fè yon tès sou po ou anvan ou itilize l pou premye fwa. Kenbe l nan yon kote ki frè e ki sèk."
+    }
+   }
   }
  ]
 }

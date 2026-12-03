@@ -1,7 +1,7 @@
-/* Maison Dorcin: site configuration. Edit contact details, links and sample copy here. */
+/* Maison Dorcin: site configuration. Edit contact details and links here. Wording lives in assets/i18n/*.json. */
 window.MD_CONFIG = {
   brand: "Maison Dorcin",
-  tagline: "Natural Hair • Beauty • Lifestyle",
+  tagline: "Natural Hair • Beauty • Lifestyle",   /* English fallback; the shown tagline is brand.tagline in assets/i18n/*.json */
   currency: "USD",
 
   /* Store locations. `wa` = digits only (country code + number) for wa.me links. */
@@ -24,17 +24,8 @@ window.MD_CONFIG = {
     tiktok:    { label: "TikTok",    handle: "@maisondorcinhair", url: "https://www.tiktok.com/@maisondorcinhair" }
   },
 
-  /* Rotating announcement bar messages (shown on every page).
-     A string is English; use { t: "...", lang: "ht" } for a Kreyòl phrase. */
-  announcements: [
-    "Natural Hair • Beauty • Lifestyle",
-    "Retail & wholesale. Order on WhatsApp",
-    "Serving New York and Haiti",
-    { t: "Cheve Natirèl ak Pwodwi Bote", lang: "ht" }
-  ],
-
-  /* "Get new arrivals on WhatsApp" block in the footer: opens the first location (New York). */
-  updatesMessage: "Hello Maison Dorcin! Please add me to your new arrivals updates.",
+  /* Text that changes with the language (announcement bar messages, the WhatsApp "new arrivals" message,
+     location notes, every button and label) lives in assets/i18n/{en,fr,ht}.json, not here. */
 
   /* Customer reviews are OFF until the shop has real ones. To enable later:
      1. set showReviews to true,

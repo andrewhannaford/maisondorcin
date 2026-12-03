@@ -51,7 +51,7 @@ After changing products, regenerate the sitemap (see "After changing products" b
 - `locations`: name, phone and WhatsApp number (`wa`, digits only with country code) for each location. Orders go to the WhatsApp number of the location the customer picks.
 - `address` and `mapsUrl`: the address and map link on the contact page.
 - `socials`: Facebook, Instagram and TikTok. **The Facebook and Instagram links are placeholders that point at a search for "Maison Dorcin"** until the real page URLs are added.
-- `announcements`: the rotating messages in the bar at the top of every page.
+- Announcement-bar messages and all other wording are in `site/assets/i18n/*.json` (see "Languages" below), not in `config.js`.
 - Reviews/testimonials are **switched off** (`showReviews: false`, empty `testimonials`). Only turn them on with real customer reviews.
 
 ### Images: `site/assets/img/`
@@ -68,7 +68,17 @@ This rewrites `site/sitemap.xml` and `site/robots.txt` from the product list and
 
 ### Cache-busting
 
-Browsers keep old copies of CSS and JavaScript. When you change anything in `site/assets/css/` or `site/assets/js/`, increase the version number on the `?v=` links in the HTML files (`index.html`, `shop.html`, `product.html`, `contact.html`, `404.html`). It is currently `v=3` (for example `assets/css/site.css?v=3`); change every occurrence to `v=4`, and so on.
+Browsers keep old copies of CSS and JavaScript. When you change anything in `site/assets/css/` or `site/assets/js/`, increase the version number on the `?v=` links in the HTML files (`index.html`, `shop.html`, `product.html`, `contact.html`, `404.html`). It is currently `v=4` (for example `assets/css/site.css?v=4`); change every occurrence to `v=5`, and so on. The language files and `products.json` are fetched by the scripts with the same number (`assets/js/i18n.js` and `assets/js/app.js`), so bump those too.
+
+### Languages (English / Français / Kreyòl ayisyen)
+
+- **Where:** `site/assets/i18n/en.json`, `fr.json`, `ht.json` (loaded by `site/assets/js/i18n.js`). English is the source: every key exists in `en.json`, and any key missing from `fr.json` / `ht.json` falls back to the English text.
+- **Edit a translation:** open the language file, change the value (keep `{name}`, `{n}`, `{total}` style placeholders and the `<br>` / `<span>` in `home.hero_h1`), save, then bump the `?v=` number. Keys ending `_one` / `_other` are the singular / plural forms. `announce.items` is the list of rotating top-bar messages.
+- **Static page text** keeps its English text in the HTML (so search engines see English) and carries `data-i18n="key"` (or `data-i18n-html`, or `data-i18n-attr="aria-label:key;placeholder:key"`). Text built by JavaScript uses `MD.t("key", {vars})`.
+- **Products:** each product in `products.json` may have `"i18n": {"fr": {...}, "ht": {...}}` with `name`, `laceLabel`, `badge`, `description`, `details` (list) and `care`. Shared option names and values (Length, Density, Bundle set, Part, Size ...) are in the top-level `i18n.options` (keyed by option id, then by option value). Anything missing falls back to the English field, so a new product works untranslated.
+- **Which language shows:** `?lang=fr|ht|en` in the address (also saved) > the visitor's saved choice (`md_lang_v1` in the browser) > browser language (`fr*` -> French, `ht*` -> Kreyòl) > English. The switch is in the header (EN · FR · KR on desktop, a small "EN" menu on phones, and the full choice in the mobile menu). Switching changes the page in place and keeps the order.
+- WhatsApp messages (orders, wholesale, questions, updates, contact form) are written in the selected language. Phone numbers are not translated.
+- **The French and Kreyòl texts are machine-drafted and need review by native speakers** (`"_meta": {"reviewed": false}` in both files). Brand phrases (Maison Dorcin, Ti-Clémance, "Cheve Natirèl ak Pwodwi Bote", "An Gwo & An Detay") stay as they are.
 
 ## 4. Preview locally
 
