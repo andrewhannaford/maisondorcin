@@ -23,11 +23,11 @@ def fix_html(p):
     if t != s:
         p.write_text(t); print("updated", p.name)
 
-for f in ("index.html", "shop.html", "contact.html"):
+for f in ("index.html", "shop.html", "catalogue.html", "contact.html"):
     fix_html(site / f)
 
 d = json.load(open(site / "assets/data/products.json"))
-urls = ["/", "/shop.html", "/contact.html"] + ["/product.html?id=" + p["id"] for p in d["products"]]
+urls = ["/", "/shop.html", "/catalogue.html", "/contact.html"] + ["/product.html?id=" + p["id"] for p in d["products"]]
 xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
       "".join("  <url><loc>%s%s</loc></url>\n" % (BASE_URL, u) for u in urls) + "</urlset>\n"
 (site / "sitemap.xml").write_text(xml)

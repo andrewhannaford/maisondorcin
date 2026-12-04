@@ -23,6 +23,10 @@
     "nf": {
       "title": "Page not found | Maison Dorcin",
       "desc": "Page not found."
+    },
+    "catalogue": {
+      "title": "Catalogue | Maison Dorcin",
+      "desc": "Browse the Maison Dorcin catalogue: Lace Front wigs, colored bobs, pixie wigs, bundles, closures and frontals. View or download each flyer."
     }
   },
   "brand": {
@@ -87,7 +91,8 @@
     "mobile_aria": "Mobile",
     "shop_menu_aria": "Shop menu",
     "menu": "Menu",
-    "chat": "Chat on WhatsApp"
+    "chat": "Chat on WhatsApp",
+    "catalogue": "Catalogue"
   },
   "mega": {
     "feat_text": "Soft, full waves with natural movement."
@@ -96,22 +101,24 @@
     "straight": "Straight",
     "body-wave": "Body Wave",
     "deep-wave": "Deep Wave",
-    "loose-wave": "Loose Wave",
-    "water-wave": "Water Wave",
     "kinky-curly": "Kinky Curly",
-    "kinky-straight": "Kinky Straight",
-    "art_alt": "{name} texture illustration"
+    "curly": "Curly",
+    "jerry-curly": "Jerry Curly",
+    "burmese-curl": "Burmese Curl"
   },
   "lace": {
     "lace-front": "Lace Front",
-    "hd-lace": "HD Lace",
-    "glueless": "Glueless"
+    "closure": "Closure 5×5",
+    "frontal": "Frontal 13×4"
   },
   "cat": {
     "wigs": "Wigs",
     "bundles": "Bundles",
     "closures": "Closures & Frontals",
-    "beauty": "Beauty Products"
+    "beauty": "Beauty Products",
+    "lace-front-wigs": "Lace Front Wigs",
+    "bob-wigs": "Colored Bobs",
+    "pixie-wigs": "Pixie Wigs"
   },
   "art": {
     "suffix": "(illustration)"
@@ -243,7 +250,10 @@
     "visit_lead": "Message the location nearest you on WhatsApp, or call.",
     "follow": "Follow along",
     "reviews_eyebrow": "Kind words",
-    "reviews_title": "What customers say"
+    "reviews_title": "What customers say",
+    "coll_eyebrow": "Our collections",
+    "coll_title": "Find your style",
+    "coll_cat": "View the catalogue"
   },
   "shop": {
     "eyebrow": "The collection",
@@ -326,5 +336,20 @@
     "eyebrow": "Page not found",
     "text": "This page has wandered off. Let us help you find your way back.",
     "home": "Back home"
+  },
+  "catalogue": {
+    "eyebrow": "Our catalogue",
+    "h1": "Catalogue",
+    "sub": "Our five product lines, as presented on our flyers. View them here or download a copy to share.",
+    "view": "View",
+    "download": "Download",
+    "full": "Open full size",
+    "shop": "Shop this collection",
+    "note": "The flyers are in French.",
+    "alt_lace-front-wigs": "Maison Dorcin flyer: Lace Front Wigs",
+    "alt_bob-wigs": "Maison Dorcin flyer: Colored Bob Wigs",
+    "alt_pixie-wigs": "Maison Dorcin flyer: Pixie Wigs",
+    "alt_bundles": "Maison Dorcin flyer: Bundles",
+    "alt_closures": "Maison Dorcin flyer: Closures and Frontals"
   }
 }

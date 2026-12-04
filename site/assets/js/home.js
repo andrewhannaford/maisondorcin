@@ -3,6 +3,8 @@
   "use strict";
   var MD = window.MD, C = window.MD_CONFIG, $ = MD.$, ROOT = MD.ROOT, esc = MD.esc;
   var products = null;
+  /* the five product lines (photos come from assets/img/products/) */
+  var COLLECTIONS = [{ cat: "lace-front-wigs", img: "lace-body-wave" }, { cat: "bob-wigs", img: "bob-blue" }, { cat: "pixie-wigs", img: "pixie-13x4" }, { cat: "bundles", img: "bundle-body-wave" }, { cat: "closures", img: "collection-closures" }];
 
   function renderBest() {
     if (!products) return;
@@ -12,9 +14,13 @@
   }
   /* everything on this page that JS builds; runs once at start and again whenever the language changes */
   function render() {
+    var cg = $("#coll-grid");
+    cg.innerHTML = COLLECTIONS.map(function (c) {
+      return '<a class="coll rv" href="' + esc(ROOT + "shop.html?category=" + encodeURIComponent(c.cat)) + '"><div class="arch"><img src="' + esc(ROOT + "assets/img/products/" + c.img + ".webp") + '" alt="" width="320" height="400" loading="lazy"></div><div class="tex-tile__cap"><b>' + MD.th("cat." + c.cat) + "</b><span>" + MD.th("home.tile_shop") + "</span></div></a>";
+    }).join("");
     var grid = $("#tex-grid");
     grid.innerHTML = MD.TEXTURES.map(function (t) {
-      return '<a class="tex-tile rv" href="' + esc(ROOT + "shop.html?texture=" + encodeURIComponent(t.key)) + '"><div class="arch">' + MD.art({ kind: "wig", texture: t.key }, "light", MD.t("tex.art_alt", { name: t.label })) + '</div><div class="tex-tile__cap"><b>' + esc(t.label) + "</b><span>" + MD.th("home.tile_shop") + "</span></div></a>";
+      return '<a class="tex-tile rv" href="' + esc(ROOT + "shop.html?texture=" + encodeURIComponent(t.key)) + '"><div class="arch"><img src="' + esc(ROOT + t.img) + '" alt="" width="320" height="400" loading="lazy"></div><div class="tex-tile__cap"><b>' + esc(t.label) + "</b><span>" + MD.th("home.tile_shop") + "</span></div></a>";
     }).join("") + '<a class="tex-tile tex-tile--all rv" href="' + ROOT + 'shop.html"><div class="arch"><span class="tex-tile__disc"><img src="' + ROOT + 'assets/img/emblem.webp" alt="" width="52" height="55"></span><b>' + MD.th("nav.shop_all") + '</b><span class="kreyol" style="font-size:11px">' + MD.th("home.tile_all_sub") + '</span></div></a>';
 
     /* Customer quotes are dormant: nothing is rendered unless config.showReviews is true AND testimonials has real entries. */

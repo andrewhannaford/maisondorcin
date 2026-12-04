@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   var MD = (window.MD = window.MD || {});
-  var LANGS = ["en", "fr", "ht"], KEY = "md_lang_v1", VER = "4";
+  var LANGS = ["en", "fr", "ht"], KEY = "md_lang_v1", VER = "5";
   var ROOT = (document.body && document.body.dataset.root) || "";
   var dicts = {}, cur = "en";
   MD.LANGS = LANGS;

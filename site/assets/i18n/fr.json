@@ -7,11 +7,11 @@
   "meta": {
     "home": {
       "title": "Maison Dorcin | Ti-Clémance, New York — Cheveux naturels • Beauté • Lifestyle",
-      "desc": "Perruques en cheveux humains, tissages, closures et produits de beauté. Vente au détail et en gros depuis New York et Haïti. Commandez sur WhatsApp."
+      "desc": "Perruques en cheveux humains, mèches, closures et produits de beauté. Vente au détail et en gros depuis New York et Haïti. Commandez sur WhatsApp."
     },
     "shop": {
       "title": "Boutique | Maison Dorcin",
-      "desc": "Découvrez nos perruques, tissages, closures, frontals et produits de beauté par texture, longueur et type de dentelle."
+      "desc": "Découvrez nos perruques, mèches, closures, frontals et produits de beauté par texture, longueur et type de dentelle."
     },
     "product": {
       "title": "Produit | Maison Dorcin",
@@ -24,6 +24,10 @@
     "nf": {
       "title": "Page introuvable | Maison Dorcin",
       "desc": "Page introuvable."
+    },
+    "catalogue": {
+      "title": "Catalogue | Maison Dorcin",
+      "desc": "Parcourez le catalogue Maison Dorcin : perruques Lace Front, bobs colorés, perruques Pixie, mèches, closures et frontals. Consultez ou téléchargez chaque flyer."
     }
   },
   "brand": {
@@ -76,7 +80,7 @@
   "nav": {
     "shop": "Boutique",
     "wigs": "Perruques",
-    "bundles": "Tissages",
+    "bundles": "Mèches",
     "closures": "Closures et frontals",
     "beauty": "Beauté",
     "wholesale": "Vente en gros",
@@ -88,7 +92,8 @@
     "mobile_aria": "Mobile",
     "shop_menu_aria": "Menu boutique",
     "menu": "Menu",
-    "chat": "Discuter sur WhatsApp"
+    "chat": "Discuter sur WhatsApp",
+    "catalogue": "Catalogue"
   },
   "mega": {
     "feat_text": "Des ondulations souples et pleines, au mouvement naturel."
@@ -97,22 +102,24 @@
     "straight": "Lisse",
     "body-wave": "Body Wave",
     "deep-wave": "Deep Wave",
-    "loose-wave": "Loose Wave",
-    "water-wave": "Water Wave",
     "kinky-curly": "Kinky Curly",
-    "kinky-straight": "Kinky Straight",
-    "art_alt": "Illustration de la texture {name}"
+    "curly": "Curly (Bouclé)",
+    "jerry-curly": "Jerry Curly",
+    "burmese-curl": "Burmese Curl"
   },
   "lace": {
     "lace-front": "Lace Front",
-    "hd-lace": "HD Lace",
-    "glueless": "Sans colle"
+    "closure": "Closure 5×5",
+    "frontal": "Frontal 13×4"
   },
   "cat": {
     "wigs": "Perruques",
-    "bundles": "Tissages",
+    "bundles": "Mèches (Bundles)",
     "closures": "Closures et frontals",
-    "beauty": "Produits de beauté"
+    "beauty": "Produits de beauté",
+    "lace-front-wigs": "Perruques Lace Front",
+    "bob-wigs": "Bobs colorés",
+    "pixie-wigs": "Perruques Pixie"
   },
   "art": {
     "suffix": "(illustration)"
@@ -182,7 +189,7 @@
   "search": {
     "label": "Rechercher des produits",
     "dialog": "Recherche",
-    "placeholder": "Rechercher perruques, tissages, textures…",
+    "placeholder": "Rechercher perruques, mèches, textures…",
     "close": "Fermer la recherche",
     "beauty": "Beauté",
     "from": "à partir de",
@@ -191,7 +198,7 @@
   "home": {
     "hero_eyebrow": "Ti-Clémance · New York",
     "hero_h1": "Des cheveux à porter<br>comme <span class=\"gold-text nowrap\">une couronne</span>",
-    "hero_lead": "Perruques en cheveux humains, tissages, closures et essentiels beauté, de New York et d'Haïti, pour le quotidien comme pour votre salon.",
+    "hero_lead": "Perruques en cheveux humains, mèches, closures et essentiels beauté, de New York et d'Haïti, pour le quotidien comme pour votre salon.",
     "hero_cta1": "Voir les perruques",
     "hero_cta2": "Vente en gros",
     "hero_rule": "Cheveux naturels et produits de beauté",
@@ -233,9 +240,9 @@
     "salon_alt": "Intérieur de salon beige et chaleureux, avec des miroirs arqués rétroéclairés et des fauteuils crème sur pieds dorés",
     "whole_eyebrow": "Pour les salons et revendeurs",
     "whole_title": "Vente en gros et au détail",
-    "whole_lead": "Vous approvisionnez un salon ou lancez votre activité capillaire ? Renseignez-vous sur nos tissages, closures, frontals et produits de beauté en gros.",
+    "whole_lead": "Vous approvisionnez un salon ou lancez votre activité capillaire ? Renseignez-vous sur nos mèches, closures, frontals et produits de beauté en gros.",
     "whole_li1": "Tarifs de gros et minimums communiqués sur demande",
-    "whole_li2": "Tissages, closures, frontals, perruques et produits de beauté",
+    "whole_li2": "Mèches, closures, frontals, perruques et produits de beauté",
     "whole_li3": "Échangez directement avec notre équipe sur WhatsApp",
     "whole_btn": "Vente en gros · {loc}",
     "whole_panel": "Vente en gros et au détail",
@@ -244,13 +251,16 @@
     "visit_lead": "Écrivez à l'adresse la plus proche sur WhatsApp, ou appelez.",
     "follow": "Suivez-nous",
     "reviews_eyebrow": "Ils en parlent",
-    "reviews_title": "Ce que disent nos clients"
+    "reviews_title": "Ce que disent nos clients",
+    "coll_eyebrow": "Nos collections",
+    "coll_title": "Trouvez votre style",
+    "coll_cat": "Voir le catalogue"
   },
   "shop": {
     "eyebrow": "La collection",
     "title_all": "Toute la boutique",
     "search": "Recherche",
-    "sub": "Perruques, tissages, closures, frontals et produits de beauté.",
+    "sub": "Perruques, mèches, closures, frontals et produits de beauté.",
     "filters": "Filtres",
     "close_filters": "Fermer les filtres",
     "products_aria": "Produits",
@@ -327,5 +337,20 @@
     "eyebrow": "Page introuvable",
     "text": "Cette page s'est égarée. Laissez-nous vous aider à retrouver votre chemin.",
     "home": "Retour à l'accueil"
+  },
+  "catalogue": {
+    "eyebrow": "Notre catalogue",
+    "h1": "Catalogue",
+    "sub": "Nos cinq lignes de produits, telles que présentées sur nos flyers. Consultez-les ici ou téléchargez-en une copie à partager.",
+    "view": "Voir",
+    "download": "Télécharger",
+    "full": "Ouvrir en grand",
+    "shop": "Acheter cette collection",
+    "note": "Les flyers sont en français.",
+    "alt_lace-front-wigs": "Flyer Maison Dorcin : Perruques Lace Front",
+    "alt_bob-wigs": "Flyer Maison Dorcin : Perruques Bob Colorées",
+    "alt_pixie-wigs": "Flyer Maison Dorcin : Perruques Pixie",
+    "alt_bundles": "Flyer Maison Dorcin : Mèches / Bundles",
+    "alt_closures": "Flyer Maison Dorcin : Closures et Frontals"
   }
 }

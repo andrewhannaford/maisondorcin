@@ -1,616 +1,15 @@
 {
- "_comment": "PLACEHOLDER DATA: every product, name and price here is SAMPLE content for design purposes. The owner must replace it. To use a real photo, set \"images\": [\"assets/img/products/my-photo.webp\", ...] on a product (2+ images enables the thumbnail strip); otherwise the generated gold-line art is used. Prices are USD. price = basePrice + sum(option.add) (bundle sets multiply by `multiplier`). Ratings/reviews were removed (they were invented). To show real reviews later: set showReviews:true in assets/js/config.js and add to a product \"rating\": 4.8 and \"reviews\": [{\"name\":\"Aisha, Brooklyn\",\"text\":\"...\",\"rating\":5}]; nothing review-related renders otherwise. TRANSLATIONS: each product may carry \"i18n\": {\"fr\": {...}, \"ht\": {...}} with name, laceLabel, badge, description, details (list) and care. Missing fields fall back to the English ones above. Shared option labels (Length, Density, Part, ...) are in the top-level \"i18n.options\".",
+ "_comment": "PLACEHOLDER DATA: every PRICE here is a SAMPLE for design purposes (the hair product lines, names, options and photos come from the owner's flyers; the beauty items are still placeholders). The owner must set the real prices. Photos: \"images\": [\"assets/img/products/my-photo.webp\", ...] (first = main + card, second = card hover unless \"hoverImage\": <index> is set, 2+ enables the thumbnail strip); products without images use the generated gold-line art. An option value may carry \"image\": <index into images> to switch the main photo when chosen, and \"swatch\": \"#rrggbb\" to show a colour dot. Prices are USD. price = basePrice + sum(option.add) (bundle sets multiply by `multiplier`). Ratings/reviews were removed (they were invented). To show real reviews later: set showReviews:true in assets/js/config.js and add to a product \"rating\": 4.8 and \"reviews\": [{\"name\":\"Aisha, Brooklyn\",\"text\":\"...\",\"rating\":5}]; nothing review-related renders otherwise. TRANSLATIONS: each product may carry \"i18n\": {\"fr\": {...}, \"ht\": {...}} with name, laceLabel, badge, description, details (list) and care. Missing fields fall back to the English ones above. Shared option labels (Length, Color, Texture, Bundle set, ...) are in the top-level \"i18n.options\".",
  "placeholder": true,
  "currency": "USD",
- "i18n": {
-  "_comment": "Shared option labels for the fr/ht product text. Key = option id (or option id -> values keyed by the option value). Anything missing falls back to the English label in the product's own options.",
-  "options": {
-   "length": {
-    "label": {
-     "fr": "Longueur",
-     "ht": "Longè"
-    }
-   },
-   "density": {
-    "label": {
-     "fr": "Densité",
-     "ht": "Dansite"
-    }
-   },
-   "bundles": {
-    "label": {
-     "fr": "Lot de tissages",
-     "ht": "Seri bundles"
-    },
-    "values": {
-     "1": {
-      "fr": "1 tissage",
-      "ht": "1 bundle"
-     },
-     "3": {
-      "fr": "3 tissages",
-      "ht": "3 bundles"
-     },
-     "4": {
-      "fr": "3 tissages + closure",
-      "ht": "3 bundles + closure"
-     }
-    }
-   },
-   "part": {
-    "label": {
-     "fr": "Raie",
-     "ht": "Separasyon"
-    },
-    "values": {
-     "free": {
-      "fr": "Raie libre",
-      "ht": "Separasyon lib"
-     },
-     "middle": {
-      "fr": "Raie au milieu",
-      "ht": "Separasyon nan mitan"
-     },
-     "side": {
-      "fr": "Raie sur le côté",
-      "ht": "Separasyon sou kote"
-     }
-    }
-   },
-   "size": {
-    "label": {
-     "fr": "Taille",
-     "ht": "Gwosè"
-    }
-   }
-  }
- },
  "products": [
   {
-   "id": "body-wave-lace-front-wig",
-   "name": "Body Wave Lace Front Wig",
-   "category": "wigs",
-   "texture": "body-wave",
+   "id": "lace-front-jerry-curly-wig",
+   "name": "Jerry Curly Lace Front Wig",
+   "category": "lace-front-wigs",
+   "texture": "jerry-curly",
    "lace": "lace-front",
-   "laceLabel": "13x4 Transparent Lace Front",
-   "basePrice": 229,
-   "options": [
-    {
-     "id": "length",
-     "label": "Length",
-     "values": [
-      {
-       "label": "14\"",
-       "value": 14,
-       "add": 0
-      },
-      {
-       "label": "16\"",
-       "value": 16,
-       "add": 14
-      },
-      {
-       "label": "18\"",
-       "value": 18,
-       "add": 28
-      },
-      {
-       "label": "20\"",
-       "value": 20,
-       "add": 42
-      },
-      {
-       "label": "22\"",
-       "value": 22,
-       "add": 56
-      },
-      {
-       "label": "24\"",
-       "value": 24,
-       "add": 70
-      },
-      {
-       "label": "26\"",
-       "value": 26,
-       "add": 84
-      },
-      {
-       "label": "28\"",
-       "value": 28,
-       "add": 98
-      },
-      {
-       "label": "30\"",
-       "value": 30,
-       "add": 112
-      }
-     ]
-    },
-    {
-     "id": "density",
-     "label": "Density",
-     "values": [
-      {
-       "label": "150%",
-       "value": 150,
-       "add": 0
-      },
-      {
-       "label": "180%",
-       "value": 180,
-       "add": 45
-      },
-      {
-       "label": "200%",
-       "value": 200,
-       "add": 90
-      }
-     ]
-    }
-   ],
-   "lengths": [
-    14,
-    16,
-    18,
-    20,
-    22,
-    24,
-    26,
-    28,
-    30
-   ],
-   "badge": "Best Seller",
-   "bestseller": true,
-   "description": "Soft, bouncy body waves with a natural hairline. A versatile everyday wig that styles beautifully.",
-   "details": [
-    "Human hair wig, pre-styled and ready to wear",
-    "Texture: Body Wave",
-    "Lace: 13x4 Transparent Lace Front"
-   ],
-   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
-   "art": {
-    "kind": "wig",
-    "texture": "body-wave"
-   },
-   "images": [],
-   "placeholder": true,
-   "i18n": {
-    "fr": {
-     "name": "Perruque Lace Front Body Wave",
-     "description": "Des ondulations souples et pleines de rebond, avec une ligne frontale naturelle. Une perruque polyvalente pour tous les jours, facile à coiffer.",
-     "details": [
-      "Perruque en cheveux humains, coiffée et prête à porter",
-      "Texture : Body Wave",
-      "Dentelle : 13x4 Lace Front transparente"
-     ],
-     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
-     "laceLabel": "13x4 Lace Front transparente",
-     "badge": "Meilleure vente"
-    },
-    "ht": {
-     "name": "Perik Lace Front Body Wave",
-     "description": "Onn dou ki gen anpil mouvman, ak liy cheve natirèl devan. Yon perik ki bon pou chak jou epi ki fasil pou kowafe.",
-     "details": [
-      "Perik fèt ak cheve moun, deja kowafe e pare pou mete",
-      "Kalite cheve: Body Wave",
-      "Lace: 13x4 Lace Front transparan"
-     ],
-     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
-     "laceLabel": "13x4 Lace Front transparan",
-     "badge": "Pi vann"
-    }
-   }
-  },
-  {
-   "id": "deep-wave-hd-lace-wig",
-   "name": "Deep Wave HD Lace Closure Wig",
-   "category": "wigs",
-   "texture": "deep-wave",
-   "lace": "hd-lace",
-   "laceLabel": "5x5 HD Lace Closure",
-   "basePrice": 289,
-   "options": [
-    {
-     "id": "length",
-     "label": "Length",
-     "values": [
-      {
-       "label": "14\"",
-       "value": 14,
-       "add": 0
-      },
-      {
-       "label": "16\"",
-       "value": 16,
-       "add": 14
-      },
-      {
-       "label": "18\"",
-       "value": 18,
-       "add": 28
-      },
-      {
-       "label": "20\"",
-       "value": 20,
-       "add": 42
-      },
-      {
-       "label": "22\"",
-       "value": 22,
-       "add": 56
-      },
-      {
-       "label": "24\"",
-       "value": 24,
-       "add": 70
-      },
-      {
-       "label": "26\"",
-       "value": 26,
-       "add": 84
-      },
-      {
-       "label": "28\"",
-       "value": 28,
-       "add": 98
-      },
-      {
-       "label": "30\"",
-       "value": 30,
-       "add": 112
-      }
-     ]
-    },
-    {
-     "id": "density",
-     "label": "Density",
-     "values": [
-      {
-       "label": "150%",
-       "value": 150,
-       "add": 0
-      },
-      {
-       "label": "180%",
-       "value": 180,
-       "add": 45
-      },
-      {
-       "label": "200%",
-       "value": 200,
-       "add": 90
-      }
-     ]
-    }
-   ],
-   "lengths": [
-    14,
-    16,
-    18,
-    20,
-    22,
-    24,
-    26,
-    28,
-    30
-   ],
-   "badge": "New",
-   "bestseller": true,
-   "description": "Defined, springy deep waves on a melt-into-skin HD lace closure.",
-   "details": [
-    "Human hair wig, pre-styled and ready to wear",
-    "Texture: Deep Wave",
-    "Lace: 5x5 HD Lace Closure"
-   ],
-   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
-   "art": {
-    "kind": "wig",
-    "texture": "deep-wave"
-   },
-   "images": [],
-   "placeholder": true,
-   "i18n": {
-    "fr": {
-     "name": "Perruque Closure HD Lace Deep Wave",
-     "description": "Des ondulations profondes, bien définies et élastiques, sur une closure HD Lace qui se fond dans la peau.",
-     "details": [
-      "Perruque en cheveux humains, coiffée et prête à porter",
-      "Texture : Deep Wave",
-      "Dentelle : 5x5 Closure HD Lace"
-     ],
-     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
-     "laceLabel": "5x5 Closure HD Lace",
-     "badge": "Nouveau"
-    },
-    "ht": {
-     "name": "Perik Closure HD Lace Deep Wave",
-     "description": "Onn pwofon ki byen defini, sou yon closure HD Lace ki fonn nèt sou po a.",
-     "details": [
-      "Perik fèt ak cheve moun, deja kowafe e pare pou mete",
-      "Kalite cheve: Deep Wave",
-      "Lace: 5x5 Closure HD Lace"
-     ],
-     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
-     "laceLabel": "5x5 Closure HD Lace",
-     "badge": "Nouvo"
-    }
-   }
-  },
-  {
-   "id": "water-wave-glueless-wig",
-   "name": "Glueless Water Wave Wig",
-   "category": "wigs",
-   "texture": "water-wave",
-   "lace": "glueless",
-   "laceLabel": "Glueless, pre-cut lace",
-   "basePrice": 259,
-   "options": [
-    {
-     "id": "length",
-     "label": "Length",
-     "values": [
-      {
-       "label": "14\"",
-       "value": 14,
-       "add": 0
-      },
-      {
-       "label": "16\"",
-       "value": 16,
-       "add": 14
-      },
-      {
-       "label": "18\"",
-       "value": 18,
-       "add": 28
-      },
-      {
-       "label": "20\"",
-       "value": 20,
-       "add": 42
-      },
-      {
-       "label": "22\"",
-       "value": 22,
-       "add": 56
-      },
-      {
-       "label": "24\"",
-       "value": 24,
-       "add": 70
-      },
-      {
-       "label": "26\"",
-       "value": 26,
-       "add": 84
-      },
-      {
-       "label": "28\"",
-       "value": 28,
-       "add": 98
-      },
-      {
-       "label": "30\"",
-       "value": 30,
-       "add": 112
-      }
-     ]
-    },
-    {
-     "id": "density",
-     "label": "Density",
-     "values": [
-      {
-       "label": "150%",
-       "value": 150,
-       "add": 0
-      },
-      {
-       "label": "180%",
-       "value": 180,
-       "add": 45
-      },
-      {
-       "label": "200%",
-       "value": 200,
-       "add": 90
-      }
-     ]
-    }
-   ],
-   "lengths": [
-    14,
-    16,
-    18,
-    20,
-    22,
-    24,
-    26,
-    28,
-    30
-   ],
-   "badge": "Glueless",
-   "bestseller": true,
-   "description": "Wet-look water waves with a glueless cap: put it on and go, no adhesive needed.",
-   "details": [
-    "Human hair wig, pre-styled and ready to wear",
-    "Texture: Water Wave",
-    "Lace: Glueless, pre-cut lace"
-   ],
-   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
-   "art": {
-    "kind": "wig",
-    "texture": "water-wave"
-   },
-   "images": [],
-   "placeholder": true,
-   "i18n": {
-    "fr": {
-     "name": "Perruque sans colle Water Wave",
-     "description": "Des ondulations effet mouillé avec un bonnet sans colle : on l'enfile et c'est parti, sans adhésif.",
-     "details": [
-      "Perruque en cheveux humains, coiffée et prête à porter",
-      "Texture : Water Wave",
-      "Dentelle : Sans colle, dentelle prédécoupée"
-     ],
-     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
-     "laceLabel": "Sans colle, dentelle prédécoupée",
-     "badge": "Sans colle"
-    },
-    "ht": {
-     "name": "Perik Water Wave San Lakòl",
-     "description": "Onn dlo ki gen yon aparans mouye, ak yon bonè san lakòl: mete l epi ale, ou pa bezwen lakòl.",
-     "details": [
-      "Perik fèt ak cheve moun, deja kowafe e pare pou mete",
-      "Kalite cheve: Water Wave",
-      "Lace: San lakòl, lace deja koupe"
-     ],
-     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
-     "laceLabel": "San lakòl, lace deja koupe",
-     "badge": "San lakòl"
-    }
-   }
-  },
-  {
-   "id": "straight-hd-lace-front-wig",
-   "name": "Straight HD Lace Front Wig",
-   "category": "wigs",
-   "texture": "straight",
-   "lace": "hd-lace",
-   "laceLabel": "13x4 HD Lace Front",
-   "basePrice": 269,
-   "options": [
-    {
-     "id": "length",
-     "label": "Length",
-     "values": [
-      {
-       "label": "14\"",
-       "value": 14,
-       "add": 0
-      },
-      {
-       "label": "16\"",
-       "value": 16,
-       "add": 14
-      },
-      {
-       "label": "18\"",
-       "value": 18,
-       "add": 28
-      },
-      {
-       "label": "20\"",
-       "value": 20,
-       "add": 42
-      },
-      {
-       "label": "22\"",
-       "value": 22,
-       "add": 56
-      },
-      {
-       "label": "24\"",
-       "value": 24,
-       "add": 70
-      },
-      {
-       "label": "26\"",
-       "value": 26,
-       "add": 84
-      },
-      {
-       "label": "28\"",
-       "value": 28,
-       "add": 98
-      },
-      {
-       "label": "30\"",
-       "value": 30,
-       "add": 112
-      }
-     ]
-    },
-    {
-     "id": "density",
-     "label": "Density",
-     "values": [
-      {
-       "label": "150%",
-       "value": 150,
-       "add": 0
-      },
-      {
-       "label": "180%",
-       "value": 180,
-       "add": 45
-      },
-      {
-       "label": "200%",
-       "value": 200,
-       "add": 90
-      }
-     ]
-    }
-   ],
-   "lengths": [
-    14,
-    16,
-    18,
-    20,
-    22,
-    24,
-    26,
-    28,
-    30
-   ],
-   "badge": null,
-   "bestseller": false,
-   "description": "Sleek, silky straight hair with an invisible HD lace front.",
-   "details": [
-    "Human hair wig, pre-styled and ready to wear",
-    "Texture: Straight",
-    "Lace: 13x4 HD Lace Front"
-   ],
-   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
-   "art": {
-    "kind": "wig",
-    "texture": "straight"
-   },
-   "images": [],
-   "placeholder": true,
-   "i18n": {
-    "fr": {
-     "name": "Perruque Lace Front HD lisse",
-     "description": "Des cheveux lisses, soyeux et brillants, avec un lace front HD invisible.",
-     "details": [
-      "Perruque en cheveux humains, coiffée et prête à porter",
-      "Texture : Lisse",
-      "Dentelle : 13x4 Lace Front HD"
-     ],
-     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
-     "laceLabel": "13x4 Lace Front HD"
-    },
-    "ht": {
-     "name": "Perik Lace Front HD Dwat",
-     "description": "Cheve dwat ki dous e ki klere, ak yon lace front HD ou pa wè.",
-     "details": [
-      "Perik fèt ak cheve moun, deja kowafe e pare pou mete",
-      "Kalite cheve: Dwat",
-      "Lace: 13x4 Lace Front HD"
-     ],
-     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
-     "laceLabel": "13x4 Lace Front HD"
-    }
-   }
-  },
-  {
-   "id": "loose-wave-glueless-wig",
-   "name": "Loose Wave Glueless Wig",
-   "category": "wigs",
-   "texture": "loose-wave",
-   "lace": "glueless",
-   "laceLabel": "Glueless, pre-cut lace",
+   "laceLabel": "Lace Front",
    "basePrice": 249,
    "options": [
     {
@@ -618,403 +17,105 @@
      "label": "Length",
      "values": [
       {
+       "label": "12\"",
+       "value": 12,
+       "add": 0
+      },
+      {
        "label": "14\"",
        "value": 14,
-       "add": 0
+       "add": 14
       },
       {
        "label": "16\"",
        "value": 16,
-       "add": 14
+       "add": 28
       },
       {
        "label": "18\"",
        "value": 18,
-       "add": 28
+       "add": 42
       },
       {
        "label": "20\"",
        "value": 20,
-       "add": 42
-      },
-      {
-       "label": "22\"",
-       "value": 22,
        "add": 56
-      },
-      {
-       "label": "24\"",
-       "value": 24,
-       "add": 70
-      },
-      {
-       "label": "26\"",
-       "value": 26,
-       "add": 84
-      },
-      {
-       "label": "28\"",
-       "value": 28,
-       "add": 98
-      },
-      {
-       "label": "30\"",
-       "value": 30,
-       "add": 112
-      }
-     ]
-    },
-    {
-     "id": "density",
-     "label": "Density",
-     "values": [
-      {
-       "label": "150%",
-       "value": 150,
-       "add": 0
-      },
-      {
-       "label": "180%",
-       "value": 180,
-       "add": 45
-      },
-      {
-       "label": "200%",
-       "value": 200,
-       "add": 90
       }
      ]
     }
    ],
    "lengths": [
+    12,
     14,
     16,
     18,
-    20,
-    22,
-    24,
-    26,
-    28,
-    30
+    20
    ],
-   "badge": "Glueless",
-   "bestseller": false,
-   "description": "Relaxed, flowing loose waves in an easy glueless cap.",
-   "details": [
-    "Human hair wig, pre-styled and ready to wear",
-    "Texture: Loose Wave",
-    "Lace: Glueless, pre-cut lace"
-   ],
-   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
-   "art": {
-    "kind": "wig",
-    "texture": "loose-wave"
-   },
-   "images": [],
-   "placeholder": true,
-   "i18n": {
-    "fr": {
-     "name": "Perruque sans colle Loose Wave",
-     "description": "Des ondulations souples et fluides dans un bonnet sans colle, facile à porter.",
-     "details": [
-      "Perruque en cheveux humains, coiffée et prête à porter",
-      "Texture : Loose Wave",
-      "Dentelle : Sans colle, dentelle prédécoupée"
-     ],
-     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
-     "laceLabel": "Sans colle, dentelle prédécoupée",
-     "badge": "Sans colle"
-    },
-    "ht": {
-     "name": "Perik Loose Wave San Lakòl",
-     "description": "Onn lach ki koule bèl nan yon bonè san lakòl ki fasil pou mete.",
-     "details": [
-      "Perik fèt ak cheve moun, deja kowafe e pare pou mete",
-      "Kalite cheve: Loose Wave",
-      "Lace: San lakòl, lace deja koupe"
-     ],
-     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
-     "laceLabel": "San lakòl, lace deja koupe",
-     "badge": "San lakòl"
-    }
-   }
-  },
-  {
-   "id": "kinky-curly-lace-front-wig",
-   "name": "Kinky Curly Lace Front Wig",
-   "category": "wigs",
-   "texture": "kinky-curly",
-   "lace": "lace-front",
-   "laceLabel": "13x4 Transparent Lace Front",
-   "basePrice": 239,
-   "options": [
-    {
-     "id": "length",
-     "label": "Length",
-     "values": [
-      {
-       "label": "14\"",
-       "value": 14,
-       "add": 0
-      },
-      {
-       "label": "16\"",
-       "value": 16,
-       "add": 14
-      },
-      {
-       "label": "18\"",
-       "value": 18,
-       "add": 28
-      },
-      {
-       "label": "20\"",
-       "value": 20,
-       "add": 42
-      },
-      {
-       "label": "22\"",
-       "value": 22,
-       "add": 56
-      },
-      {
-       "label": "24\"",
-       "value": 24,
-       "add": 70
-      },
-      {
-       "label": "26\"",
-       "value": 26,
-       "add": 84
-      },
-      {
-       "label": "28\"",
-       "value": 28,
-       "add": 98
-      },
-      {
-       "label": "30\"",
-       "value": 30,
-       "add": 112
-      }
-     ]
-    },
-    {
-     "id": "density",
-     "label": "Density",
-     "values": [
-      {
-       "label": "150%",
-       "value": 150,
-       "add": 0
-      },
-      {
-       "label": "180%",
-       "value": 180,
-       "add": 45
-      },
-      {
-       "label": "200%",
-       "value": 200,
-       "add": 90
-      }
-     ]
-    }
-   ],
-   "lengths": [
-    14,
-    16,
-    18,
-    20,
-    22,
-    24,
-    26,
-    28,
-    30
-   ],
-   "badge": null,
+   "badge": "Best Seller",
    "bestseller": true,
-   "description": "Full, textured kinky curls that blend with natural hair for a lived-in look.",
+   "description": "Tight, defined curls full of volume.",
    "details": [
-    "Human hair wig, pre-styled and ready to wear",
-    "Texture: Kinky Curly",
-    "Lace: 13x4 Transparent Lace Front"
+    "100% human hair",
+    "Natural lace front",
+    "Premium quality",
+    "Natural look",
+    "Light and comfortable",
+    "Heat resistant",
+    "Long-lasting"
    ],
    "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
    "art": {
     "kind": "wig",
-    "texture": "kinky-curly"
+    "texture": "jerry-curly"
    },
-   "images": [],
+   "images": [
+    "assets/img/products/lace-jerry-curly.webp",
+    "assets/img/products/lace-jerry-curly-swatch.webp"
+   ],
    "placeholder": true,
    "i18n": {
     "fr": {
-     "name": "Perruque Lace Front Kinky Curly",
-     "description": "Des boucles crépues généreuses et texturées qui se fondent avec les cheveux naturels pour un rendu naturel.",
+     "name": "Perruque Lace Front Jerry Curly",
+     "description": "Boucles serrées, définies et pleines de volume.",
      "details": [
-      "Perruque en cheveux humains, coiffée et prête à porter",
-      "Texture : Kinky Curly",
-      "Dentelle : 13x4 Lace Front transparente"
+      "Cheveux 100 % humains",
+      "Lace front naturelle",
+      "Qualité premium",
+      "Aspect naturel",
+      "Légère et confortable",
+      "Résistante à la chaleur",
+      "Longue durée"
      ],
      "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
-     "laceLabel": "13x4 Lace Front transparente"
+     "laceLabel": "Lace Front",
+     "badge": "Meilleure vente"
     },
     "ht": {
-     "name": "Perik Lace Front Kinky Curly",
-     "description": "Boukl sere ki plen e ki gen anpil tèks, ki melanje ak cheve natirèl ou pou yon look natirèl.",
+     "name": "Perik Lace Front Jerry Curly",
+     "description": "Bouk sere, byen defini ki plen volim.",
      "details": [
-      "Perik fèt ak cheve moun, deja kowafe e pare pou mete",
-      "Kalite cheve: Kinky Curly",
-      "Lace: 13x4 Lace Front transparan"
+      "Cheve moun 100 %",
+      "Lace front natirèl",
+      "Kalite premium",
+      "Aparans natirèl",
+      "Lejè e konfòtab",
+      "Reziste chalè",
+      "Dire lontan"
      ],
      "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
-     "laceLabel": "13x4 Lace Front transparan"
+     "laceLabel": "Lace Front",
+     "badge": "Pi vann"
     }
    }
   },
   {
-   "id": "kinky-straight-lace-wig",
-   "name": "Kinky Straight Lace Front Wig",
-   "category": "wigs",
-   "texture": "kinky-straight",
+   "id": "lace-front-burmese-curl-wig",
+   "name": "Burmese Curl Lace Front Wig",
+   "category": "lace-front-wigs",
+   "texture": "burmese-curl",
    "lace": "lace-front",
-   "laceLabel": "13x4 Transparent Lace Front",
-   "basePrice": 239,
-   "options": [
-    {
-     "id": "length",
-     "label": "Length",
-     "values": [
-      {
-       "label": "14\"",
-       "value": 14,
-       "add": 0
-      },
-      {
-       "label": "16\"",
-       "value": 16,
-       "add": 14
-      },
-      {
-       "label": "18\"",
-       "value": 18,
-       "add": 28
-      },
-      {
-       "label": "20\"",
-       "value": 20,
-       "add": 42
-      },
-      {
-       "label": "22\"",
-       "value": 22,
-       "add": 56
-      },
-      {
-       "label": "24\"",
-       "value": 24,
-       "add": 70
-      },
-      {
-       "label": "26\"",
-       "value": 26,
-       "add": 84
-      },
-      {
-       "label": "28\"",
-       "value": 28,
-       "add": 98
-      },
-      {
-       "label": "30\"",
-       "value": 30,
-       "add": 112
-      }
-     ]
-    },
-    {
-     "id": "density",
-     "label": "Density",
-     "values": [
-      {
-       "label": "150%",
-       "value": 150,
-       "add": 0
-      },
-      {
-       "label": "180%",
-       "value": 180,
-       "add": 45
-      },
-      {
-       "label": "200%",
-       "value": 200,
-       "add": 90
-      }
-     ]
-    }
-   ],
-   "lengths": [
-    14,
-    16,
-    18,
-    20,
-    22,
-    24,
-    26,
-    28,
-    30
-   ],
-   "badge": "New",
-   "bestseller": false,
-   "description": "A blown-out, kinky straight texture with body and movement.",
-   "details": [
-    "Human hair wig, pre-styled and ready to wear",
-    "Texture: Kinky Straight",
-    "Lace: 13x4 Transparent Lace Front"
-   ],
-   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
-   "art": {
-    "kind": "wig",
-    "texture": "kinky-straight"
-   },
-   "images": [],
-   "placeholder": true,
-   "i18n": {
-    "fr": {
-     "name": "Perruque Lace Front Kinky Straight",
-     "description": "Une texture crépue lissée au brushing, avec du volume et du mouvement.",
-     "details": [
-      "Perruque en cheveux humains, coiffée et prête à porter",
-      "Texture : Kinky Straight",
-      "Dentelle : 13x4 Lace Front transparente"
-     ],
-     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
-     "laceLabel": "13x4 Lace Front transparente",
-     "badge": "Nouveau"
-    },
-    "ht": {
-     "name": "Perik Lace Front Kinky Straight",
-     "description": "Yon tèks kinky ki lis apre bwoushin, ak volim ak mouvman.",
-     "details": [
-      "Perik fèt ak cheve moun, deja kowafe e pare pou mete",
-      "Kalite cheve: Kinky Straight",
-      "Lace: 13x4 Lace Front transparan"
-     ],
-     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
-     "laceLabel": "13x4 Lace Front transparan",
-     "badge": "Nouvo"
-    }
-   }
-  },
-  {
-   "id": "body-wave-bundles",
-   "name": "Body Wave Bundles",
-   "category": "bundles",
-   "texture": "body-wave",
-   "lace": "none",
-   "laceLabel": "Bundles (no lace)",
-   "basePrice": 72,
+   "laceLabel": "Lace Front",
+   "basePrice": 259,
    "options": [
     {
      "id": "length",
@@ -1028,71 +129,22 @@
       {
        "label": "14\"",
        "value": 14,
-       "add": 9
+       "add": 14
       },
       {
        "label": "16\"",
        "value": 16,
-       "add": 18
+       "add": 28
       },
       {
        "label": "18\"",
        "value": 18,
-       "add": 27
+       "add": 42
       },
       {
        "label": "20\"",
        "value": 20,
-       "add": 36
-      },
-      {
-       "label": "22\"",
-       "value": 22,
-       "add": 45
-      },
-      {
-       "label": "24\"",
-       "value": 24,
-       "add": 54
-      },
-      {
-       "label": "26\"",
-       "value": 26,
-       "add": 63
-      },
-      {
-       "label": "28\"",
-       "value": 28,
-       "add": 72
-      },
-      {
-       "label": "30\"",
-       "value": 30,
-       "add": 81
-      }
-     ]
-    },
-    {
-     "id": "bundles",
-     "label": "Bundle set",
-     "values": [
-      {
-       "label": "1 bundle",
-       "value": 1,
-       "add": 0
-      },
-      {
-       "label": "3 bundles",
-       "value": 3,
-       "add": 0,
-       "multiplier": 3
-      },
-      {
-       "label": "3 bundles + closure",
-       "value": 4,
-       "add": 0,
-       "multiplier": 3,
-       "plus": 75
+       "add": 56
       }
      ]
     }
@@ -1102,65 +154,508 @@
     14,
     16,
     18,
-    20,
-    22,
-    24,
-    26,
-    28,
-    30
+    20
    ],
-   "badge": "Best Seller",
-   "bestseller": true,
-   "description": "Full, soft body wave bundles. Mix lengths for a natural, tapered look.",
+   "badge": null,
+   "bestseller": false,
+   "description": "Soft, dense, natural curls.",
    "details": [
-    "Human hair, sold per bundle or as a set",
-    "Wefted for sewing in or making custom units",
-    "Texture: Body Wave",
-    "Per-bundle price shown; sets are priced automatically"
+    "100% human hair",
+    "Natural lace front",
+    "Premium quality",
+    "Natural look",
+    "Light and comfortable",
+    "Heat resistant",
+    "Long-lasting"
    ],
    "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
    "art": {
-    "kind": "bundle",
-    "texture": "body-wave"
+    "kind": "wig",
+    "texture": "burmese-curl"
    },
-   "images": [],
+   "images": [
+    "assets/img/products/lace-burmese-curl.webp",
+    "assets/img/products/lace-burmese-curl-swatch.webp"
+   ],
    "placeholder": true,
    "i18n": {
     "fr": {
-     "name": "Tissages Body Wave",
-     "description": "Des tissages Body Wave pleins et doux. Mélangez les longueurs pour un effet dégradé naturel.",
+     "name": "Perruque Lace Front Burmese Curl",
+     "description": "Boucles souples, denses et naturelles.",
      "details": [
-      "Cheveux humains, vendus à l'unité ou en lot",
-      "Tissés en trame, pour la couture ou la fabrication de perruques sur mesure",
-      "Texture : Body Wave",
-      "Prix affiché par tissage ; les lots sont calculés automatiquement"
+      "Cheveux 100 % humains",
+      "Lace front naturelle",
+      "Qualité premium",
+      "Aspect naturel",
+      "Légère et confortable",
+      "Résistante à la chaleur",
+      "Longue durée"
      ],
      "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
-     "laceLabel": "Tissages (sans dentelle)",
+     "laceLabel": "Lace Front"
+    },
+    "ht": {
+     "name": "Perik Lace Front Burmese Curl",
+     "description": "Bouk mou, epè e natirèl.",
+     "details": [
+      "Cheve moun 100 %",
+      "Lace front natirèl",
+      "Kalite premium",
+      "Aparans natirèl",
+      "Lejè e konfòtab",
+      "Reziste chalè",
+      "Dire lontan"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "Lace Front"
+    }
+   }
+  },
+  {
+   "id": "lace-front-body-wave-wig",
+   "name": "Body Wave Lace Front Wig",
+   "category": "lace-front-wigs",
+   "texture": "body-wave",
+   "lace": "lace-front",
+   "laceLabel": "Lace Front",
+   "basePrice": 239,
+   "options": [
+    {
+     "id": "length",
+     "label": "Length",
+     "values": [
+      {
+       "label": "12\"",
+       "value": 12,
+       "add": 0
+      },
+      {
+       "label": "14\"",
+       "value": 14,
+       "add": 14
+      },
+      {
+       "label": "16\"",
+       "value": 16,
+       "add": 28
+      },
+      {
+       "label": "18\"",
+       "value": 18,
+       "add": 42
+      },
+      {
+       "label": "20\"",
+       "value": 20,
+       "add": 56
+      }
+     ]
+    }
+   ],
+   "lengths": [
+    12,
+    14,
+    16,
+    18,
+    20
+   ],
+   "badge": "Best Seller",
+   "bestseller": true,
+   "description": "Wide, elegant waves for a sophisticated look.",
+   "details": [
+    "100% human hair",
+    "Natural lace front",
+    "Premium quality",
+    "Natural look",
+    "Light and comfortable",
+    "Heat resistant",
+    "Long-lasting"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "wig",
+    "texture": "body-wave"
+   },
+   "images": [
+    "assets/img/products/lace-body-wave.webp",
+    "assets/img/products/lace-body-wave-swatch.webp"
+   ],
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Perruque Lace Front Body Wave",
+     "description": "Ondulations larges et élégantes pour un look sophistiqué.",
+     "details": [
+      "Cheveux 100 % humains",
+      "Lace front naturelle",
+      "Qualité premium",
+      "Aspect naturel",
+      "Légère et confortable",
+      "Résistante à la chaleur",
+      "Longue durée"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "Lace Front",
      "badge": "Meilleure vente"
     },
     "ht": {
-     "name": "Bundles Body Wave",
-     "description": "Bundles Body Wave ki plen e ki dous. Melanje longè yo pou yon look natirèl ki degrade.",
+     "name": "Perik Lace Front Body Wave",
+     "description": "Gwo onn elegan pou yon look sofistike.",
      "details": [
-      "Cheve moun, ki vann pa bundle oswa an seri",
-      "Gen trèm pou koud oswa pou fè perik sou mezi",
-      "Kalite cheve: Body Wave",
-      "Se pri chak bundle ki afiche; pri seri yo kalkile otomatikman"
+      "Cheve moun 100 %",
+      "Lace front natirèl",
+      "Kalite premium",
+      "Aparans natirèl",
+      "Lejè e konfòtab",
+      "Reziste chalè",
+      "Dire lontan"
      ],
      "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
-     "laceLabel": "Bundles (san lace)",
+     "laceLabel": "Lace Front",
      "badge": "Pi vann"
     }
    }
   },
   {
-   "id": "straight-bundles",
+   "id": "lace-front-straight-wig",
+   "name": "Straight Lace Front Wig",
+   "category": "lace-front-wigs",
+   "texture": "straight",
+   "lace": "lace-front",
+   "laceLabel": "Lace Front",
+   "basePrice": 229,
+   "options": [
+    {
+     "id": "length",
+     "label": "Length",
+     "values": [
+      {
+       "label": "12\"",
+       "value": 12,
+       "add": 0
+      },
+      {
+       "label": "14\"",
+       "value": 14,
+       "add": 14
+      },
+      {
+       "label": "16\"",
+       "value": 16,
+       "add": 28
+      },
+      {
+       "label": "18\"",
+       "value": 18,
+       "add": 42
+      },
+      {
+       "label": "20\"",
+       "value": 20,
+       "add": 56
+      }
+     ]
+    }
+   ],
+   "lengths": [
+    12,
+    14,
+    16,
+    18,
+    20
+   ],
+   "badge": null,
+   "bestseller": false,
+   "description": "Smooth, silky and timeless for a chic, refined look.",
+   "details": [
+    "100% human hair",
+    "Natural lace front",
+    "Premium quality",
+    "Natural look",
+    "Light and comfortable",
+    "Heat resistant",
+    "Long-lasting"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "wig",
+    "texture": "straight"
+   },
+   "images": [
+    "assets/img/products/lace-straight.webp",
+    "assets/img/products/lace-straight-swatch.webp"
+   ],
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Perruque Lace Front Straight (Lisse)",
+     "description": "Lisse, soyeuse et intemporelle pour un look chic et raffiné.",
+     "details": [
+      "Cheveux 100 % humains",
+      "Lace front naturelle",
+      "Qualité premium",
+      "Aspect naturel",
+      "Légère et confortable",
+      "Résistante à la chaleur",
+      "Longue durée"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "Lace Front"
+    },
+    "ht": {
+     "name": "Perik Lace Front Straight",
+     "description": "Lis, swa e ki pa janm pase mòd pou yon look chik e rafine.",
+     "details": [
+      "Cheve moun 100 %",
+      "Lace front natirèl",
+      "Kalite premium",
+      "Aparans natirèl",
+      "Lejè e konfòtab",
+      "Reziste chalè",
+      "Dire lontan"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "Lace Front"
+    }
+   }
+  },
+  {
+   "id": "colored-bob-wig",
+   "name": "Colored Bob Wig",
+   "category": "bob-wigs",
+   "texture": "straight",
+   "lace": "none",
+   "laceLabel": "Colored Bob",
+   "basePrice": 169,
+   "options": [
+    {
+     "id": "color",
+     "label": "Color",
+     "values": [
+      {
+       "label": "Classic Black",
+       "value": "black",
+       "add": 0,
+       "image": 0,
+       "swatch": "#14110f"
+      },
+      {
+       "label": "Orange",
+       "value": "orange",
+       "add": 15,
+       "image": 1,
+       "swatch": "#e8731c"
+      },
+      {
+       "label": "Mauve",
+       "value": "mauve",
+       "add": 15,
+       "image": 2,
+       "swatch": "#a56fa8"
+      },
+      {
+       "label": "Red",
+       "value": "red",
+       "add": 10,
+       "image": 3,
+       "swatch": "#c4162f"
+      },
+      {
+       "label": "Deep Blue",
+       "value": "deep-blue",
+       "add": 15,
+       "image": 4,
+       "swatch": "#1b3590"
+      },
+      {
+       "label": "Blonde",
+       "value": "blonde",
+       "add": 20,
+       "image": 5,
+       "swatch": "#e8cf9a"
+      }
+     ]
+    }
+   ],
+   "lengths": [],
+   "badge": "New",
+   "bestseller": true,
+   "description": "Modern, vibrant bobs for a bold, refined look.",
+   "details": [
+    "Vibrant, long-lasting colors",
+    "Smooth, silky texture",
+    "Light and comfortable",
+    "Natural, refined finish"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "wig",
+    "texture": "straight"
+   },
+   "images": [
+    "assets/img/products/bob-black.webp",
+    "assets/img/products/bob-orange.webp",
+    "assets/img/products/bob-mauve.webp",
+    "assets/img/products/bob-red.webp",
+    "assets/img/products/bob-blue.webp",
+    "assets/img/products/bob-blonde.webp"
+   ],
+   "placeholder": true,
+   "showCategory": true,
+   "i18n": {
+    "fr": {
+     "name": "Perruque Bob Colorée",
+     "description": "Des bobs modernes et vibrants pour un look audacieux et raffiné.",
+     "details": [
+      "Couleurs vibrantes et durables",
+      "Texture lisse et soyeuse",
+      "Légère et confortable",
+      "Finition naturelle et raffinée"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "Bob coloré",
+     "badge": "Nouveau"
+    },
+    "ht": {
+     "name": "Perik Bob Koulè",
+     "description": "Bob modèn ak vibran pou yon look odasye e rafine.",
+     "details": [
+      "Koulè vibran ki dire lontan",
+      "Tèks lis e swa",
+      "Lejè e konfòtab",
+      "Finisyon natirèl e rafine"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "Bob koulè",
+     "badge": "Nouvo"
+    }
+   }
+  },
+  {
+   "id": "pixie-mc-wig",
+   "name": "Pixie MC Classic Wig",
+   "category": "pixie-wigs",
+   "texture": "none",
+   "lace": "none",
+   "laceLabel": "Classic Pixie",
+   "basePrice": 149,
+   "options": [],
+   "lengths": [],
+   "badge": null,
+   "bestseller": false,
+   "description": "The classic pixie wig: a short, stylish cut with a natural effect.",
+   "details": [
+    "Short, stylish cut",
+    "Natural effect",
+    "Light and comfortable",
+    "Easy to maintain"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "wig",
+    "texture": "none"
+   },
+   "images": [
+    "assets/img/products/pixie-mc.webp",
+    "assets/img/products/pixie-mc-front.webp",
+    "assets/img/products/pixie-mc-back.webp"
+   ],
+   "placeholder": true,
+   "showCategory": true,
+   "i18n": {
+    "fr": {
+     "name": "Perruque Pixie MC Classique",
+     "description": "Perruque Pixie Classique : une coupe courte et stylée à l'effet naturel.",
+     "details": [
+      "Coupe courte et stylée",
+      "Effet naturel",
+      "Légère et confortable",
+      "Facile à entretenir"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "Pixie Classique"
+    },
+    "ht": {
+     "name": "Perik Pixie MC Klasik",
+     "description": "Perik pixie klasik la: yon koupe kout ak estil ki gen yon efè natirèl.",
+     "details": [
+      "Koupe kout ak estil",
+      "Efè natirèl",
+      "Lejè e konfòtab",
+      "Fasil pou antreni"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "Pixie Klasik"
+    }
+   }
+  },
+  {
+   "id": "pixie-13x4-lace-front-wig",
+   "name": "Pixie 13×4 Lace Front Wig",
+   "category": "pixie-wigs",
+   "texture": "none",
+   "lace": "lace-front",
+   "laceLabel": "Pixie Lace Front 13×4",
+   "basePrice": 189,
+   "options": [],
+   "lengths": [],
+   "badge": "New",
+   "bestseller": true,
+   "description": "Pixie lace front wig 13×4: a realistic finish with a free, natural part.",
+   "details": [
+    "13×4 lace front (free, natural part)",
+    "Realistic finish",
+    "Versatile style (part of your choice)",
+    "Perfect comfort and hold"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "wig",
+    "texture": "none"
+   },
+   "images": [
+    "assets/img/products/pixie-13x4.webp",
+    "assets/img/products/pixie-13x4-front.webp",
+    "assets/img/products/pixie-13x4-back.webp"
+   ],
+   "placeholder": true,
+   "showCategory": true,
+   "i18n": {
+    "fr": {
+     "name": "Perruque Pixie Lace Front 13×4",
+     "description": "Perruque Pixie Lace Front 13×4 : une finition réaliste, avec une raie libre et naturelle.",
+     "details": [
+      "Lace front 13×4 (raie libre et naturelle)",
+      "Finition réaliste",
+      "Style polyvalent (raie au choix)",
+      "Confort et maintien parfait"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "Pixie Lace Front 13×4",
+     "badge": "Nouveau"
+    },
+    "ht": {
+     "name": "Perik Pixie Lace Front 13×4",
+     "description": "Perik pixie lace front 13×4: yon finisyon reyalis, ak yon separasyon lib e natirèl.",
+     "details": [
+      "Lace front 13×4 (separasyon lib e natirèl)",
+      "Finisyon reyalis",
+      "Style polivalan (separasyon ou chwazi)",
+      "Konfò ak kenbe pafè"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "Pixie Lace Front 13×4",
+     "badge": "Nouvo"
+    }
+   }
+  },
+  {
+   "id": "bundles-straight",
    "name": "Straight Bundles",
    "category": "bundles",
    "texture": "straight",
    "lace": "none",
-   "laceLabel": "Bundles (no lace)",
+   "laceLabel": "Human Hair Bundles",
    "basePrice": 68,
    "options": [
     {
@@ -1168,54 +663,44 @@
      "label": "Length",
      "values": [
       {
-       "label": "12\"",
+       "label": "12\" (30 cm)",
        "value": 12,
        "add": 0
       },
       {
-       "label": "14\"",
+       "label": "14\" (35 cm)",
        "value": 14,
        "add": 9
       },
       {
-       "label": "16\"",
+       "label": "16\" (40 cm)",
        "value": 16,
        "add": 18
       },
       {
-       "label": "18\"",
+       "label": "18\" (45 cm)",
        "value": 18,
        "add": 27
       },
       {
-       "label": "20\"",
+       "label": "20\" (50 cm)",
        "value": 20,
        "add": 36
       },
       {
-       "label": "22\"",
+       "label": "22\" (55 cm)",
        "value": 22,
        "add": 45
       },
       {
-       "label": "24\"",
+       "label": "24\" (60 cm)",
        "value": 24,
        "add": 54
       },
       {
-       "label": "26\"",
+       "label": "26\" (65 cm)",
        "value": 26,
        "add": 63
-      },
-      {
-       "label": "28\"",
-       "value": 28,
-       "add": 72
-      },
-      {
-       "label": "30\"",
-       "value": 30,
-       "add": 81
       }
      ]
     },
@@ -1252,121 +737,133 @@
     20,
     22,
     24,
-    26,
-    28,
-    30
+    26
    ],
    "badge": null,
    "bestseller": false,
-   "description": "Silky straight bundles that hold a press or a curl.",
+   "description": "Straight bundles in 100% human hair. Premium quality, natural volume and long-lasting hold.",
    "details": [
-    "Human hair, sold per bundle or as a set",
-    "Wefted for sewing in or making custom units",
-    "Texture: Straight",
+    "100% human hair",
+    "Soft, natural shine",
+    "Long-lasting, frizz-free",
+    "Versatile: straighten, curl, color",
     "Per-bundle price shown; sets are priced automatically"
    ],
    "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
    "art": {
-    "kind": "bundle",
+    "kind": "wig",
     "texture": "straight"
    },
-   "images": [],
+   "images": [
+    "assets/img/products/bundle-straight.webp",
+    "assets/img/products/bundle-straight-bundles.webp"
+   ],
    "placeholder": true,
    "i18n": {
     "fr": {
-     "name": "Tissages lisses",
-     "description": "Des tissages lisses et soyeux qui tiennent le lissage comme la boucle.",
+     "name": "Mèches Lisses (Straight)",
+     "description": "Mèches Lisse (Straight) en cheveux 100 % humains. Qualité premium, volume naturel et tenue longue durée.",
      "details": [
-      "Cheveux humains, vendus à l'unité ou en lot",
-      "Tissés en trame, pour la couture ou la fabrication de perruques sur mesure",
-      "Texture : Lisse",
-      "Prix affiché par tissage ; les lots sont calculés automatiquement"
+      "Cheveux 100 % humains",
+      "Douceur et brillance naturelle",
+      "Longue durée sans frisottis",
+      "Polyvalent (lissage, boucles, coloration)",
+      "Prix affiché par mèche ; les lots sont calculés automatiquement"
      ],
      "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
-     "laceLabel": "Tissages (sans dentelle)"
+     "laceLabel": "Mèches / Bundles"
     },
     "ht": {
-     "name": "Bundles Dwat",
-     "description": "Bundles dwat ki dous kon swa, ki kenbe yon pres oswa yon boukl.",
+     "name": "Bundles Straight",
+     "description": "Bundles Straight an cheve moun 100 %. Kalite premium, volim natirèl ak kenbe lontan.",
      "details": [
-      "Cheve moun, ki vann pa bundle oswa an seri",
-      "Gen trèm pou koud oswa pou fè perik sou mezi",
-      "Kalite cheve: Dwat",
+      "Cheve moun 100 %",
+      "Dousè ak klète natirèl",
+      "Dire lontan san cheve wèdwèd",
+      "Polivalan (lise, boukle, kolore)",
       "Se pri chak bundle ki afiche; pri seri yo kalkile otomatikman"
      ],
      "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
-     "laceLabel": "Bundles (san lace)"
+     "laceLabel": "Bundles cheve moun"
     }
    }
   },
   {
-   "id": "hd-closure-body-wave",
-   "name": "5x5 HD Lace Closure, Body Wave",
-   "category": "closures",
+   "id": "bundles-body-wave",
+   "name": "Body Wave Bundles",
+   "category": "bundles",
    "texture": "body-wave",
-   "lace": "hd-lace",
-   "laceLabel": "5x5 HD Lace Closure",
-   "basePrice": 95,
+   "lace": "none",
+   "laceLabel": "Human Hair Bundles",
+   "basePrice": 72,
    "options": [
     {
      "id": "length",
      "label": "Length",
      "values": [
       {
-       "label": "12\"",
+       "label": "12\" (30 cm)",
        "value": 12,
        "add": 0
       },
       {
-       "label": "14\"",
+       "label": "14\" (35 cm)",
        "value": 14,
-       "add": 8
+       "add": 9
       },
       {
-       "label": "16\"",
+       "label": "16\" (40 cm)",
        "value": 16,
-       "add": 16
+       "add": 18
       },
       {
-       "label": "18\"",
+       "label": "18\" (45 cm)",
        "value": 18,
-       "add": 24
+       "add": 27
       },
       {
-       "label": "20\"",
+       "label": "20\" (50 cm)",
        "value": 20,
-       "add": 32
+       "add": 36
       },
       {
-       "label": "22\"",
+       "label": "22\" (55 cm)",
        "value": 22,
-       "add": 40
+       "add": 45
       },
       {
-       "label": "24\"",
+       "label": "24\" (60 cm)",
        "value": 24,
-       "add": 48
+       "add": 54
+      },
+      {
+       "label": "26\" (65 cm)",
+       "value": 26,
+       "add": 63
       }
      ]
     },
     {
-     "id": "part",
-     "label": "Part",
+     "id": "bundles",
+     "label": "Bundle set",
      "values": [
       {
-       "label": "Free part",
-       "value": "free",
+       "label": "1 bundle",
+       "value": 1,
        "add": 0
       },
       {
-       "label": "Middle part",
-       "value": "middle",
-       "add": 0
+       "label": "3 bundles",
+       "value": 3,
+       "add": 0,
+       "multiplier": 3
       },
       {
-       "label": "Side part",
-       "value": "side",
-       "add": 0
+       "label": "3 bundles + closure",
+       "value": 4,
+       "add": 0,
+       "multiplier": 3,
+       "plus": 75
       }
      ]
     }
@@ -1378,119 +875,414 @@
     18,
     20,
     22,
-    24
+    24,
+    26
+   ],
+   "badge": "Best Seller",
+   "bestseller": true,
+   "description": "Body Wave bundles in 100% human hair. Premium quality, natural volume and long-lasting hold.",
+   "details": [
+    "100% human hair",
+    "Soft, natural shine",
+    "Long-lasting, frizz-free",
+    "Versatile: straighten, curl, color",
+    "Per-bundle price shown; sets are priced automatically"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "wig",
+    "texture": "body-wave"
+   },
+   "images": [
+    "assets/img/products/bundle-body-wave.webp",
+    "assets/img/products/bundle-body-wave-bundles.webp"
+   ],
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Mèches Body Wave",
+     "description": "Mèches Body Wave en cheveux 100 % humains. Qualité premium, volume naturel et tenue longue durée.",
+     "details": [
+      "Cheveux 100 % humains",
+      "Douceur et brillance naturelle",
+      "Longue durée sans frisottis",
+      "Polyvalent (lissage, boucles, coloration)",
+      "Prix affiché par mèche ; les lots sont calculés automatiquement"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "Mèches / Bundles",
+     "badge": "Meilleure vente"
+    },
+    "ht": {
+     "name": "Bundles Body Wave",
+     "description": "Bundles Body Wave an cheve moun 100 %. Kalite premium, volim natirèl ak kenbe lontan.",
+     "details": [
+      "Cheve moun 100 %",
+      "Dousè ak klète natirèl",
+      "Dire lontan san cheve wèdwèd",
+      "Polivalan (lise, boukle, kolore)",
+      "Se pri chak bundle ki afiche; pri seri yo kalkile otomatikman"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "Bundles cheve moun",
+     "badge": "Pi vann"
+    }
+   }
+  },
+  {
+   "id": "bundles-deep-wave",
+   "name": "Deep Wave Bundles",
+   "category": "bundles",
+   "texture": "deep-wave",
+   "lace": "none",
+   "laceLabel": "Human Hair Bundles",
+   "basePrice": 76,
+   "options": [
+    {
+     "id": "length",
+     "label": "Length",
+     "values": [
+      {
+       "label": "12\" (30 cm)",
+       "value": 12,
+       "add": 0
+      },
+      {
+       "label": "14\" (35 cm)",
+       "value": 14,
+       "add": 9
+      },
+      {
+       "label": "16\" (40 cm)",
+       "value": 16,
+       "add": 18
+      },
+      {
+       "label": "18\" (45 cm)",
+       "value": 18,
+       "add": 27
+      },
+      {
+       "label": "20\" (50 cm)",
+       "value": 20,
+       "add": 36
+      },
+      {
+       "label": "22\" (55 cm)",
+       "value": 22,
+       "add": 45
+      },
+      {
+       "label": "24\" (60 cm)",
+       "value": 24,
+       "add": 54
+      },
+      {
+       "label": "26\" (65 cm)",
+       "value": 26,
+       "add": 63
+      }
+     ]
+    },
+    {
+     "id": "bundles",
+     "label": "Bundle set",
+     "values": [
+      {
+       "label": "1 bundle",
+       "value": 1,
+       "add": 0
+      },
+      {
+       "label": "3 bundles",
+       "value": 3,
+       "add": 0,
+       "multiplier": 3
+      },
+      {
+       "label": "3 bundles + closure",
+       "value": 4,
+       "add": 0,
+       "multiplier": 3,
+       "plus": 75
+      }
+     ]
+    }
+   ],
+   "lengths": [
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+   ],
+   "badge": null,
+   "bestseller": true,
+   "description": "Deep Wave bundles in 100% human hair. Premium quality, natural volume and long-lasting hold.",
+   "details": [
+    "100% human hair",
+    "Soft, natural shine",
+    "Long-lasting, frizz-free",
+    "Versatile: straighten, curl, color",
+    "Per-bundle price shown; sets are priced automatically"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "wig",
+    "texture": "deep-wave"
+   },
+   "images": [
+    "assets/img/products/bundle-deep-wave.webp",
+    "assets/img/products/bundle-deep-wave-bundles.webp"
+   ],
+   "placeholder": true,
+   "i18n": {
+    "fr": {
+     "name": "Mèches Deep Wave",
+     "description": "Mèches Deep Wave en cheveux 100 % humains. Qualité premium, volume naturel et tenue longue durée.",
+     "details": [
+      "Cheveux 100 % humains",
+      "Douceur et brillance naturelle",
+      "Longue durée sans frisottis",
+      "Polyvalent (lissage, boucles, coloration)",
+      "Prix affiché par mèche ; les lots sont calculés automatiquement"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "Mèches / Bundles"
+    },
+    "ht": {
+     "name": "Bundles Deep Wave",
+     "description": "Bundles Deep Wave an cheve moun 100 %. Kalite premium, volim natirèl ak kenbe lontan.",
+     "details": [
+      "Cheve moun 100 %",
+      "Dousè ak klète natirèl",
+      "Dire lontan san cheve wèdwèd",
+      "Polivalan (lise, boukle, kolore)",
+      "Se pri chak bundle ki afiche; pri seri yo kalkile otomatikman"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "Bundles cheve moun"
+    }
+   }
+  },
+  {
+   "id": "bundles-curly",
+   "name": "Curly Bundles",
+   "category": "bundles",
+   "texture": "curly",
+   "lace": "none",
+   "laceLabel": "Human Hair Bundles",
+   "basePrice": 76,
+   "options": [
+    {
+     "id": "length",
+     "label": "Length",
+     "values": [
+      {
+       "label": "12\" (30 cm)",
+       "value": 12,
+       "add": 0
+      },
+      {
+       "label": "14\" (35 cm)",
+       "value": 14,
+       "add": 9
+      },
+      {
+       "label": "16\" (40 cm)",
+       "value": 16,
+       "add": 18
+      },
+      {
+       "label": "18\" (45 cm)",
+       "value": 18,
+       "add": 27
+      },
+      {
+       "label": "20\" (50 cm)",
+       "value": 20,
+       "add": 36
+      },
+      {
+       "label": "22\" (55 cm)",
+       "value": 22,
+       "add": 45
+      },
+      {
+       "label": "24\" (60 cm)",
+       "value": 24,
+       "add": 54
+      },
+      {
+       "label": "26\" (65 cm)",
+       "value": 26,
+       "add": 63
+      }
+     ]
+    },
+    {
+     "id": "bundles",
+     "label": "Bundle set",
+     "values": [
+      {
+       "label": "1 bundle",
+       "value": 1,
+       "add": 0
+      },
+      {
+       "label": "3 bundles",
+       "value": 3,
+       "add": 0,
+       "multiplier": 3
+      },
+      {
+       "label": "3 bundles + closure",
+       "value": 4,
+       "add": 0,
+       "multiplier": 3,
+       "plus": 75
+      }
+     ]
+    }
+   ],
+   "lengths": [
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
    ],
    "badge": null,
    "bestseller": false,
-   "description": "A thin, near-invisible HD closure that finishes a bundle install seamlessly.",
+   "description": "Curly bundles in 100% human hair. Premium quality, natural volume and long-lasting hold.",
    "details": [
-    "Lace: 5x5 HD Lace Closure",
-    "Human hair, hand-tied on lace",
-    "Texture: Body Wave",
-    "Pairs with matching bundles"
+    "100% human hair",
+    "Soft, natural shine",
+    "Long-lasting, frizz-free",
+    "Versatile: straighten, curl, color",
+    "Per-bundle price shown; sets are priced automatically"
    ],
    "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
    "art": {
-    "kind": "closure",
-    "texture": "body-wave"
+    "kind": "wig",
+    "texture": "curly"
    },
-   "images": [],
+   "images": [
+    "assets/img/products/bundle-curly.webp",
+    "assets/img/products/bundle-curly-bundles.webp"
+   ],
    "placeholder": true,
    "i18n": {
     "fr": {
-     "name": "Closure HD Lace 5x5, Body Wave",
-     "description": "Une closure HD fine, presque invisible, qui finit votre pose de tissages en toute discrétion.",
+     "name": "Mèches Curly (Bouclées)",
+     "description": "Mèches Curly (Bouclé) en cheveux 100 % humains. Qualité premium, volume naturel et tenue longue durée.",
      "details": [
-      "Dentelle : 5x5 Closure HD Lace",
-      "Cheveux humains, noués à la main sur la dentelle",
-      "Texture : Body Wave",
-      "Se marie avec les tissages assortis"
+      "Cheveux 100 % humains",
+      "Douceur et brillance naturelle",
+      "Longue durée sans frisottis",
+      "Polyvalent (lissage, boucles, coloration)",
+      "Prix affiché par mèche ; les lots sont calculés automatiquement"
      ],
      "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
-     "laceLabel": "5x5 Closure HD Lace"
+     "laceLabel": "Mèches / Bundles"
     },
     "ht": {
-     "name": "Closure HD Lace 5x5, Body Wave",
-     "description": "Yon closure HD ki mens, prèske envizib, ki fini enstalasyon bundles yo san pwoblèm.",
+     "name": "Bundles Curly",
+     "description": "Bundles Curly (Boukle) an cheve moun 100 %. Kalite premium, volim natirèl ak kenbe lontan.",
      "details": [
-      "Lace: 5x5 Closure HD Lace",
-      "Cheve moun, nwe alamen sou lace la",
-      "Kalite cheve: Body Wave",
-      "Mache ak bundles ki menm kalite a"
+      "Cheve moun 100 %",
+      "Dousè ak klète natirèl",
+      "Dire lontan san cheve wèdwèd",
+      "Polivalan (lise, boukle, kolore)",
+      "Se pri chak bundle ki afiche; pri seri yo kalkile otomatikman"
      ],
      "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
-     "laceLabel": "5x5 Closure HD Lace"
+     "laceLabel": "Bundles cheve moun"
     }
    }
   },
   {
-   "id": "hd-frontal-deep-wave",
-   "name": "13x4 HD Lace Frontal, Deep Wave",
-   "category": "closures",
-   "texture": "deep-wave",
-   "lace": "hd-lace",
-   "laceLabel": "13x4 HD Lace Frontal",
-   "basePrice": 125,
+   "id": "bundles-kinky-curly",
+   "name": "Kinky Curly Bundles",
+   "category": "bundles",
+   "texture": "kinky-curly",
+   "lace": "none",
+   "laceLabel": "Human Hair Bundles",
+   "basePrice": 80,
    "options": [
     {
      "id": "length",
      "label": "Length",
      "values": [
       {
-       "label": "12\"",
+       "label": "12\" (30 cm)",
        "value": 12,
        "add": 0
       },
       {
-       "label": "14\"",
+       "label": "14\" (35 cm)",
        "value": 14,
-       "add": 8
+       "add": 9
       },
       {
-       "label": "16\"",
+       "label": "16\" (40 cm)",
        "value": 16,
-       "add": 16
+       "add": 18
       },
       {
-       "label": "18\"",
+       "label": "18\" (45 cm)",
        "value": 18,
-       "add": 24
+       "add": 27
       },
       {
-       "label": "20\"",
+       "label": "20\" (50 cm)",
        "value": 20,
-       "add": 32
+       "add": 36
       },
       {
-       "label": "22\"",
+       "label": "22\" (55 cm)",
        "value": 22,
-       "add": 40
+       "add": 45
       },
       {
-       "label": "24\"",
+       "label": "24\" (60 cm)",
        "value": 24,
-       "add": 48
+       "add": 54
+      },
+      {
+       "label": "26\" (65 cm)",
+       "value": 26,
+       "add": 63
       }
      ]
     },
     {
-     "id": "part",
-     "label": "Part",
+     "id": "bundles",
+     "label": "Bundle set",
      "values": [
       {
-       "label": "Free part",
-       "value": "free",
+       "label": "1 bundle",
+       "value": 1,
        "add": 0
       },
       {
-       "label": "Middle part",
-       "value": "middle",
-       "add": 0
+       "label": "3 bundles",
+       "value": 3,
+       "add": 0,
+       "multiplier": 3
       },
       {
-       "label": "Side part",
-       "value": "side",
-       "add": 0
+       "label": "3 bundles + closure",
+       "value": 4,
+       "add": 0,
+       "multiplier": 3,
+       "plus": 75
       }
      ]
     }
@@ -1502,50 +1294,281 @@
     18,
     20,
     22,
-    24
+    24,
+    26
    ],
-   "badge": "New",
+   "badge": null,
    "bestseller": false,
-   "description": "Ear-to-ear HD frontal for a fully versatile hairline and parting.",
+   "description": "Kinky Curly bundles in 100% human hair. Premium quality, natural volume and long-lasting hold.",
    "details": [
-    "Lace: 13x4 HD Lace Frontal",
-    "Human hair, hand-tied on lace",
-    "Texture: Deep Wave",
-    "Pairs with matching bundles"
+    "100% human hair",
+    "Soft, natural shine",
+    "Long-lasting, frizz-free",
+    "Versatile: straighten, curl, color",
+    "Per-bundle price shown; sets are priced automatically"
    ],
    "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
    "art": {
-    "kind": "closure",
-    "texture": "deep-wave"
+    "kind": "wig",
+    "texture": "kinky-curly"
    },
-   "images": [],
+   "images": [
+    "assets/img/products/bundle-kinky-curly.webp",
+    "assets/img/products/bundle-kinky-curly-bundles.webp"
+   ],
    "placeholder": true,
    "i18n": {
     "fr": {
-     "name": "Frontal HD Lace 13x4, Deep Wave",
-     "description": "Un frontal HD d'une oreille à l'autre pour une ligne frontale et une raie entièrement modulables.",
+     "name": "Mèches Kinky Curly (Crépu bouclé)",
+     "description": "Mèches Kinky Curly (Crépu bouclé) en cheveux 100 % humains. Qualité premium, volume naturel et tenue longue durée.",
      "details": [
-      "Dentelle : 13x4 Frontal HD Lace",
-      "Cheveux humains, noués à la main sur la dentelle",
-      "Texture : Deep Wave",
-      "Se marie avec les tissages assortis"
+      "Cheveux 100 % humains",
+      "Douceur et brillance naturelle",
+      "Longue durée sans frisottis",
+      "Polyvalent (lissage, boucles, coloration)",
+      "Prix affiché par mèche ; les lots sont calculés automatiquement"
      ],
      "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
-     "laceLabel": "13x4 Frontal HD Lace",
-     "badge": "Nouveau"
+     "laceLabel": "Mèches / Bundles"
     },
     "ht": {
-     "name": "Frontal HD Lace 13x4, Deep Wave",
-     "description": "Yon frontal HD ki ale soti nan yon zòrèy rive nan lòt la pou yon liy cheve ak yon separasyon ou ka fè jan ou vle.",
+     "name": "Bundles Kinky Curly",
+     "description": "Bundles Kinky Curly an cheve moun 100 %. Kalite premium, volim natirèl ak kenbe lontan.",
      "details": [
-      "Lace: 13x4 Frontal HD Lace",
-      "Cheve moun, nwe alamen sou lace la",
-      "Kalite cheve: Deep Wave",
-      "Mache ak bundles ki menm kalite a"
+      "Cheve moun 100 %",
+      "Dousè ak klète natirèl",
+      "Dire lontan san cheve wèdwèd",
+      "Polivalan (lise, boukle, kolore)",
+      "Se pri chak bundle ki afiche; pri seri yo kalkile otomatikman"
      ],
      "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
-     "laceLabel": "13x4 Frontal HD Lace",
-     "badge": "Nouvo"
+     "laceLabel": "Bundles cheve moun"
+    }
+   }
+  },
+  {
+   "id": "closure-5x5-lace",
+   "name": "5×5 Lace Closure",
+   "category": "closures",
+   "texture": "burmese-curl",
+   "lace": "closure",
+   "laceLabel": "Lace 5×5 Closure",
+   "basePrice": 89,
+   "options": [
+    {
+     "id": "texture",
+     "label": "Texture",
+     "values": [
+      {
+       "label": "Burmese Curl",
+       "value": "burmese-curl",
+       "add": 8,
+       "image": 0
+      },
+      {
+       "label": "Body Wave",
+       "value": "body-wave",
+       "add": 0,
+       "image": 1
+      },
+      {
+       "label": "Straight",
+       "value": "straight",
+       "add": 0,
+       "image": 2
+      },
+      {
+       "label": "Jerry Curly",
+       "value": "jerry-curly",
+       "add": 8,
+       "image": 3
+      }
+     ]
+    }
+   ],
+   "lengths": [],
+   "badge": null,
+   "bestseller": false,
+   "description": "A quality piece for an elegant, natural and long-lasting hairstyle. Available in several textures.",
+   "details": [
+    "5 × 5 inch lace",
+    "Natural finish",
+    "Free part (middle, side or zigzag)",
+    "Easy installation",
+    "Realistic look",
+    "100% human hair",
+    "Transparent HD lace",
+    "Easy to style",
+    "Long-lasting hold"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "wig",
+    "texture": "burmese-curl"
+   },
+   "images": [
+    "assets/img/products/closure-burmese-curl.webp",
+    "assets/img/products/closure-body-wave.webp",
+    "assets/img/products/closure-straight.webp",
+    "assets/img/products/closure-jerry-curly.webp",
+    "assets/img/products/closure-5x5-piece.webp",
+    "assets/img/products/closure-5x5-detail.webp"
+   ],
+   "placeholder": true,
+   "textures": [
+    "burmese-curl",
+    "body-wave",
+    "straight",
+    "jerry-curly"
+   ],
+   "hoverImage": 4,
+   "i18n": {
+    "fr": {
+     "name": "Closure Lace 5×5",
+     "description": "Une pièce de qualité pour une coiffure élégante, naturelle et durable. Disponible en plusieurs textures.",
+     "details": [
+      "Lace 5 × 5 pouces",
+      "Finition naturelle",
+      "Raie libre (milieu, côté ou en zigzag)",
+      "Installation facile",
+      "Aspect réaliste",
+      "Cheveux 100 % humains",
+      "Lace HD transparente",
+      "Facile à coiffer et à styliser",
+      "Longue tenue"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "Closure Lace 5×5"
+    },
+    "ht": {
+     "name": "Closure Lace 5×5",
+     "description": "Yon pyès kalite pou yon kowafi elegan, natirèl e ki dire lontan. Disponib nan plizyè tèks.",
+     "details": [
+      "Lace 5 × 5 pous",
+      "Finisyon natirèl",
+      "Separasyon lib (nan mitan, sou kote oswa zigzag)",
+      "Enstalasyon fasil",
+      "Aparans reyalis",
+      "Cheve moun 100 %",
+      "Lace HD transparan",
+      "Fasil pou kowafe e pou style",
+      "Kenbe lontan"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "Closure Lace 5×5"
+    }
+   }
+  },
+  {
+   "id": "frontal-13x4-lace",
+   "name": "13×4 Lace Frontal",
+   "category": "closures",
+   "texture": "burmese-curl",
+   "lace": "frontal",
+   "laceLabel": "Lace 13×4 Frontal",
+   "basePrice": 119,
+   "options": [
+    {
+     "id": "texture",
+     "label": "Texture",
+     "values": [
+      {
+       "label": "Burmese Curl",
+       "value": "burmese-curl",
+       "add": 18,
+       "image": 0
+      },
+      {
+       "label": "Body Wave",
+       "value": "body-wave",
+       "add": 10,
+       "image": 1
+      },
+      {
+       "label": "Straight",
+       "value": "straight",
+       "add": 10,
+       "image": 2
+      },
+      {
+       "label": "Jerry Curly",
+       "value": "jerry-curly",
+       "add": 18,
+       "image": 3
+      }
+     ]
+    }
+   ],
+   "lengths": [],
+   "badge": null,
+   "bestseller": false,
+   "description": "A quality piece for an elegant, natural and long-lasting hairstyle. Available in several textures.",
+   "details": [
+    "13 × 4 inch lace",
+    "Ear-to-ear frontal coverage",
+    "Free, versatile part",
+    "Natural, dense look",
+    "Ideal for a variety of styles",
+    "100% human hair",
+    "Transparent HD lace",
+    "Easy to style",
+    "Long-lasting hold"
+   ],
+   "care": "Wash with a sulfate-free shampoo, condition mid-lengths to ends, and air dry when possible. Store on a stand or in a satin bag.",
+   "art": {
+    "kind": "wig",
+    "texture": "burmese-curl"
+   },
+   "images": [
+    "assets/img/products/closure-burmese-curl.webp",
+    "assets/img/products/closure-body-wave.webp",
+    "assets/img/products/closure-straight.webp",
+    "assets/img/products/closure-jerry-curly.webp",
+    "assets/img/products/frontal-13x4-piece.webp",
+    "assets/img/products/frontal-13x4-detail.webp"
+   ],
+   "placeholder": true,
+   "textures": [
+    "burmese-curl",
+    "body-wave",
+    "straight",
+    "jerry-curly"
+   ],
+   "hoverImage": 4,
+   "i18n": {
+    "fr": {
+     "name": "Frontal Lace 13×4",
+     "description": "Une pièce de qualité pour une coiffure élégante, naturelle et durable. Disponible en plusieurs textures.",
+     "details": [
+      "Lace 13 × 4 pouces",
+      "Couverture frontale oreille à oreille",
+      "Raie libre et polyvalente",
+      "Look naturel et dense",
+      "Idéal pour des coiffures variées",
+      "Cheveux 100 % humains",
+      "Lace HD transparente",
+      "Facile à coiffer et à styliser",
+      "Longue tenue"
+     ],
+     "care": "Lavez avec un shampoing sans sulfate, appliquez un après-shampoing des longueurs aux pointes et laissez sécher à l'air libre dès que possible. Rangez sur un support ou dans une pochette en satin.",
+     "laceLabel": "Frontal Lace 13×4"
+    },
+    "ht": {
+     "name": "Frontal Lace 13×4",
+     "description": "Yon pyès kalite pou yon kowafi elegan, natirèl e ki dire lontan. Disponib nan plizyè tèks.",
+     "details": [
+      "Lace 13 × 4 pous",
+      "Kouvèti frontal soti youn zòrèy rive nan lòt",
+      "Separasyon lib e polivalan",
+      "Look natirèl e dans",
+      "Ideyal pou plizyè kalite kowafi",
+      "Cheve moun 100 %",
+      "Lace HD transparan",
+      "Fasil pou kowafe e pou style",
+      "Kenbe lontan"
+     ],
+     "care": "Lave l ak yon chanpou san sulfat, mete kondisyonè sou mitan cheve a jouk nan pwent yo, epi kite l sèch nan lè lè sa posib. Kenbe l sou yon sipò oswa nan yon sak satin.",
+     "laceLabel": "Frontal Lace 13×4"
     }
    }
   },
@@ -1728,5 +1751,86 @@
     }
    }
   }
- ]
+ ],
+ "i18n": {
+  "_comment": "Shared option labels for the fr/ht product text. Key = option id (or option id -> values keyed by the option value). Anything missing falls back to the English label in the product's own options.",
+  "options": {
+   "length": {
+    "label": {
+     "fr": "Longueur",
+     "ht": "Longè"
+    }
+   },
+   "bundles": {
+    "label": {
+     "fr": "Lot de mèches",
+     "ht": "Seri bundles"
+    },
+    "values": {
+     "1": {
+      "fr": "1 mèche",
+      "ht": "1 bundle"
+     },
+     "3": {
+      "fr": "3 mèches",
+      "ht": "3 bundles"
+     },
+     "4": {
+      "fr": "3 mèches + closure",
+      "ht": "3 bundles + closure"
+     }
+    }
+   },
+   "size": {
+    "label": {
+     "fr": "Taille",
+     "ht": "Gwosè"
+    }
+   },
+   "color": {
+    "label": {
+     "fr": "Couleur",
+     "ht": "Koulè"
+    },
+    "values": {
+     "black": {
+      "fr": "Noir Classique",
+      "ht": "Nwa Klasik"
+     },
+     "orange": {
+      "fr": "Orange",
+      "ht": "Zoranj"
+     },
+     "mauve": {
+      "fr": "Mauve",
+      "ht": "Mov"
+     },
+     "red": {
+      "fr": "Rouge",
+      "ht": "Wouj"
+     },
+     "deep-blue": {
+      "fr": "Bleu Profond",
+      "ht": "Ble Fonse"
+     },
+     "blonde": {
+      "fr": "Blonde",
+      "ht": "Blond"
+     }
+    }
+   },
+   "texture": {
+    "label": {
+     "fr": "Texture",
+     "ht": "Tekstir"
+    },
+    "values": {
+     "straight": {
+      "fr": "Lisse",
+      "ht": "Dwat"
+     }
+    }
+   }
+  }
+ }
 }

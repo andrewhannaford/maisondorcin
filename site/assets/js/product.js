@@ -43,14 +43,15 @@
     var sel = keep ? keep.sel : MD.defaults(p), touched = keep ? keep.touched : false;
     view = { p: p, sel: sel, get touched() { return touched; }, qty: keep ? keep.qty : "1" };
     var beauty = MD.t("pdp.beauty_suffix");
-    var eyebrow = p.texture !== "none" ? esc(MD.label(MD.TEXTURES, p.texture) + " · " + MD.pf(p, "laceLabel")) : '<span lang="ht">Pwodwi Bote</span>' + (beauty ? " · " + esc(beauty) : "");
+    var eyebrow = p.category !== "beauty" ? esc((p.showCategory ? [] : p.texture !== "none" && !(Array.isArray(p.textures) && p.textures.length > 1) ? [MD.label(MD.TEXTURES, p.texture)] : []).concat(MD.pf(p, "laceLabel")).join(" · ")) : '<span lang="ht">Pwodwi Bote</span>' + (beauty ? " · " + esc(beauty) : "");
     var ranged = p.options.some(function (o) { return o.values.length > 1; });
     var imgs = Array.isArray(p.images) ? p.images.filter(function (x) { return typeof x === "string" && x; }) : [];
     var multi = imgs.length >= 2;
-    var mainHTML, thumbsHTML = "";
+    var mainHTML, thumbsHTML = "", start = 0;
     if (imgs.length) {
-      mainHTML = imgs.map(function (src, i) { return '<div class="' + (i === 0 ? "is-on" : "") + '" data-v="' + i + '"><img src="' + esc(ROOT + src) + '" alt="' + esc(nm) + '"' + (i ? ' loading="lazy"' : "") + "></div>"; }).join("");
-      if (multi) thumbsHTML = '<div class="gallery__thumbs" role="group" aria-label="' + MD.th("pdp.images") + '">' + imgs.map(function (src, i) { return '<button type="button" aria-label="' + MD.th("pdp.show_image", { n: i + 1 }) + '" aria-pressed="' + (i === 0) + '" data-t="' + i + '"><img src="' + esc(ROOT + src) + '" alt=""></button>'; }).join("") + "</div>";
+      start = Math.max(0, MD.imgIndex(p, sel)); if (start >= imgs.length) start = 0;
+      mainHTML = imgs.map(function (src, i) { return '<div class="' + (i === start ? "is-on" : "") + '" data-v="' + i + '"><img src="' + esc(ROOT + src) + '" alt="' + esc(nm) + '" width="320" height="400"' + (i !== start ? ' loading="lazy"' : "") + "></div>"; }).join("");
+      if (multi) thumbsHTML = '<div class="gallery__thumbs" role="group" aria-label="' + MD.th("pdp.images") + '">' + imgs.map(function (src, i) { return '<button type="button" aria-label="' + MD.th("pdp.show_image", { n: i + 1 }) + '" aria-pressed="' + (i === start) + '" data-t="' + i + '"><img src="' + esc(ROOT + src) + '" alt="" width="68" height="85" loading="lazy"></button>'; }).join("") + "</div>";
     } else {
       mainHTML = '<div class="is-on" data-v="0">' + MD.productMedia(p, "light") + "</div>";   /* generated placeholder art: a single frame, no fake thumbnails */
     }
@@ -72,7 +73,12 @@
 
     var priceEl = $("#price"), qty = $("#qty"), add = $("#add"), ask = $("#ask"), st = $("#sticky"), stBtn = $("#sticky-btn");
     var fromHTML = function (unit) { return (ranged && !touched ? "<small>" + MD.th("card.from") + "</small>" : "") + MD.money(unit); };
-    var askLink = function () { return MD.waLink(MD.currentLoc(), MD.t("wa.ask", { name: nm, opts: MD.optText(p, sel) })); };
+    var askLink = function () { return MD.waLink(MD.currentLoc(), MD.noEmptyOpts(MD.t("wa.ask", { name: nm, opts: MD.optText(p, sel) }))); };
+    /* choosing a colour / texture that carries its own photo switches the main image (and the thumbnail highlight) */
+    var showImg = function (ix) {
+      Array.prototype.forEach.call(host.querySelectorAll("[data-t]"), function (b) { b.setAttribute("aria-pressed", b.dataset.t === String(ix)); });
+      Array.prototype.forEach.call(host.querySelectorAll(".gallery__main>div"), function (d) { d.classList.toggle("is-on", d.dataset.v === String(ix)); });
+    };
     var upd = function () {
       var unit = MD.price(p, sel), n = MD.clampQty(qty.value === "" ? 1 : qty.value);
       view.qty = qty.value;
@@ -88,7 +94,7 @@
       var n = MD.clampQty(qty.value);
       if (String(n) !== qty.value) qty.value = n;
     };
-    MD.optionsUI(p, $("#opts"), sel, function () { touched = true; upd(); }); upd();
+    MD.optionsUI(p, $("#opts"), sel, function () { touched = true; upd(); var ix = MD.imgIndex(p, sel); if (ix > -1 && imgs.length) showImg(ix); }); upd();
     host.onclick = function (e) {
       var q = e.target.closest("[data-q]"); if (q) { qty.value = MD.clampQty(MD.clampQty(qty.value) + parseInt(q.dataset.q, 10)); upd(); }
       var t = e.target.closest("[data-t]");
@@ -114,7 +120,8 @@
     if ("IntersectionObserver" in window) { var io = new IntersectionObserver(stick); io.observe(add); unbinders.push(function () { io.disconnect(); }); }
     stick();
 
-    var rel = MD.products.filter(function (x) { return x.id !== p.id && (x.texture === p.texture || x.category === p.category); }).slice(0, 4);
+    var rel = MD.products.filter(function (x) { return x.id !== p.id && (x.category === p.category || (p.texture !== "none" && x.texture === p.texture)); })
+      .sort(function (a, b) { return (b.category === p.category) - (a.category === p.category); }).slice(0, 4);
     if (rel.length) { $("#related").innerHTML = rel.map(MD.card).join(""); $("#related-wrap").hidden = false; }
   }
 

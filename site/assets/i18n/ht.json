@@ -24,6 +24,10 @@
     "nf": {
       "title": "Paj la pa jwenn | Maison Dorcin",
       "desc": "Paj la pa jwenn."
+    },
+    "catalogue": {
+      "title": "Katalòg | Maison Dorcin",
+      "desc": "Gade katalòg Maison Dorcin: perik Lace Front, bob koulè, perik Pixie, bundles, closures ak frontals. Gade oswa telechaje chak flyer."
     }
   },
   "brand": {
@@ -87,7 +91,8 @@
     "mobile_aria": "Mobil",
     "shop_menu_aria": "Meni achte",
     "menu": "Meni",
-    "chat": "Pale nou sou WhatsApp"
+    "chat": "Pale nou sou WhatsApp",
+    "catalogue": "Katalòg"
   },
   "mega": {
     "feat_text": "Onn dou ki plen, ak mouvman natirèl."
@@ -96,22 +101,24 @@
     "straight": "Dwat",
     "body-wave": "Body Wave",
     "deep-wave": "Deep Wave",
-    "loose-wave": "Loose Wave",
-    "water-wave": "Water Wave",
     "kinky-curly": "Kinky Curly",
-    "kinky-straight": "Kinky Straight",
-    "art_alt": "Desen tekstir {name}"
+    "curly": "Curly (Boukle)",
+    "jerry-curly": "Jerry Curly",
+    "burmese-curl": "Burmese Curl"
   },
   "lace": {
     "lace-front": "Lace Front",
-    "hd-lace": "HD Lace",
-    "glueless": "San lakòl"
+    "closure": "Closure 5×5",
+    "frontal": "Frontal 13×4"
   },
   "cat": {
     "wigs": "Perik",
     "bundles": "Bundles",
     "closures": "Closures ak Frontals",
-    "beauty": "Pwodwi Bote"
+    "beauty": "Pwodwi Bote",
+    "lace-front-wigs": "Perik Lace Front",
+    "bob-wigs": "Bob Koulè",
+    "pixie-wigs": "Perik Pixie"
   },
   "art": {
     "suffix": "(desen)"
@@ -243,7 +250,10 @@
     "visit_lead": "Voye yon mesaj bay kote ki pi pre ou a sou WhatsApp, oswa rele.",
     "follow": "Swiv nou",
     "reviews_eyebrow": "Bon pawòl",
-    "reviews_title": "Sa kliyan yo di"
+    "reviews_title": "Sa kliyan yo di",
+    "coll_eyebrow": "Koleksyon nou yo",
+    "coll_title": "Jwenn style ou",
+    "coll_cat": "Gade katalòg la"
   },
   "shop": {
     "eyebrow": "Koleksyon an",
@@ -326,5 +336,20 @@
     "eyebrow": "Paj la pa jwenn",
     "text": "Paj sa a pèdi wout li. Kite nou ede w jwenn chemen retou a.",
     "home": "Tounen nan akèy"
+  },
+  "catalogue": {
+    "eyebrow": "Katalòg nou",
+    "h1": "Katalòg",
+    "sub": "Senk liy pwodwi nou yo, jan yo prezante sou flyer nou yo. Gade yo isit la oswa telechaje yon kopi pou pataje.",
+    "view": "Gade",
+    "download": "Telechaje",
+    "full": "Louvri an gwo",
+    "shop": "Achte koleksyon sa a",
+    "note": "Flyer yo an franse.",
+    "alt_lace-front-wigs": "Flyer Maison Dorcin: Perik Lace Front",
+    "alt_bob-wigs": "Flyer Maison Dorcin: Perik Bob Koulè",
+    "alt_pixie-wigs": "Flyer Maison Dorcin: Perik Pixie",
+    "alt_bundles": "Flyer Maison Dorcin: Bundles",
+    "alt_closures": "Flyer Maison Dorcin: Closures ak Frontals"
   }
 }

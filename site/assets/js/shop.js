@@ -2,10 +2,10 @@
 (function () {
   "use strict";
   var MD = window.MD, $ = MD.$, $$ = MD.$$, ROOT = MD.ROOT;
-  var LENGTHS = []; for (var l = 12; l <= 30; l += 2) LENGTHS.push(l);
+  var LENGTHS = []; for (var l = 12; l <= 30; l += 2) LENGTHS.push(l);   /* only lengths some product really has are shown */
   var GROUPS = [
     { id: "category", get label() { return MD.t("shop.g_category"); }, list: MD.CATS, get: function (p) { return [p.category]; } },
-    { id: "texture", get label() { return MD.t("shop.g_texture"); }, list: MD.TEXTURES, get: function (p) { return [p.texture]; } },
+    { id: "texture", get label() { return MD.t("shop.g_texture"); }, list: MD.TEXTURES, get: function (p) { return Array.isArray(p.textures) && p.textures.length ? p.textures : [p.texture]; } },
     { id: "length", get label() { return MD.t("shop.g_length"); }, list: LENGTHS.map(function (n) { return { key: String(n), label: n + '"' }; }), get: function (p) { return (p.lengths || []).map(String); }, chips: true },
     { id: "lace", get label() { return MD.t("shop.g_lace"); }, list: MD.LACES, get: function (p) { return [p.lace]; } }
   ];
@@ -18,7 +18,11 @@
     GROUPS.forEach(function (g) {
       var ok = {}; g.list.forEach(function (o) { ok[o.key] = 1; });
       var out = [];
-      (u.get(g.id) || "").toLowerCase().split(",").forEach(function (k) { k = k.trim(); if (has(ok, k) && out.indexOf(k) < 0) out.push(k); });
+      (u.get(g.id) || "").toLowerCase().split(",").forEach(function (k) {
+        k = k.trim();
+        if (g.id === "category" && k === "wigs") { MD.WIGCATS.forEach(function (w) { if (out.indexOf(w) < 0) out.push(w); }); return; }   /* shortcut for all wig types */
+        if (has(ok, k) && out.indexOf(k) < 0) out.push(k);
+      });
       state[g.id] = out;
     });
     var so = u.get("sort"); state.sort = so && has(SORT, so) ? so : "featured";
@@ -49,7 +53,10 @@
 
   function renderFilters(all) {
     $("#fgroups").innerHTML = GROUPS.map(function (g) {
-      var items = g.list.map(function (o) {
+      /* never offer a value no product has (and keep a selected one so it can be unticked) */
+      var shown = g.list.filter(function (o) { return state[g.id].indexOf(o.key) > -1 || all.some(function (p) { return g.get(p).indexOf(o.key) > -1; }); });
+      if (!shown.length) return "";
+      var items = shown.map(function (o) {
         var n = all.filter(function (p) { return match(p, g.id) && g.get(p).indexOf(o.key) > -1; }).length;
         var chk = state[g.id].indexOf(o.key) > -1;
         if (g.chips) return '<label class="chip chip--sq"><input type="checkbox" data-g="' + g.id + '" value="' + o.key + '"' + (chk ? " checked" : "") + (n === 0 && !chk ? " disabled" : "") + "><span" + (n === 0 && !chk ? ' style="opacity:.4"' : "") + ">" + MD.esc(o.label) + "</span></label>";
@@ -73,7 +80,9 @@
     if (state.q) tags.push('<span class="tag">“' + MD.esc(state.q) + '”<button type="button" data-rm="q:" aria-label="' + MD.th("shop.clear_search") + '">×</button></span>');
     $("#active").innerHTML = tags.join("") + (tags.length > 1 ? '<button class="clear-pill" type="button" data-clear>' + MD.th("shop.clear_all") + '</button>' : "");
     // heading
+    var allWigs = state.category.length === MD.WIGCATS.length && MD.WIGCATS.every(function (w) { return state.category.indexOf(w) > -1; });
     var named = state.texture.length === 1 && !state.category.length && !state.lace.length ? MD.label(MD.TEXTURES, state.texture[0]) :
+      allWigs && !state.texture.length && !state.lace.length ? MD.t("cat.wigs") :
       state.category.length === 1 && !state.texture.length ? MD.label(MD.CATS, state.category[0]) :
       state.lace.length === 1 && !state.texture.length && !state.category.length ? MD.label(MD.LACES, state.lace[0]) : null;
     var t = named || (state.q ? MD.t("shop.search") : MD.t("shop.title_all"));

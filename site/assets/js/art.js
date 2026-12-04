@@ -36,25 +36,10 @@
       for (var i = 0; i < n; i++) { var x = 44 + i * 11, ph = (i * 9) % h;
         out.push({ d: waveLine(x, 30 - ph, 470, h, 21, 0), w: 1 + R() * 0.9, o: 0.5 + R() * 0.5 }); }
       return out; },
-    "loose-wave": function (R) {
-      var out = [], h = 118, n = 22;
-      for (var i = 0; i < n; i++) { var x = 44 + i * 14, ph = (i * 17) % h;
-        out.push({ d: waveLine(x, 20 - ph, 470, h, 30, i % 2), w: 0.9 + R() * 0.9, o: 0.5 + R() * 0.5 }); }
-      return out; },
-    "water-wave": function (R) {
-      var out = [], h = 36, n = 36;
-      for (var i = 0; i < n; i++) { var x = 44 + i * 8.6, ph = (i * 5.5) % h;
-        out.push({ d: waveLine(x, 24 - ph, 470, h, 14, 0), w: 0.8 + R() * 0.7, o: 0.45 + R() * 0.55 }); }
-      return out; },
     "kinky-curly": function (R) {
       var out = [], n = 13;
       for (var i = 0; i < n; i++) { var x = 58 + i * 23, ph = R() * 14;
         out.push({ d: coilLine(x, 30 - ph, 470, 15, 11), w: 1.4 + R() * 0.8, o: 0.55 + R() * 0.45 }); }
-      return out; },
-    "kinky-straight": function (R) {
-      var out = [], h = 15, n = 34;
-      for (var i = 0; i < n; i++) { var x = 46 + i * 9, ph = (i * 4) % h;
-        out.push({ d: waveLine(x, 20 - ph, 470, h, 4.5, i % 2), w: 0.9 + R() * 0.6, o: 0.5 + R() * 0.5 }); }
       return out; }
   };
 
@@ -142,12 +127,15 @@
     return svg + '</svg>';
   };
 
-  /* Returns the product's art html: real photos if `images` is set, else generated art. */
-  MD.productMedia = function (p, variant, extraClass) {
+  /* Returns the product's art html: real photos if `images` is set, else generated art.
+     `idx` (optional) forces a specific image (used when an option value carries its own photo); otherwise the main image is images[0],
+     and the "sand" (card hover) variant shows images[hoverImage] or images[1]. */
+  MD.productMedia = function (p, variant, extraClass, idx) {
     variant = variant === "ivory" ? "sand" : (!variant || variant === "dark") ? "light" : variant;
     if (p.images && p.images.length) {
-      var idx = variant === "sand" ? Math.min(1, p.images.length - 1) : variant === "detail" ? Math.min(2, p.images.length - 1) : 0;
-      return '<img class="' + (extraClass || "") + '" src="' + esc(ROOT() + p.images[idx]) + '" alt="' + esc(MD.pf ? MD.pf(p, "name") : p.name) + '" loading="lazy">';
+      var last = p.images.length - 1;
+      var i = typeof idx === "number" && idx >= 0 && idx <= last ? idx : variant === "sand" ? Math.min(typeof p.hoverImage === "number" ? p.hoverImage : 1, last) : variant === "detail" ? Math.min(2, last) : 0;
+      return '<img class="' + (extraClass || "") + '" src="' + esc(ROOT() + p.images[i]) + '" alt="' + esc(MD.pf ? MD.pf(p, "name") : p.name) + '" width="320" height="400" loading="lazy">';
     }
     return MD.art(p.art, variant, (MD.pf ? MD.pf(p, "name") : p.name) + " " + (MD.t ? MD.t("art.suffix") : "(illustration)"));
   };

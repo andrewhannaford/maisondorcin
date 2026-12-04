@@ -15,9 +15,14 @@
 
   /* labels come from the dictionaries (tex.*, lace.*, cat.*) so they follow the selected language */
   var mkList = function (prefix, keys) { return keys.map(function (k) { return { key: k, get label() { return MD.t(prefix + "." + k); } }; }); };
-  MD.TEXTURES = mkList("tex", ["straight", "body-wave", "deep-wave", "loose-wave", "water-wave", "kinky-curly", "kinky-straight"]);
-  MD.LACES = mkList("lace", ["lace-front", "hd-lace", "glueless"]);
-  MD.CATS = mkList("cat", ["wigs", "bundles", "closures", "beauty"]);
+  MD.TEXTURES = mkList("tex", ["straight", "body-wave", "deep-wave", "curly", "kinky-curly", "jerry-curly", "burmese-curl"]);
+  MD.LACES = mkList("lace", ["lace-front", "closure", "frontal"]);
+  MD.WIGCATS = ["lace-front-wigs", "bob-wigs", "pixie-wigs"];   /* ?category=wigs is a shortcut for all three */
+  MD.CATS = mkList("cat", MD.WIGCATS.concat(["bundles", "closures", "beauty"]));
+  /* photo used for each texture on the home tiles (bundle photos, or the texture swatch where the flyers have no bundle shot) */
+  var TEX_IMG = { "straight": "bundle-straight-bundles", "body-wave": "bundle-body-wave-bundles", "deep-wave": "bundle-deep-wave-bundles", "curly": "bundle-curly-bundles", "kinky-curly": "bundle-kinky-curly-bundles", "jerry-curly": "lace-jerry-curly-swatch", "burmese-curl": "lace-burmese-curl-swatch" };
+  MD.TEXTURES.forEach(function (t) { t.img = "assets/img/products/" + TEX_IMG[t.key] + ".webp"; });
+  MD.isWigCat = function (k) { return MD.WIGCATS.indexOf(k) > -1; };
   MD.label = function (list, key) { for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i].label; return key; };
 
   /* ---------- icons ---------- */
@@ -53,7 +58,7 @@
   MD.loadFailed = false;
   MD.load = function () {
     if (!dataP) {
-      dataP = fetch(ROOT + "assets/data/products.json?v=4").then(function (r) { if (!r.ok) throw new Error("products " + r.status); return r.json(); }).then(function (d) {
+      dataP = fetch(ROOT + "assets/data/products.json?v=5").then(function (r) { if (!r.ok) throw new Error("products " + r.status); return r.json(); }).then(function (d) {
         if (!d || !Array.isArray(d.products)) throw new Error("products: bad data");
         var by = Object.create(null);
         d.products.forEach(function (p) { by[p.id] = p; });
@@ -91,6 +96,33 @@
   };
   MD.fromPrice = function (p) { return MD.price(p, MD.defaults(p)); };
   MD.optText = function (p, sel) { return pick(p, sel).map(function (x) { return MD.valLabel(x.opt, x.val); }).join(" · "); };
+  /* WhatsApp text for products with no options: "Name ()" becomes "Name" */
+  MD.noEmptyOpts = function (s) { return s.replace(/ \(\)/g, ""); };
+  /* Photo index of the chosen option value (a value may carry "image": index into p.images, or an exact path from it); -1 when none does */
+  MD.imgIndex = function (p, sel) {
+    var imgs = Array.isArray(p.images) ? p.images : [], out = -1;
+    if (!imgs.length) return -1;
+    pick(p, sel).forEach(function (x) {
+      var im = x.val.image, i = typeof im === "string" ? imgs.indexOf(im) : im;
+      if (typeof i === "number" && i >= 0 && i < imgs.length) out = i;
+    });
+    return out;
+  };
+  /* "Jerry Curly · Lace Front" style line shown on cards and above the product title (texture is skipped when a product comes in several) */
+  MD.metaParts = function (p) {
+    var parts = [];
+    if (p.showCategory) parts.push(MD.label(MD.CATS, p.category));
+    else {
+      if (p.texture !== "none" && !(Array.isArray(p.textures) && p.textures.length > 1)) parts.push(MD.label(MD.TEXTURES, p.texture));
+      if (p.lace !== "none") parts.push(MD.label(MD.LACES, p.lace));
+    }
+    return parts;
+  };
+  MD.metaHTML = function (p) {
+    var parts = MD.metaParts(p);
+    if (parts.length) return esc(parts.join(" · "));
+    return p.category === "beauty" ? '<span lang="ht">Pwodwi Bote</span>' : esc(MD.label(MD.CATS, p.category));
+  };
 
   /* Reviews stay dormant: MD.reviewsOn() is only true when config.showReviews is set AND data exists. */
   MD.reviewsOn = function (p) { return !!(C.showReviews && p && Array.isArray(p.reviews) && p.reviews.length); };
@@ -98,7 +130,7 @@
 
   MD.card = function (p) {
     var href = esc(ROOT + "product.html?id=" + encodeURIComponent(p.id));
-    var meta = (p.texture !== "none" ? esc(MD.label(MD.TEXTURES, p.texture)) : '<span lang="ht">Pwodwi Bote</span>') + (p.lace !== "none" ? " · " + esc(MD.label(MD.LACES, p.lace)) : "");
+    var meta = MD.metaHTML(p);
     var badge = p.badge ? '<span class="card__badge' + (p.badge === "New" ? " card__badge--new" : "") + '">' + esc(MD.pf(p, "badge")) + "</span>" : "";
     var nm = MD.pf(p, "name");
     return '<article class="card"><div class="card__img">' + badge +
@@ -223,7 +255,7 @@
     var loc = locByKey(locKey), ls = lines();
     var t = MD.t("wa.order.intro") + "\n\n";
     ls.forEach(function (l, n) {
-      t += MD.t("wa.order.line", { n: n + 1, name: MD.pf(l.p, "name"), opts: MD.optText(l.p, l.i.sel), qty: l.i.qty, price: MD.money(l.unit * l.i.qty) }) + "\n";
+      t += MD.noEmptyOpts(MD.t("wa.order.line", { n: n + 1, name: MD.pf(l.p, "name"), opts: MD.optText(l.p, l.i.sel), qty: l.i.qty, price: MD.money(l.unit * l.i.qty) })) + "\n";
     });
     t += "\n" + MD.t("wa.order.subtotal", { total: MD.money(subtotal()) }) + "\n" + MD.t("wa.order.location", { loc: loc.name }) + "\n\n" + MD.t("wa.order.outro");
     return t;
@@ -253,7 +285,7 @@
     foot.hidden = false;
     body.innerHTML = '<ul class="bag__list">' + ls.map(function (l) {
       var nm = MD.pf(l.p, "name");
-      return '<li class="bag-item" data-key="' + esc(l.i.key) + '"><div class="arch">' + MD.productMedia(l.p, "light") + '</div><div><h4><a href="' + esc(ROOT + 'product.html?id=' + encodeURIComponent(l.p.id)) + '">' + esc(nm) + '</a></h4><p class="bag-item__opts">' + esc(MD.optText(l.p, l.i.sel)) + '</p>' +
+      return '<li class="bag-item" data-key="' + esc(l.i.key) + '"><div class="arch">' + MD.productMedia(l.p, "light", "", MD.imgIndex(l.p, l.i.sel)) + '</div><div><h4><a href="' + esc(ROOT + 'product.html?id=' + encodeURIComponent(l.p.id)) + '">' + esc(nm) + '</a></h4><p class="bag-item__opts">' + esc(MD.optText(l.p, l.i.sel)) + '</p>' +
         '<div class="bag-item__row"><div class="qty" role="group" aria-label="' + MD.th("common.quantity") + '"><button type="button" data-q="-1" aria-label="' + MD.th("common.qty_dec") + '">−</button><input type="number" min="1" max="99" value="' + l.i.qty + '" aria-label="' + MD.th("bag.qty_for", { name: nm }) + '"><button type="button" data-q="1" aria-label="' + MD.th("common.qty_inc") + '">+</button></div><button class="link-btn" type="button" data-rm>' + MD.th("bag.remove") + '</button></div></div>' +
         '<div class="bag-item__price">' + MD.money(l.unit * l.i.qty) + "</div></li>";
     }).join("") + "</ul>";
@@ -324,7 +356,7 @@
       return '<fieldset class="opt" data-opt="' + esc(o.id) + '"><legend><span>' + esc(MD.optLabel(o)) + '</span><b>' + esc(MD.valLabel(o, cur)) + '</b></legend><div class="chips">' +
         o.values.map(function (v) {
           var chk = String(v.value) === String(sel[o.id]);
-          return '<label class="chip' + (o.id === "length" ? " chip--sq" : "") + '"><input type="radio" name="o_' + esc(p.id) + '_' + esc(o.id) + '" value="' + esc(v.value) + '"' + (chk ? " checked" : "") + "><span>" + esc(MD.valLabel(o, v)) + "</span></label>";
+          return '<label class="chip' + (o.id === "length" ? " chip--sq" : "") + '"><input type="radio" name="o_' + esc(p.id) + '_' + esc(o.id) + '" value="' + esc(v.value) + '"' + (chk ? " checked" : "") + "><span>" + (/^#[0-9a-f]{3,8}$/i.test(v.swatch || "") ? '<i class="chip__dot" style="background:' + v.swatch + '"></i>' : "") + esc(MD.valLabel(o, v)) + "</span></label>";
         }).join("") + "</div></fieldset>";
     }).join("");
     if (host._mdChange) host.removeEventListener("change", host._mdChange);
@@ -350,7 +382,12 @@
       sheet.innerHTML = '<button class="icon-btn sheet__close" type="button" data-close aria-label="' + MD.th("common.close") + '" style="color:var(--text)">' + ico("close") + '</button><div class="sheet__media"><div class="arch">' + MD.productMedia(p, "light") + '</div></div><div class="sheet__body"><p class="eyebrow">' + (p.laceLabel !== "n/a" ? esc(MD.pf(p, "laceLabel")) : '<span lang="ht">Pwodwi Bote</span>') + '</p><h2 class="h-md" style="margin-bottom:8px">' + esc(nm) + '</h2><p class="price-big" data-price></p><div data-opts style="margin-top:18px"></div>' +
         '<div class="buyrow"><div class="qty"><button type="button" data-q="-1" aria-label="' + MD.th("common.qty_dec") + '">−</button><input type="number" min="1" max="99" value="1" aria-label="' + MD.th("common.quantity") + '"><button type="button" data-q="1" aria-label="' + MD.th("common.qty_inc") + '">+</button></div><button class="btn btn--dark" type="button" data-add>' + MD.th("pdp.add") + '</button></div><a class="link-btn" href="' + esc(ROOT + 'product.html?id=' + encodeURIComponent(p.id)) + '">' + MD.th("card.view_details") + '</a></div>';
       var priceEl = $("[data-price]", sheet), qtyIn = $("input", sheet);
-      var upd = function () { priceEl.textContent = MD.money(MD.price(p, sel)); };
+      var media = $(".sheet__media .arch", sheet), shown = 0;
+      var upd = function () {
+        priceEl.textContent = MD.money(MD.price(p, sel));
+        var ix = Math.max(0, MD.imgIndex(p, sel));   /* colour / texture choices carry their own photo */
+        if (ix !== shown && p.images && p.images.length) { shown = ix; media.innerHTML = MD.productMedia(p, "light", "", ix); }
+      };
       MD.optionsUI(p, $("[data-opts]", sheet), sel, upd); upd();
       sheet.onclick = function (e) {
         if (e.target.closest("[data-close]")) return MD.closeAll();
@@ -406,27 +443,26 @@
   function headerHTML() {
     var shopActive = curFile === "shop.html" && !curCat;
     var texLinks = MD.TEXTURES.map(function (t) { return '<li><a href="' + q({ texture: t.key }) + '">' + esc(t.label) + "</a></li>"; }).join("");
-    var typeLinks = MD.LACES.map(function (t) { return '<li><a href="' + q({ lace: t.key }) + '">' + esc(t.label) + "</a></li>"; }).join("") +
-      MD.CATS.filter(function (c) { return c.key !== "wigs"; }).map(function (c) { return '<li><a href="' + q({ category: c.key }) + '">' + esc(c.label) + "</a></li>"; }).join("");
+    var typeLinks = MD.CATS.map(function (c) { return '<li><a href="' + q({ category: c.key }) + '">' + esc(c.label) + "</a></li>"; }).join("");
     var mega = '<div class="mega" id="mega-shop" role="region" aria-label="' + th("nav.shop_menu_aria") + '"><div class="mega__in"><div><h4>' + th("nav.by_texture") + '</h4><ul>' + texLinks + '</ul></div><div><h4>' + th("nav.by_type") + '</h4><ul>' + typeLinks + '<li><a href="' + ROOT + 'shop.html">' + th("nav.shop_all") + '</a></li></ul></div>' +
-      '<a class="mega__feat" href="' + q({ texture: "body-wave" }) + '"><div class="arch arch--sm"><img src="' + ROOT + 'assets/img/model.webp" alt="" style="object-position:50% 14%"></div><div><strong>' + esc(MD.label(MD.TEXTURES, "body-wave")) + '</strong><span>' + th("mega.feat_text") + '</span></div></a></div></div>';
+      '<a class="mega__feat" href="' + q({ texture: "body-wave" }) + '"><div class="arch arch--sm"><img src="' + ROOT + 'assets/img/products/lace-body-wave.webp" alt="" width="320" height="400" style="object-position:50% 14%"></div><div><strong>' + esc(MD.label(MD.TEXTURES, "body-wave")) + '</strong><span>' + th("mega.feat_text") + '</span></div></a></div></div>';
     var desktop = '<nav class="hdr__nav" aria-label="' + th("nav.main_aria") + '"><div class="wrap" style="position:relative"><ul class="nav">' +
       '<li><button type="button" aria-expanded="false" aria-controls="mega-shop" data-mega>' + th("nav.shop") + " " + ico("chev", "chev") + "</button></li>" +
-      navLink(q({ category: "wigs" }), th("nav.wigs"), curCat === "wigs") + navLink(q({ category: "bundles" }), th("nav.bundles"), curCat === "bundles") +
+      navLink(q({ category: "wigs" }), th("nav.wigs"), curCat === "wigs" || MD.isWigCat(curCat)) + navLink(q({ category: "bundles" }), th("nav.bundles"), curCat === "bundles") +
       navLink(q({ category: "closures" }), th("nav.closures"), curCat === "closures") + navLink(q({ category: "beauty" }), th("nav.beauty"), curCat === "beauty") +
-      navLink(ROOT + "index.html#wholesale", th("nav.wholesale"), false) + navLink(ROOT + "contact.html", th("nav.contact"), curFile === "contact.html") + "</ul></div>" + mega + "</nav>";
+      navLink(ROOT + "index.html#wholesale", th("nav.wholesale"), false) + navLink(ROOT + "catalogue.html", th("nav.catalogue"), curFile === "catalogue.html") + navLink(ROOT + "contact.html", th("nav.contact"), curFile === "contact.html") + "</ul></div>" + mega + "</nav>";
     return '<header class="hdr" id="hdr"><div class="wrap hdr__row"><div class="hdr__side"><button class="icon-btn hdr__menu" type="button" data-drawer="mnav" aria-expanded="false" aria-controls="mnav" aria-label="' + th("hdr.menu_open") + '">' + ico("menu") + "</button></div>" +
       '<a class="brand" href="' + ROOT + 'index.html" aria-label="' + th("hdr.home_aria") + '"><img src="' + ROOT + 'assets/img/emblem.webp" alt="" width="40" height="42"><span class="brand__txt"><span class="brand__name">MAISON DORCIN</span><span class="brand__sub">Ti-Clémance</span></span></a>' +
       '<div class="hdr__side hdr__side--r">' + langSeg() + langMenu() + '<button class="icon-btn" type="button" data-search aria-label="' + th("hdr.search") + '">' + ico("search") + '</button><button class="icon-btn" type="button" data-drawer="bag" aria-expanded="false" aria-controls="bag" data-bag-label aria-label="' + th("hdr.bag_open") + '">' + ico("bag") + '<span class="bag-count" hidden>0</span></button></div></div>' + desktop + "</header>";
   }
   function mnavHTML() {
     var tex = MD.TEXTURES.map(function (t) { return '<a href="' + q({ texture: t.key }) + '">' + esc(t.label) + "</a>"; }).join("");
-    var typ = MD.LACES.map(function (t) { return '<a href="' + q({ lace: t.key }) + '">' + esc(t.label) + "</a>"; }).join("");
+    var typ = MD.CATS.map(function (c) { return '<a href="' + q({ category: c.key }) + '">' + esc(c.label) + "</a>"; }).join("");
     var soc = C.socials;
     return '<div class="drawer__head"><span class="brand"><img src="' + ROOT + 'assets/img/emblem.webp" alt="" width="30" height="32"><span class="brand__txt"><span class="brand__name" style="font-size:15px">MAISON DORCIN</span><span class="brand__sub">Ti-Clémance</span></span></span><button class="icon-btn" type="button" data-close aria-label="' + th("hdr.menu_close") + '">' + ico("close") + "</button></div>" +
       '<div class="drawer__body">' + langRow() + '<nav class="mnav" aria-label="' + th("nav.mobile_aria") + '"><details><summary>' + th("nav.by_texture") + " " + ico("chev", "chev") + '</summary><div class="sub">' + tex + '</div></details>' +
-      '<details><summary>' + th("nav.by_type") + " " + ico("chev", "chev") + '</summary><div class="sub">' + typ + '<a href="' + q({ category: "bundles" }) + '">' + th("cat.bundles") + '</a><a href="' + q({ category: "closures" }) + '">' + th("cat.closures") + '</a><a href="' + q({ category: "beauty" }) + '">' + th("cat.beauty") + '</a></div></details>' +
-      '<a href="' + ROOT + 'shop.html">' + th("nav.shop_all") + '</a><a href="' + q({ category: "wigs" }) + '">' + th("nav.wigs") + '</a><a href="' + ROOT + 'index.html#wholesale">' + th("nav.wholesale") + '</a><a href="' + ROOT + 'contact.html">' + th("nav.contact") + '</a></nav>' +
+      '<details><summary>' + th("nav.by_type") + " " + ico("chev", "chev") + '</summary><div class="sub">' + typ + '</div></details>' +
+      '<a href="' + ROOT + 'shop.html">' + th("nav.shop_all") + '</a><a href="' + q({ category: "wigs" }) + '">' + th("nav.wigs") + '</a><a href="' + ROOT + 'index.html#wholesale">' + th("nav.wholesale") + '</a><a href="' + ROOT + 'catalogue.html">' + th("nav.catalogue") + '</a><a href="' + ROOT + 'contact.html">' + th("nav.contact") + '</a></nav>' +
       '<div class="mnav__foot"><a class="btn btn--dark btn--block" target="_blank" rel="noopener" href="' + MD.waLink(C.locations[0], MD.t("wa.hello")) + '">' + ico("wa") + th("nav.chat") + '</a><p class="kreyol" lang="ht" style="margin:6px 0 2px;font-size:11px">Cheve Natirèl ak Pwodwi Bote</p>' +
       '<div class="socials">' + ["facebook", "instagram", "tiktok"].map(function (k) { return '<a href="' + esc(soc[k].url) + '" target="_blank" rel="noopener" aria-label="' + esc(soc[k].label) + '">' + ico(k) + "</a>"; }).join("") + "</div></div></div>";
   }
@@ -437,7 +473,7 @@
       '<div class="wrap"><div class="foot__grid"><div class="foot__brand"><img src="' + ROOT + 'assets/img/emblem.webp" alt="" width="64" height="68"><p class="kreyol" style="font-size:12px;margin-bottom:10px">Ti-Clémance · New York</p><p>' + th("foot.about", { tagline: MD.t("brand.tagline") }) + '</p>' +
       '<div class="socials">' + ["facebook", "instagram", "tiktok"].map(function (k) { return '<a href="' + esc(soc[k].url) + '" target="_blank" rel="noopener" aria-label="' + esc(soc[k].label) + ": " + esc(soc[k].handle) + '">' + ico(k) + "</a>"; }).join("") + "</div></div>" +
       '<div><h4>' + th("foot.shop") + '</h4><ul>' + MD.TEXTURES.slice(0, 5).map(function (t) { return '<li><a href="' + q({ texture: t.key }) + '">' + esc(t.label) + "</a></li>"; }).join("") + '<li><a href="' + ROOT + 'shop.html">' + th("nav.shop_all") + '</a></li></ul></div>' +
-      '<div><h4>' + th("foot.maison") + '</h4><ul><li><a href="' + q({ category: "wigs" }) + '">' + th("nav.wigs") + '</a></li><li><a href="' + q({ category: "bundles" }) + '">' + th("nav.bundles") + '</a></li><li><a href="' + q({ category: "beauty" }) + '">' + th("nav.beauty") + '</a></li><li><a href="' + ROOT + 'index.html#wholesale">' + th("nav.wholesale") + '</a></li><li><a href="' + ROOT + 'contact.html">' + th("nav.contact") + '</a></li></ul></div>' +
+      '<div><h4>' + th("foot.maison") + '</h4><ul><li><a href="' + q({ category: "wigs" }) + '">' + th("nav.wigs") + '</a></li><li><a href="' + q({ category: "bundles" }) + '">' + th("nav.bundles") + '</a></li><li><a href="' + q({ category: "beauty" }) + '">' + th("nav.beauty") + '</a></li><li><a href="' + ROOT + 'index.html#wholesale">' + th("nav.wholesale") + '</a></li><li><a href="' + ROOT + 'catalogue.html">' + th("nav.catalogue") + '</a></li><li><a href="' + ROOT + 'contact.html">' + th("nav.contact") + '</a></li></ul></div>' +
       '<div><h4>' + th("foot.contact") + '</h4><ul>' + C.locations.map(function (L) { return '<li><a href="tel:+' + esc(L.wa) + '">' + esc(L.name) + " · " + esc(L.phone) + "</a></li>"; }).join("") + '</ul></div></div>' +
       '<div class="foot__bar"><span>© ' + y + ' Maison Dorcin · Ti-Clémance, New York</span><span>' + th("loc.address") + "</span></div></div></footer>";
   }
@@ -462,7 +498,7 @@
     var v = inp.value.trim().toLowerCase(); if (!v) { res.innerHTML = ""; return; }
     MD.load().then(function () {
       var m = MD.products.filter(function (p) { return (p.name + " " + MD.pf(p, "name") + " " + p.texture + " " + MD.label(MD.TEXTURES, p.texture) + " " + p.category + " " + MD.label(MD.CATS, p.category) + " " + p.laceLabel + " " + MD.pf(p, "laceLabel")).toLowerCase().indexOf(v) > -1; }).slice(0, 6);
-      res.innerHTML = m.length ? m.map(function (p) { return '<a href="' + esc(ROOT + 'product.html?id=' + encodeURIComponent(p.id)) + '"><div class="arch">' + MD.productMedia(p, "light") + "</div><div><small>" + esc(p.texture !== "none" ? MD.label(MD.TEXTURES, p.texture) : MD.t("search.beauty")) + "</small>" + esc(MD.pf(p, "name")) + " · " + th("search.from") + " " + MD.money(MD.fromPrice(p)) + "</div></a>"; }).join("") : '<p class="search__hint">' + th("search.none") + "</p>";
+      res.innerHTML = m.length ? m.map(function (p) { return '<a href="' + esc(ROOT + 'product.html?id=' + encodeURIComponent(p.id)) + '"><div class="arch">' + MD.productMedia(p, "light") + "</div><div><small>" + esc(MD.metaParts(p).join(" · ") || (p.category === "beauty" ? MD.t("search.beauty") : MD.label(MD.CATS, p.category))) + "</small>" + esc(MD.pf(p, "name")) + " · " + th("search.from") + " " + MD.money(MD.fromPrice(p)) + "</div></a>"; }).join("") : '<p class="search__hint">' + th("search.none") + "</p>";
     });
   }
   function fillSearch() {
