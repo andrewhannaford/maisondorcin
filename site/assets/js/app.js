@@ -58,7 +58,7 @@
   MD.loadFailed = false;
   MD.load = function () {
     if (!dataP) {
-      dataP = fetch(ROOT + "assets/data/products.json?v=5").then(function (r) { if (!r.ok) throw new Error("products " + r.status); return r.json(); }).then(function (d) {
+      dataP = fetch(ROOT + "assets/data/products.json?v=6").then(function (r) { if (!r.ok) throw new Error("products " + r.status); return r.json(); }).then(function (d) {
         if (!d || !Array.isArray(d.products)) throw new Error("products: bad data");
         var by = Object.create(null);
         d.products.forEach(function (p) { by[p.id] = p; });
@@ -525,7 +525,7 @@
       mb.parentNode.addEventListener("mouseenter", function () { clearTimeout(megaT); openMega(); });
       nav.addEventListener("mouseleave", function () { megaT = setTimeout(closeMega, 160); });
       $(".mega", nav).addEventListener("mouseenter", function () { clearTimeout(megaT); });
-      nav.addEventListener("focusout", function (e) { if (!nav.contains(e.relatedTarget)) closeMega(); });
+      nav.addEventListener("focusout", function (e) { if (e.relatedTarget && !nav.contains(e.relatedTarget)) closeMega(); });
     }
     var msgs = $$(".announce__msg"), idx = 0;
     clearInterval(annTimer);
@@ -549,7 +549,7 @@
         else if (e.key === "ArrowUp") { e.preventDefault(); bs[(i - 1 + bs.length) % bs.length].focus(); }
         else if (e.key === "Escape") { e.stopPropagation(); closeLang(true); }
       });
-      lm.parentNode.addEventListener("focusout", function (e) { if (!lm.parentNode.contains(e.relatedTarget)) closeLang(false); });
+      lm.parentNode.addEventListener("focusout", function (e) { if (e.relatedTarget && !lm.parentNode.contains(e.relatedTarget)) closeLang(false); });
     }
   }
   function swapEl(id, html) { var el = document.getElementById(id); if (el) el.outerHTML = html; }
