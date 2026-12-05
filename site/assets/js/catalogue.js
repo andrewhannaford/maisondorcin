@@ -18,6 +18,7 @@
     }
     function open(card, from) {
       cur = card; opener = from || document.activeElement; fill(card);
+      MD.track("catalogue-view/" + card.getAttribute("data-slug"));
       if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
       document.body.classList.add("no-scroll");
       var sc = $(".lightbox__scroll", dlg); if (sc) sc.scrollTop = 0;
@@ -31,7 +32,8 @@
     function close() { if (typeof dlg.close === "function") dlg.close(); else { dlg.removeAttribute("open"); done(); } }
 
     document.addEventListener("click", function (e) {
-      var v = e.target.closest("[data-view]"), vi = e.target.closest("[data-view-img]");
+      var v = e.target.closest("[data-view]"), vi = e.target.closest("[data-view-img]"), dla = e.target.closest("a[download]");
+      if (dla) { var fc = dla.closest(".flyer") || cur; if (fc) MD.track("catalogue-download/" + fc.getAttribute("data-slug")); }
       if (v) open(v.closest(".flyer"), v);
       else if (vi) open(vi.closest(".flyer"), $("[data-view]", vi.closest(".flyer")));
       else if (e.target.closest("[data-lbclose]")) close();

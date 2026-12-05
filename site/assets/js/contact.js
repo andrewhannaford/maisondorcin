@@ -24,6 +24,7 @@
       e.preventDefault();
       var n = $("#m-name").value.trim(), m = $("#m-msg").value.trim();
       var t = MD.t("wa.hello") + (n ? " " + MD.t("wa.contact_name", { name: n }) : "") + (m ? "\n\n" + m : "");
+      MD.track("wa-hello/" + MD.locByKey(sel.value).key);
       window.open(MD.waLink(MD.locByKey(sel.value), t), "_blank", "noopener");
     });
   });

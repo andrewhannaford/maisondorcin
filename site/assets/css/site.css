@@ -561,6 +561,7 @@ ul{margin:0;padding:0;list-style:none}
 .foot li a:hover{color:var(--gold-2)}
 .foot__brand img{width:64px;margin-bottom:14px}
 .foot__brand p{font-weight:300;max-width:34ch}
+.foot__privacy{margin:0;padding:0 0 22px;font-size:12px;color:#9a917d}
 .foot__bar{border-top:1px solid rgba(233,201,122,.14);padding:22px 0 30px;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:#9a917d}
 .foot .socials{margin-top:18px}
 

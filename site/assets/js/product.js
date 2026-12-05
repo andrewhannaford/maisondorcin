@@ -66,7 +66,7 @@
       '<p class="price-big" id="price"></p><p class="pdp__desc">' + esc(MD.pf(p, "description")) + '</p>' + (MD.pf(p, "explain") ? '<p class="pdp__explain">' + esc(MD.pf(p, "explain")) + '</p>' : "") + '<div id="opts"></div>' +
       '<div class="buyrow"><div class="qty" role="group" aria-label="' + MD.th("common.quantity") + '"><button type="button" data-q="-1" aria-label="' + MD.th("common.qty_dec") + '">−</button><input type="number" id="qty" min="1" max="99" value="' + esc(view.qty) + '" inputmode="numeric" aria-label="' + MD.th("common.quantity") + '"><button type="button" data-q="1" aria-label="' + MD.th("common.qty_inc") + '">+</button></div><button class="btn btn--dark" type="button" id="add">' + esc(addLabel) + '</button></div>' +
       '<p class="pdp__order">' + MD.ico("wa") + '<span>' + MD.th("pdp.order_note") + '</span></p>' +
-      '<a class="btn btn--wa btn--block" id="ask" target="_blank" rel="noopener" href="#">' + MD.ico("wa") + MD.th("pdp.ask") + '</a>' +
+      '<a class="btn btn--wa btn--block" id="ask" data-ask="' + esc(p.id) + '" target="_blank" rel="noopener" href="#">' + MD.ico("wa") + MD.th("pdp.ask") + '</a>' +
       '<ul class="pdp__perks"><li>' + MD.ico("truck") + MD.th("pdp.perk_ship") + '</li><li>' + MD.ico("store") + '<span>' + perkWhole + '</span></li></ul>' +
       '<div class="acc"><details open><summary>' + MD.th("pdp.details") + '</summary><div class="acc__b"><ul>' + details + '</ul></div></details>' +
       '<details><summary>' + MD.th("pdp.care") + '</summary><div class="acc__b"><p>' + esc(MD.pf(p, "care")) + '</p></div></details>' +
@@ -151,6 +151,7 @@
       var p = id ? MD.byId[id] : null;   /* byId has no prototype, so ?id=constructor / __proto__ is simply "not found" */
       if (!p) return notFound(host);
       render(p, host);
+      MD.trackView("/product/" + p.id);
     }).catch(function (e) { console.warn(e); loadError(host); });
   }
   MD.whenReady(function () {
