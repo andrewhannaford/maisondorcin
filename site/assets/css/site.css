@@ -799,3 +799,63 @@ input[type=search]{-webkit-appearance:none;appearance:none;border-radius:0}
 /* thumbnail strip: scroll sideways on phones instead of spilling past the screen (6 colour/texture photos) */
 .gallery__thumbs{max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:4px 4px 8px;scrollbar-width:thin;scrollbar-color:var(--gold-1) transparent}
 @media(min-width:900px){.gallery__thumbs{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:4px 6px 4px 4px;max-height:min(70vh,640px)}}
+
+/* ===== Batch A: first screen, product-type pill, order details, gallery cap ===== */
+/* home hero: lead with what we sell and how to order; the brand slogan is secondary */
+.hero .hero__what{font-size:clamp(25px,7.2vw,46px);letter-spacing:.05em;line-height:1.14;margin:0 0 10px}
+.hero__order{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);font-weight:500;margin:0 0 14px;line-height:1.5}
+.hero .hero__slogan{font-size:clamp(17px,4.6vw,24px);letter-spacing:.05em;line-height:1.25;margin:0;color:var(--text-2)}
+.hero .orn{margin:16px 0}
+.hero .lead{margin:0 0 24px}
+.hero__cta .btn--wa:hover{background:#17623a}
+@media(min-width:900px){
+  .hero .hero__what{font-size:clamp(34px,3.6vw,48px)}
+  .hero__order{font-size:13px;margin-bottom:22px}
+  .hero .hero__slogan{font-size:clamp(22px,2.2vw,30px)}
+  .hero .orn{margin:22px 0}
+}
+@media(max-width:699px){
+  .hero__in{gap:26px;padding-block:26px 52px}
+  .hero .lead,.hero .orn{display:none}
+  .hero .hero__slogan{margin-bottom:18px}
+  .hero__frame{width:min(260px,68%);aspect-ratio:3/3.75}
+  .hero__frame::before{inset:-10px -10px 0}.hero__frame::after{inset:-20px -20px 0}
+  .hero__cta .btn{white-space:normal;line-height:1.25;padding:8px 10px;text-align:center}
+}
+/* product-type pill on cards */
+.card__type{position:absolute;bottom:10px;left:10px;z-index:2;pointer-events:none;background:rgba(251,248,241,.95);color:#2b2112;border:1px solid rgba(122,87,25,.4);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px 3px;border-radius:999px;font-weight:500;line-height:1.3}
+/* closure / frontal one-line explainer */
+.pdp__explain{font-size:14.5px;color:var(--text-2);border-left:2px solid var(--gold-1);padding:2px 0 2px 12px;margin:-4px 0 16px}
+/* desktop: a photo is never displayed much larger than its own pixel width (--gcap is set from the image in product.js) */
+@media(min-width:900px){.gallery__main{max-width:var(--gcap,none);width:100%;justify-self:center}}
+/* order drawer: location question, optional details */
+.drawer__foot{max-height:64dvh;overflow-y:auto;overscroll-behavior:contain}
+.locneed{margin:8px 0 0;text-align:center;color:#8a3b12;font-weight:500;font-size:13px}
+.btn[aria-disabled=true]{opacity:.6}
+.bagdet{margin:0 0 10px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.bagdet summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 12px;font-size:13.5px;letter-spacing:.03em;list-style:none}
+.bagdet summary::-webkit-details-marker{display:none}
+.bagdet summary::after{content:"+";margin-left:auto;color:var(--gold-deep);font-size:20px;line-height:1}
+.bagdet[open] summary::after{content:"\2212"}
+.bagdet__body{padding:2px 12px 12px;display:grid;gap:10px}
+.bagdet__f{display:grid;gap:4px;font-size:12.5px;color:var(--muted);border:0;padding:0;margin:0;min-width:0}
+.bagdet__f input{height:44px;border:1px solid var(--line);border-radius:var(--radius);padding:0 12px;font-size:16px;background:#fff;color:var(--text);width:100%;min-width:0}
+.bagdet__modes{display:flex;gap:8px}
+.chip-btn{flex:1 1 0;min-height:44px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:14px;padding:0 8px;color:var(--text)}
+.chip-btn[aria-pressed=true]{border-color:var(--gold-1);background:#fffaf0;box-shadow:inset 0 0 0 1px var(--gold-1)}
+
+/* ===== Batch A: reserve the space of the JS-injected header (announcement bar + header) and footer so nothing jumps when they arrive.
+   Heights measured in the finished layout: 38px bar + 61px header row on phones/tablets; + the 60px desktop nav row from 900px. ===== */
+:root{--md-res:99px}
+@media(min-width:900px){:root{--md-res:159px}}
+@media(min-width:1100px){:root{--md-res:158px}}
+#md-header{display:block;height:var(--md-res);background:#0b0b0b}
+/* pages fill the first screen, so the footer starts below it and cannot visibly jump when products / locations render */
+body>main{min-height:calc(100vh - var(--md-res));min-height:calc(100svh - var(--md-res))}
+#md-footer{display:block;min-height:640px;background:#0b0b0b}
+@media(min-width:900px){#md-footer{min-height:440px}}
+/* location cards are injected by JS: keep their space so the contact form below does not jump */
+#loc{min-height:1225px}
+@media(min-width:640px){#loc{min-height:570px}}
+@media(min-width:1100px){#loc{min-height:276px}}
+@media(max-width:480px){.hero__order{font-size:12px;letter-spacing:.12em}}

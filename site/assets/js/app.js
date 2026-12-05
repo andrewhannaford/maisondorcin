@@ -19,8 +19,8 @@
   MD.LACES = mkList("lace", ["lace-front", "closure", "frontal"]);
   MD.WIGCATS = ["lace-front-wigs", "bob-wigs", "pixie-wigs"];   /* ?category=wigs is a shortcut for all three */
   MD.CATS = mkList("cat", MD.WIGCATS.concat(["bundles", "closures", "beauty"]));
-  /* photo used for each texture on the home tiles (bundle photos, or the texture swatch where the flyers have no bundle shot) */
-  var TEX_IMG = { "straight": "bundle-straight-bundles", "body-wave": "bundle-body-wave-bundles", "deep-wave": "bundle-deep-wave-bundles", "curly": "bundle-curly-bundles", "kinky-curly": "bundle-kinky-curly-bundles", "jerry-curly": "lace-jerry-curly-swatch", "burmese-curl": "lace-burmese-curl-swatch" };
+  /* photo used for each texture on the home tiles (bundle photos, or the lace-front model photo where the flyers have no bundle shot) */
+  var TEX_IMG = { "straight": "bundle-straight-bundles", "body-wave": "bundle-body-wave-bundles", "deep-wave": "bundle-deep-wave-bundles", "curly": "bundle-curly-bundles", "kinky-curly": "bundle-kinky-curly-bundles", "jerry-curly": "lace-jerry-curly", "burmese-curl": "lace-burmese-curl" };
   MD.TEXTURES.forEach(function (t) { t.img = "assets/img/products/" + TEX_IMG[t.key] + ".webp"; });
   MD.isWigCat = function (k) { return MD.WIGCATS.indexOf(k) > -1; };
   MD.label = function (list, key) { for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i].label; return key; };
@@ -58,7 +58,7 @@
   MD.loadFailed = false;
   MD.load = function () {
     if (!dataP) {
-      dataP = fetch(ROOT + "assets/data/products.json?v=7").then(function (r) { if (!r.ok) throw new Error("products " + r.status); return r.json(); }).then(function (d) {
+      dataP = MD.fetchJSON(ROOT + "assets/data/products.json", 4000).then(function (d) {
         if (!d || !Array.isArray(d.products)) throw new Error("products: bad data");
         var by = Object.create(null);
         d.products.forEach(function (p) { by[p.id] = p; });
@@ -118,6 +118,8 @@
     }
     return parts;
   };
+  /* "wig" | "bundles" | "closure" | "frontal" | "beauty": the product-type pill on cards */
+  MD.typeKey = function (p) { return p.category === "bundles" ? "bundles" : p.category === "beauty" ? "beauty" : p.category === "closures" ? (p.lace === "frontal" ? "frontal" : "closure") : "wig"; };
   MD.metaHTML = function (p) {
     var parts = MD.metaParts(p);
     if (parts.length) return esc(parts.join(" · "));
@@ -128,13 +130,15 @@
   MD.reviewsOn = function (p) { return !!(C.showReviews && p && Array.isArray(p.reviews) && p.reviews.length); };
   MD.stars = function (r) { return '<span class="stars" role="img" aria-label="' + MD.th("stars.aria", { r: +r || 0 }) + '"><span aria-hidden="true">★★★★★</span><i aria-hidden="true" style="width:' + ((+r || 0) / 5 * 100).toFixed(0) + '%">★★★★★</i></span>'; };
 
+  /* hover photos are only downloaded on devices that can hover; on touch screens they never load (saves one image per card) */
+  var HOVER = !!(window.matchMedia && window.matchMedia("(hover:hover)").matches);
   MD.card = function (p) {
     var href = esc(ROOT + "product.html?id=" + encodeURIComponent(p.id));
     var meta = MD.metaHTML(p);
     var badge = p.badge ? '<span class="card__badge' + (p.badge === "New" ? " card__badge--new" : "") + '">' + esc(MD.pf(p, "badge")) + "</span>" : "";
     var nm = MD.pf(p, "name");
     return '<article class="card"><div class="card__img">' + badge +
-      '<a class="card__media" href="' + href + '" tabindex="-1" aria-hidden="true"><div class="card__main">' + MD.productMedia(p, "light") + '</div><div class="card__hov">' + MD.productMedia(p, "sand") + "</div></a>" +
+      '<a class="card__media" href="' + href + '" tabindex="-1" aria-hidden="true"><div class="card__main">' + MD.productMedia(p, "light") + '</div><div class="card__hov">' + MD.productMedia(p, "sand", "", undefined, !HOVER) + "</div></a><span class=\"card__type\">" + MD.th("card.type." + MD.typeKey(p)) + "</span>" +
       '<button class="card__quick" type="button" data-quick="' + esc(p.id) + '" aria-label="' + MD.th("card.quick_aria", { name: nm }) + '">' + MD.th("card.quick") + ico("plus") + "</button></div>" +
       '<div class="card__body"><p class="card__meta">' + meta + '</p><h3 class="card__title"><a href="' + href + '">' + esc(nm) + "</a></h3>" +
       (MD.reviewsOn(p) && p.rating ? '<div class="rating">' + MD.stars(p.rating) + "<span>(" + p.reviews.length + ")</span></div>" : "") +
@@ -230,10 +234,31 @@
   function reload() { bag = readStore(); }
   var save = function () { try { localStorage.setItem(KEY, JSON.stringify(bag.map(function (i) { return { id: i.id, sel: i.sel, qty: i.qty }; }))); } catch (e) { /* ignore */ } };
   reload();
-  var getLoc = function () { try { var k = localStorage.getItem(LOCKEY); if (k) return k; } catch (e) { /* ignore */ } return C.locations[0].key; };
   var locByKey = function (k) { for (var i = 0; i < C.locations.length; i++) if (C.locations[i].key === k) return C.locations[i]; return C.locations[0]; };
+  /* the location the visitor chose before, or null for a first-time visitor (no default: they must pick one before sending an order) */
+  var savedLoc = function () {
+    try { var k = localStorage.getItem(LOCKEY); for (var i = 0; i < C.locations.length; i++) if (C.locations[i].key === k) return k; } catch (e) { /* ignore */ }
+    return null;
+  };
   MD.locByKey = locByKey;
-  MD.currentLoc = function () { return locByKey(getLoc()); };
+  /* for the single-product "ask a question" link, which has no picker: the saved choice, else New York */
+  MD.currentLoc = function () { return locByKey(savedLoc() || C.locations[0].key); };
+
+  /* optional details the visitor can add to an order (name, pickup/delivery, city); kept in this browser only */
+  var DKEY = "md_details_v1", MODES = ["pickup", "delivery"];
+  var getDetails = function () {
+    var o = { name: "", mode: "", city: "" };
+    try {
+      var d = JSON.parse(localStorage.getItem(DKEY) || "null");
+      if (d && typeof d === "object" && !Array.isArray(d)) {
+        if (typeof d.name === "string") o.name = d.name.slice(0, 60);
+        if (typeof d.city === "string") o.city = d.city.slice(0, 80);
+        if (MODES.indexOf(d.mode) > -1) o.mode = d.mode;
+      }
+    } catch (e) { /* ignore */ }
+    return o;
+  };
+  var setDetails = function (o) { try { localStorage.setItem(DKEY, JSON.stringify(o)); } catch (e) { /* ignore */ } };
   function lines() {
     return bag.map(function (i) { var p = MD.byId && MD.byId[i.id]; return p ? { i: i, p: p, unit: MD.price(p, i.sel) } : null; }).filter(Boolean);
   }
@@ -250,15 +275,41 @@
     },
     count: count
   };
-  MD.waLink = function (loc, text) { return "https://wa.me/" + loc.wa + "?text=" + encodeURIComponent(text); };
-  MD.orderText = function (locKey) {
-    var loc = locByKey(locKey), ls = lines();
+  /* ":" and "/" are legal inside a query string, so they are left readable: it keeps long orders (with a link per line) under the ~2000 character limit */
+  MD.waLink = function (loc, text) { return "https://wa.me/" + loc.wa + "?text=" + encodeURIComponent(text).replace(/%3A/g, ":").replace(/%2F/g, "/"); };
+  /* amounts inside WhatsApp messages: "$297" in English, "297 US$" (non-breaking space) in French, "US$297" in Kreyòl; on-page prices stay "$297" */
+  var NB = "\u00a0";
+  MD.moneyWA = function (n) {
+    var v = Math.round(n * 100) / 100;
+    if (MD.lang === "fr") return String(v).replace(".", ",") + NB + "US$";
+    if (MD.lang === "ht") return "US$" + v;
+    return MD.money(v);
+  };
+  /* options for a message line: `18" (45 cm)` becomes `18" / 45 cm` so a line never has nested parentheses */
+  MD.optTextWA = function (p, sel) { return MD.optText(p, sel).replace(/\s*\(([^()]*)\)/g, " / $1"); };
+  MD.productUrl = function (p) { return String(C.siteUrl || "https://maisondorcin.com").replace(/\/+$/, "") + "/product.html?id=" + encodeURIComponent(p.id); };
+  /* the order message; `withLinks` adds the product-page link on its own line under every order line (dropped by orderLink() when the wa.me URL would get too long) */
+  MD.orderText = function (locKey, withLinks) {
+    var loc = locByKey(locKey), ls = lines(), d = getDetails();
+    if (withLinks === undefined) withLinks = true;
     var t = MD.t("wa.order.intro") + "\n\n";
     ls.forEach(function (l, n) {
-      t += MD.noEmptyOpts(MD.t("wa.order.line", { n: n + 1, name: MD.pf(l.p, "name"), opts: MD.optText(l.p, l.i.sel), qty: l.i.qty, price: MD.money(l.unit * l.i.qty) })) + "\n";
+      var opts = MD.optTextWA(l.p, l.i.sel), vars = { n: n + 1, name: MD.pf(l.p, "name"), opts: opts, qty: l.i.qty, price: MD.moneyWA(l.unit * l.i.qty) };
+      t += MD.t(opts ? "wa.order.line" : "wa.order.line_noopt", vars) + "\n";
+      if (withLinks) t += MD.productUrl(l.p) + "\n";
     });
-    t += "\n" + MD.t("wa.order.subtotal", { total: MD.money(subtotal()) }) + "\n" + MD.t("wa.order.location", { loc: loc.name }) + "\n\n" + MD.t("wa.order.outro");
-    return t;
+    t += "\n" + MD.t("wa.order.subtotal", { total: MD.moneyWA(subtotal()) }) + "\n" + MD.t("wa.order.location", { loc: loc.name });
+    var name = d.name.trim(), city = d.city.trim();
+    if (name) t += "\n" + MD.t("wa.order.d_name", { v: name });
+    if (d.mode) t += "\n" + MD.t("wa.order.d_mode", { v: MD.t("bag.mode_" + d.mode) });
+    if (city) t += "\n" + MD.t("wa.order.d_city", { v: city });
+    return t + "\n\n" + MD.t("wa.order.outro");
+  };
+  var MAX_URL = 1990;
+  /* wa.me link for the order; if the link-per-line version would pass ~2000 characters, the links are left out so the URL stays usable */
+  MD.orderLink = function (locKey) {
+    var loc = locByKey(locKey), u = MD.waLink(loc, MD.orderText(locKey, true));
+    return u.length <= MAX_URL ? u : MD.waLink(loc, MD.orderText(locKey, false));
   };
   MD.wholesaleText = function () { return MD.t("wa.wholesale"); };
   MD.wholesaleLink = function (key) { return MD.waLink(locByKey(key || C.locations[0].key), MD.wholesaleText()); };
@@ -289,7 +340,7 @@
         '<div class="bag-item__row"><div class="qty" role="group" aria-label="' + MD.th("common.quantity") + '"><button type="button" data-q="-1" aria-label="' + MD.th("common.qty_dec") + '">−</button><input type="number" min="1" max="99" value="' + l.i.qty + '" aria-label="' + MD.th("bag.qty_for", { name: nm }) + '"><button type="button" data-q="1" aria-label="' + MD.th("common.qty_inc") + '">+</button></div><button class="link-btn" type="button" data-rm>' + MD.th("bag.remove") + '</button></div></div>' +
         '<div class="bag-item__price">' + MD.money(l.unit * l.i.qty) + "</div></li>";
     }).join("") + "</ul>";
-    var cur = locByKey(getLoc()).key;
+    var cur = savedLoc();
     $(".subtotal strong", foot).textContent = MD.money(subtotal());
     $(".locpick__grid", foot).innerHTML = C.locations.map(function (L) {
       return '<label><input type="radio" name="bagloc" value="' + esc(L.key) + '"' + (L.key === cur ? " checked" : "") + "><span>" + esc(L.name) + "</span></label>";
@@ -298,18 +349,31 @@
   }
   function updateOrderLink() {
     if (!bagEl) return;
-    var k = ($('input[name="bagloc"]:checked', bagEl) || {}).value || getLoc();
-    var a = $("[data-order]", bagEl), loc = locByKey(k);
-    a.href = MD.waLink(loc, MD.orderText(loc.key));
-    var ph = $("[data-locphone]", bagEl); if (ph) ph.textContent = loc.phone;
+    var k = ($('input[name="bagloc"]:checked', bagEl) || {}).value || savedLoc();
+    var a = $("[data-order]", bagEl), loc = locByKey(k || C.locations[0].key), need = !k;
+    a.setAttribute("aria-disabled", need ? "true" : "false"); a.classList.toggle("is-disabled", need);
+    a.href = need ? "#" : MD.orderLink(loc.key);
+    var nd = $("[data-locneed]", bagEl); if (nd) nd.hidden = !need;
+    var lg = $("[data-locq]", bagEl); if (lg) lg.textContent = MD.t(need ? "bag.loc_ask" : "bag.order_from");
+    var ph = $("[data-locphone]", bagEl); if (ph) ph.textContent = need ? "" : loc.phone;
     var w = $("[data-wholesale]", bagEl); w.href = MD.wholesaleLink(loc.key);
+  }
+  function detailsHTML() {
+    var d = getDetails(), any = !!(d.name || d.mode || d.city);
+    return '<details class="bagdet"' + (any ? " open" : "") + '><summary>' + MD.th("bag.details") + '</summary><div class="bagdet__body">' +
+      '<label class="bagdet__f"><span>' + MD.th("bag.f_name") + '</span><input type="text" name="d_name" maxlength="60" autocomplete="name" value="' + esc(d.name) + '"></label>' +
+      '<div class="bagdet__f" role="group" aria-label="' + MD.th("bag.f_mode") + '"><span>' + MD.th("bag.f_mode") + '</span><div class="bagdet__modes">' + MODES.map(function (m) {
+        return '<button type="button" class="chip-btn" data-mode="' + m + '" aria-pressed="' + (d.mode === m) + '">' + MD.th("bag.mode_" + m) + "</button>";
+      }).join("") + '</div></div>' +
+      '<label class="bagdet__f"><span>' + MD.th("bag.f_city") + '</span><input type="text" name="d_city" maxlength="80" autocomplete="address-level2" value="' + esc(d.city) + '"></label></div></details>';
   }
   function bagShell() {
     return '<div class="drawer__head"><h2 class="drawer__title h-md">' + MD.th("bag.title") + '</h2><button class="icon-btn on-ivory" type="button" data-close aria-label="' + MD.th("bag.close") + '" style="color:var(--text)">' + ico("close") + '</button></div><div class="drawer__body"></div>' +
       '<div class="drawer__foot" hidden><ol class="steps" aria-label="' + MD.th("bag.steps_aria") + '"><li><b>1</b> ' + MD.th("bag.step1") + '</li><li><b>2</b> ' + MD.th("bag.step2") + '</li><li><b>3</b> ' + MD.th("bag.step3") + '</li></ol>' +
       '<div class="subtotal"><span>' + MD.th("bag.subtotal") + '</span><strong>$0</strong></div><p class="note note--tight">' + MD.th("bag.nopay") + '</p>' +
-      '<fieldset class="locpick"><legend>' + MD.th("bag.order_from") + ' <span data-locphone></span></legend><div class="locpick__grid"></div></fieldset>' +
+      '<fieldset class="locpick"><legend><span data-locq>' + MD.th("bag.order_from") + '</span> <span data-locphone></span></legend><div class="locpick__grid"></div></fieldset>' + detailsHTML() +
       '<a class="btn btn--wa btn--block" data-order target="_blank" rel="noopener" href="#">' + ico("wa") + '<span>' + MD.th("bag.send") + '</span></a>' +
+      '<p class="note locneed" data-locneed role="status" hidden>' + MD.th("bag.loc_need") + '</p>' +
       '<div class="foot-links"><a class="link-btn" data-wholesale target="_blank" rel="noopener" href="#">' + MD.th("bag.wholesale") + '</a></div></div>';
   }
   function buildBag() {
@@ -321,6 +385,20 @@
     bagEl.addEventListener("click", function (e) {
       var t = e.target, li = t.closest(".bag-item");
       if (t.closest("[data-close]")) return MD.closeAll();
+      var od = t.closest("[data-order]");
+      if (od && od.getAttribute("aria-disabled") === "true") {   /* no location chosen yet: explain instead of sending */
+        e.preventDefault();
+        var nd = $("[data-locneed]", bagEl); if (nd) nd.hidden = false;
+        var f1 = $('input[name="bagloc"]', bagEl); if (f1) f1.focus();
+        return;
+      }
+      var mb = t.closest("[data-mode]");
+      if (mb) {   /* pickup / delivery chips: tapping the selected one again clears it */
+        var dd = getDetails(), was = mb.getAttribute("aria-pressed") === "true";
+        dd.mode = was ? "" : mb.dataset.mode; setDetails(dd);
+        $$("[data-mode]", bagEl).forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === dd.mode)); });
+        updateOrderLink(); return;
+      }
       if (t.closest("[data-retry]")) { MD.loadFailed = false; renderBag(); MD.load().then(function () { reload(); renderBag(); }, renderBag); return; }
       if (!li) return;
       reload();
@@ -329,9 +407,15 @@
       if (q) { it.qty = Math.max(1, Math.min(99, it.qty + parseInt(q.dataset.q, 10))); save(); renderBag(); var f = $('.bag-item[data-key="' + CSS.escape(it.key) + '"] [data-q="' + q.dataset.q + '"]', bagEl); if (f) f.focus(); }
       if (t.closest("[data-rm]")) { bag = bag.filter(function (x) { return x !== it; }); save(); renderBag(); }
     });
+    bagEl.addEventListener("input", function (e) {
+      var t = e.target;
+      if (t.name !== "d_name" && t.name !== "d_city") return;
+      var dd = getDetails(); dd[t.name === "d_name" ? "name" : "city"] = t.value; setDetails(dd); updateOrderLink();
+    });
     bagEl.addEventListener("change", function (e) {
       var t = e.target;
-      if (t.name === "bagloc") { try { localStorage.setItem(LOCKEY, t.value); } catch (x) { /* ignore */ } updateOrderLink(); document.dispatchEvent(new Event("md:loc")); }
+      if (t.name === "d_name" || t.name === "d_city") { /* handled on input */ }
+      else if (t.name === "bagloc") { try { localStorage.setItem(LOCKEY, t.value); } catch (x) { /* ignore */ } updateOrderLink(); document.dispatchEvent(new Event("md:loc")); }
       else if (t.type === "number") {
         var li = t.closest(".bag-item"); reload(); var it = findIt(li);
         if (it) { it.qty = MD.clampQty(t.value); save(); }
@@ -382,13 +466,13 @@
       sheet.innerHTML = '<button class="icon-btn sheet__close" type="button" data-close aria-label="' + MD.th("common.close") + '" style="color:var(--text)">' + ico("close") + '</button><div class="sheet__media"><div class="arch">' + MD.productMedia(p, "light") + '</div></div><div class="sheet__body"><p class="eyebrow">' + (p.laceLabel !== "n/a" ? esc(MD.pf(p, "laceLabel")) : '<span lang="ht">Pwodwi Bote</span>') + '</p><h2 class="h-md" style="margin-bottom:8px">' + esc(nm) + '</h2><p class="price-big" data-price></p><div data-opts style="margin-top:18px"></div>' +
         '<div class="buyrow"><div class="qty"><button type="button" data-q="-1" aria-label="' + MD.th("common.qty_dec") + '">−</button><input type="number" min="1" max="99" value="1" aria-label="' + MD.th("common.quantity") + '"><button type="button" data-q="1" aria-label="' + MD.th("common.qty_inc") + '">+</button></div><button class="btn btn--dark" type="button" data-add>' + MD.th("pdp.add") + '</button></div><a class="link-btn" href="' + esc(ROOT + 'product.html?id=' + encodeURIComponent(p.id)) + '">' + MD.th("card.view_details") + '</a></div>';
       var priceEl = $("[data-price]", sheet), qtyIn = $("input", sheet);
-      var media = $(".sheet__media .arch", sheet), shown = 0;
+      var media = $(".sheet__media .arch", sheet), shown = 0, touched = false;
       var upd = function () {
         priceEl.textContent = MD.money(MD.price(p, sel));
-        var ix = Math.max(0, MD.imgIndex(p, sel));   /* colour / texture choices carry their own photo */
+        var ix = p.leadImage && !touched ? 0 : Math.max(0, MD.imgIndex(p, sel));   /* colour / texture choices carry their own photo (a product with leadImage keeps its lead photo until a choice is made) */
         if (ix !== shown && p.images && p.images.length) { shown = ix; media.innerHTML = MD.productMedia(p, "light", "", ix); }
       };
-      MD.optionsUI(p, $("[data-opts]", sheet), sel, upd); upd();
+      MD.optionsUI(p, $("[data-opts]", sheet), sel, function () { touched = true; upd(); }); upd();
       sheet.onclick = function (e) {
         if (e.target.closest("[data-close]")) return MD.closeAll();
         var q = e.target.closest("[data-q]"); if (q) qtyIn.value = MD.clampQty(MD.clampQty(qtyIn.value) + parseInt(q.dataset.q, 10));
@@ -445,7 +529,7 @@
     var texLinks = MD.TEXTURES.map(function (t) { return '<li><a href="' + q({ texture: t.key }) + '">' + esc(t.label) + "</a></li>"; }).join("");
     var typeLinks = MD.CATS.map(function (c) { return '<li><a href="' + q({ category: c.key }) + '">' + esc(c.label) + "</a></li>"; }).join("");
     var mega = '<div class="mega" id="mega-shop" role="region" aria-label="' + th("nav.shop_menu_aria") + '"><div class="mega__in"><div><h4>' + th("nav.by_texture") + '</h4><ul>' + texLinks + '</ul></div><div><h4>' + th("nav.by_type") + '</h4><ul>' + typeLinks + '<li><a href="' + ROOT + 'shop.html">' + th("nav.shop_all") + '</a></li></ul></div>' +
-      '<a class="mega__feat" href="' + q({ texture: "body-wave" }) + '"><div class="arch arch--sm"><img src="' + ROOT + 'assets/img/products/lace-body-wave.webp" alt="" width="320" height="400" style="object-position:50% 14%"></div><div><strong>' + esc(MD.label(MD.TEXTURES, "body-wave")) + '</strong><span>' + th("mega.feat_text") + '</span></div></a></div></div>';
+      '<a class="mega__feat" href="' + q({ texture: "body-wave" }) + '"><div class="arch arch--sm"><img src="' + ROOT + 'assets/img/products/lace-body-wave.webp" alt="" width="320" height="400" loading="lazy" style="object-position:50% 14%"></div><div><strong>' + esc(MD.label(MD.TEXTURES, "body-wave")) + '</strong><span>' + th("mega.feat_text") + '</span></div></a></div></div>';
     var desktop = '<nav class="hdr__nav" aria-label="' + th("nav.main_aria") + '"><div class="wrap" style="position:relative"><ul class="nav">' +
       '<li><button type="button" aria-expanded="false" aria-controls="mega-shop" data-mega>' + th("nav.shop") + " " + ico("chev", "chev") + "</button></li>" +
       navLink(q({ category: "wigs" }), th("nav.wigs"), curCat === "wigs" || MD.isWigCat(curCat)) + navLink(q({ category: "bundles" }), th("nav.bundles"), curCat === "bundles") +
@@ -521,8 +605,10 @@
     var mb = $("[data-mega]");
     if (mb) {
       var nav = mb.closest(".hdr__nav");
-      mb.addEventListener("click", function () { megaOpen ? closeMega() : openMega(); });
-      mb.parentNode.addEventListener("mouseenter", function () { clearTimeout(megaT); openMega(); });
+      /* hovering opens the menu, so the click that follows must not toggle it shut again (Safari also fires a mouse enter on tap) */
+      var byHover = false;
+      mb.addEventListener("click", function () { if (byHover) { byHover = false; openMega(); return; } megaOpen ? closeMega() : openMega(); });
+      mb.parentNode.addEventListener("mouseenter", function () { clearTimeout(megaT); byHover = !megaOpen; openMega(); });
       nav.addEventListener("mouseleave", function () { megaT = setTimeout(closeMega, 160); });
       $(".mega", nav).addEventListener("mouseenter", function () { clearTimeout(megaT); });
       nav.addEventListener("focusout", function (e) { if (e.relatedTarget && !nav.contains(e.relatedTarget)) closeMega(); });
@@ -558,7 +644,11 @@
     var ae = document.activeElement, mnOpen = mn && openEl === mn;
     swapEl("md-skip", skipHTML()); swapEl("md-announce", announceHTML()); swapEl("hdr", headerHTML()); swapEl("md-foot", footerHTML());
     if (mn) { mn.setAttribute("aria-label", MD.t("nav.menu")); mn.innerHTML = mnavHTML(); }
-    if (bagEl) { bagEl.setAttribute("aria-label", MD.t("bag.title")); bagEl.innerHTML = bagShell(); renderBag(); }
+    if (bagEl) {
+      var det = $(".bagdet", bagEl), detOpen = !!(det && det.open);
+      bagEl.setAttribute("aria-label", MD.t("bag.title")); bagEl.innerHTML = bagShell(); renderBag();
+      if (detOpen) { det = $(".bagdet", bagEl); if (det) det.open = true; }
+    }
     if (searchEl) fillSearch();
     if (sheet && sheet.classList.contains("is-open")) MD.closeAll();
     bindChrome();

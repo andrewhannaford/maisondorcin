@@ -35,6 +35,7 @@
     $("#loc").innerHTML = MD.locationsHTML();
 
     var ny = C.locations[0], hi = C.locations[1];
+    var hw = $("#hero-wa"); if (hw) hw.href = MD.waLink(ny, MD.t("wa.hello"));   /* "Order on WhatsApp" in the hero opens New York with the hello text */
     $("#whole-btns").innerHTML = '<a class="btn btn--dark" target="_blank" rel="noopener" href="' + MD.wholesaleLink(ny.key) + '">' + MD.ico("wa") + MD.th("home.whole_btn", { loc: ny.name }) + "</a>" +
       '<a class="btn btn--line" target="_blank" rel="noopener" href="' + MD.wholesaleLink(hi.key) + '">' + MD.ico("wa") + MD.th("home.whole_btn", { loc: hi.name }) + "</a>";
 

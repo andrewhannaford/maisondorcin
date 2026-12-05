@@ -128,13 +128,15 @@
   };
 
   /* Returns the product's art html: real photos if `images` is set, else generated art.
-     `idx` (optional) forces a specific image (used when an option value carries its own photo); otherwise the main image is images[0],
+     `defer` (optional) emits a src-less decorative <img data-src>. `idx` (optional) forces a specific image (used when an option value carries its own photo); otherwise the main image is images[0],
      and the "sand" (card hover) variant shows images[hoverImage] or images[1]. */
-  MD.productMedia = function (p, variant, extraClass, idx) {
+  MD.productMedia = function (p, variant, extraClass, idx, defer) {
     variant = variant === "ivory" ? "sand" : (!variant || variant === "dark") ? "light" : variant;
     if (p.images && p.images.length) {
       var last = p.images.length - 1;
       var i = typeof idx === "number" && idx >= 0 && idx <= last ? idx : variant === "sand" ? Math.min(typeof p.hoverImage === "number" ? p.hoverImage : 1, last) : variant === "detail" ? Math.min(2, last) : 0;
+      /* defer: decorative copy (card hover photo) with no src, so nothing is downloaded until a script sets it */
+      if (defer) return '<img class="' + (extraClass || "") + '" data-src="' + esc(ROOT() + p.images[i]) + '" alt="" width="320" height="400">';
       return '<img class="' + (extraClass || "") + '" src="' + esc(ROOT() + p.images[i]) + '" alt="' + esc(MD.pf ? MD.pf(p, "name") : p.name) + '" width="320" height="400" loading="lazy">';
     }
     return MD.art(p.art, variant, (MD.pf ? MD.pf(p, "name") : p.name) + " " + (MD.t ? MD.t("art.suffix") : "(illustration)"));

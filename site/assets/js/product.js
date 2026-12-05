@@ -49,9 +49,11 @@
     var multi = imgs.length >= 2;
     var mainHTML, thumbsHTML = "", start = 0;
     if (imgs.length) {
-      start = Math.max(0, MD.imgIndex(p, sel)); if (start >= imgs.length) start = 0;
-      mainHTML = imgs.map(function (src, i) { return '<div class="' + (i === start ? "is-on" : "") + '" data-v="' + i + '"><img src="' + esc(ROOT + src) + '" alt="' + esc(nm) + '" width="320" height="400"' + (i !== start ? ' loading="lazy"' : "") + "></div>"; }).join("");
-      if (multi) thumbsHTML = '<div class="gallery__thumbs" role="group" aria-label="' + MD.th("pdp.images") + '">' + imgs.map(function (src, i) { return '<button type="button" aria-label="' + MD.th("pdp.show_image", { n: i + 1 }) + '" aria-pressed="' + (i === start) + '" data-t="' + i + '"><img src="' + esc(ROOT + src) + '" alt="" width="68" height="85" loading="lazy"></button>'; }).join("") + "</div>";
+      start = p.leadImage && !touched ? 0 : Math.max(0, MD.imgIndex(p, sel)); if (start >= imgs.length) start = 0;
+      /* only the first shown photo loads right away; the others get their src when selected, or after the page has loaded and gone idle (see loadGallery) */
+      var srcAttr = function (src, i) { return (i === start ? "src" : "data-src") + '="' + esc(ROOT + src) + '"'; };
+      mainHTML = imgs.map(function (src, i) { return '<div class="' + (i === start ? "is-on" : "") + '" data-v="' + i + '"><img ' + srcAttr(src, i) + ' alt="' + esc(nm) + '" width="320" height="400"></div>'; }).join("");
+      if (multi) thumbsHTML = '<div class="gallery__thumbs" role="group" aria-label="' + MD.th("pdp.images") + '">' + imgs.map(function (src, i) { return '<button type="button" aria-label="' + MD.th("pdp.show_image", { n: i + 1 }) + '" aria-pressed="' + (i === start) + '" data-t="' + i + '"><img ' + srcAttr(src, i) + ' alt="" width="68" height="85"></button>'; }).join("") + "</div>";
     } else {
       mainHTML = '<div class="is-on" data-v="0">' + MD.productMedia(p, "light") + "</div>";   /* generated placeholder art: a single frame, no fake thumbnails */
     }
@@ -61,7 +63,7 @@
     host.innerHTML = '<div class="pdp"><div class="gallery' + (multi ? "" : " gallery--single") + '"><div class="gallery__main">' + mainHTML + "</div>" + thumbsHTML + "</div>" +
       '<div class="pdp__info"><p class="eyebrow" style="margin:0">' + eyebrow + '</p><h1>' + esc(nm) + "</h1>" +
       (MD.reviewsOn(p) && p.rating ? '<div class="rating pdp__rate">' + MD.stars(p.rating) + "<span>" + esc(MD.t("pdp.rating", { r: p.rating, n: p.reviews.length })) + "</span></div>" : "") +
-      '<p class="price-big" id="price"></p><p class="pdp__desc">' + esc(MD.pf(p, "description")) + '</p><div id="opts"></div>' +
+      '<p class="price-big" id="price"></p><p class="pdp__desc">' + esc(MD.pf(p, "description")) + '</p>' + (MD.pf(p, "explain") ? '<p class="pdp__explain">' + esc(MD.pf(p, "explain")) + '</p>' : "") + '<div id="opts"></div>' +
       '<div class="buyrow"><div class="qty" role="group" aria-label="' + MD.th("common.quantity") + '"><button type="button" data-q="-1" aria-label="' + MD.th("common.qty_dec") + '">−</button><input type="number" id="qty" min="1" max="99" value="' + esc(view.qty) + '" inputmode="numeric" aria-label="' + MD.th("common.quantity") + '"><button type="button" data-q="1" aria-label="' + MD.th("common.qty_inc") + '">+</button></div><button class="btn btn--dark" type="button" id="add">' + esc(addLabel) + '</button></div>' +
       '<p class="pdp__order">' + MD.ico("wa") + '<span>' + MD.th("pdp.order_note") + '</span></p>' +
       '<a class="btn btn--wa btn--block" id="ask" target="_blank" rel="noopener" href="#">' + MD.ico("wa") + MD.th("pdp.ask") + '</a>' +
@@ -75,7 +77,19 @@
     var fromHTML = function (unit) { return (ranged && !touched ? "<small>" + MD.th("card.from") + "</small>" : "") + MD.money(unit); };
     var askLink = function () { return MD.waLink(MD.currentLoc(), MD.noEmptyOpts(MD.t("wa.ask", { name: nm, opts: MD.optText(p, sel) }))); };
     /* choosing a colour / texture that carries its own photo switches the main image (and the thumbnail highlight) */
+    var loadImg = function (ix) {   /* give the photo (main + thumbnail) its src; the browser fetches it now */
+      Array.prototype.forEach.call(host.querySelectorAll('[data-v="' + ix + '"] img[data-src],[data-t="' + ix + '"] img[data-src]'), function (im) { im.src = im.getAttribute("data-src"); im.removeAttribute("data-src"); });
+    };
+    var loadGallery = function () { Array.prototype.forEach.call(host.querySelectorAll(".gallery img[data-src]"), function (im) { im.src = im.getAttribute("data-src"); im.removeAttribute("data-src"); }); };
+    /* desktop only: never show a photo larger than ~1.3x its own pixel width (the low-resolution flyer crops would look soft) */
+    var capMain = function (ix) {
+      var main = host.querySelector(".gallery__main"), im = host.querySelector('.gallery__main [data-v="' + ix + '"] img');
+      if (!main || !im) return;
+      var set = function () { if (im.naturalWidth) main.style.setProperty("--gcap", Math.round(im.naturalWidth * 1.3) + "px"); };
+      if (im.complete && im.naturalWidth) set(); else im.addEventListener("load", set, { once: true });
+    };
     var showImg = function (ix) {
+      loadImg(ix); capMain(ix);
       Array.prototype.forEach.call(host.querySelectorAll("[data-t]"), function (b) { b.setAttribute("aria-pressed", b.dataset.t === String(ix)); });
       Array.prototype.forEach.call(host.querySelectorAll(".gallery__main>div"), function (d) { d.classList.toggle("is-on", d.dataset.v === String(ix)); });
     };
@@ -98,7 +112,7 @@
     host.onclick = function (e) {
       var q = e.target.closest("[data-q]"); if (q) { qty.value = MD.clampQty(MD.clampQty(qty.value) + parseInt(q.dataset.q, 10)); upd(); }
       var t = e.target.closest("[data-t]");
-      if (t) { Array.prototype.forEach.call(host.querySelectorAll("[data-t]"), function (b) { b.setAttribute("aria-pressed", b === t); }); Array.prototype.forEach.call(host.querySelectorAll(".gallery__main>div"), function (d) { d.classList.toggle("is-on", d.dataset.v === t.dataset.t); }); }
+      if (t) showImg(t.dataset.t);
     };
     qty.addEventListener("input", function () { norm(false); upd(); });
     qty.addEventListener("change", function () { norm(true); upd(); });
@@ -120,6 +134,12 @@
     if ("IntersectionObserver" in window) { var io = new IntersectionObserver(stick); io.observe(add); unbinders.push(function () { io.disconnect(); }); }
     stick();
 
+    if (imgs.length) {
+      capMain(start);
+      var later = function () { if (document.contains(host)) loadGallery(); };
+      var idle = function () { if ("requestIdleCallback" in window) requestIdleCallback(later, { timeout: 3000 }); else setTimeout(later, 1500); };
+      if (document.readyState === "complete") idle(); else window.addEventListener("load", idle, { once: true });
+    }
     var rel = MD.products.filter(function (x) { return x.id !== p.id && (x.category === p.category || (p.texture !== "none" && x.texture === p.texture)); })
       .sort(function (a, b) { return (b.category === p.category) - (a.category === p.category); }).slice(0, 4);
     if (rel.length) { $("#related").innerHTML = rel.map(MD.card).join(""); $("#related-wrap").hidden = false; }

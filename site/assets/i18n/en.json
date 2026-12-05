@@ -127,7 +127,14 @@
     "quick": "Quick add",
     "quick_aria": "Quick add {name}",
     "from": "From",
-    "view_details": "View full details"
+    "view_details": "View full details",
+    "type": {
+      "wig": "Wig",
+      "bundles": "Bundles",
+      "closure": "Closure",
+      "frontal": "Frontal",
+      "beauty": "Beauty"
+    }
   },
   "stars": {
     "aria": "Rated {r} out of 5"
@@ -148,16 +155,28 @@
     "empty_text": "Choose your texture, length and lace, add it to your order, then send it on WhatsApp.",
     "shop": "Shop all hair",
     "qty_for": "Quantity for {name}",
-    "remove": "Remove"
+    "remove": "Remove",
+    "loc_ask": "Which location is closest to you?",
+    "loc_need": "Choose a location to send your order.",
+    "details": "Add your details (optional)",
+    "f_name": "Your name",
+    "f_mode": "Pickup or delivery",
+    "mode_pickup": "Pickup",
+    "mode_delivery": "Delivery",
+    "f_city": "City or area"
   },
   "wa": {
     "hello": "Hello Maison Dorcin!",
     "order": {
       "intro": "Hello Maison Dorcin! I would like to place an order:",
-      "line": "{n}. {name} ({opts}) x{qty} - {price}",
+      "line": "{n}. {name} — {opts} × {qty} — {price}",
       "subtotal": "Subtotal: {total}",
       "location": "Preferred location: {loc}",
-      "outro": "Please confirm availability, the final total and how to pay. Thank you!"
+      "outro": "Please confirm availability, the final total and how to pay. Thank you!",
+      "line_noopt": "{n}. {name} × {qty} — {price}",
+      "d_name": "Name: {v}",
+      "d_mode": "Pickup or delivery: {v}",
+      "d_city": "City / area: {v}"
     },
     "wholesale": "Hello Maison Dorcin! I'm interested in wholesale (An Gwo). Could you share wholesale pricing, minimum orders and availability? Thank you!",
     "updates": "Hello Maison Dorcin! Please add me to your new arrivals updates.",
@@ -192,15 +211,15 @@
     "close": "Close search",
     "beauty": "Beauty",
     "from": "from",
-    "none": "No matches yet. Try \"body wave\" or \"glueless\"."
+    "none": "No matches yet. Try \"body wave\" or \"closure\"."
   },
   "home": {
-    "hero_eyebrow": "Ti-Clémance · New York",
+    "hero_what": "Human hair wigs, bundles & closures",
+    "hero_order": "Order on WhatsApp · New York · Haiti",
     "hero_h1": "Hair worth<br>wearing like <span class=\"gold-text nowrap\">a crown</span>",
     "hero_lead": "Human hair wigs, bundles, closures and beauty essentials from New York and Haiti, for everyday wear and for your salon.",
     "hero_cta1": "Shop Wigs",
-    "hero_cta2": "Wholesale inquiries",
-    "hero_rule": "Natural hair & beauty products",
+    "hero_cta2": "Order on WhatsApp",
     "hero_alt": "Model with long, glossy black body-wave hair and a gold swoosh frame",
     "hero_tag": "Natural Hair • Beauty • Lifestyle",
     "trust_aria": "Why shop with us",

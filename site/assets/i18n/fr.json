@@ -27,7 +27,7 @@
     },
     "catalogue": {
       "title": "Catalogue | Maison Dorcin",
-      "desc": "Parcourez le catalogue Maison Dorcin : perruques Lace Front, bobs colorés, perruques Pixie, mèches, closures et frontals. Consultez ou téléchargez chaque flyer."
+      "desc": "Parcourez le catalogue Maison Dorcin : perruques Lace Front, bobs colorés, perruques Pixie, mèches, closures et frontals. Consultez ou téléchargez chaque flyer."
     }
   },
   "brand": {
@@ -128,7 +128,14 @@
     "quick": "Ajout rapide",
     "quick_aria": "Ajout rapide : {name}",
     "from": "À partir de",
-    "view_details": "Voir tous les détails"
+    "view_details": "Voir tous les détails",
+    "type": {
+      "wig": "Perruque",
+      "bundles": "Mèches",
+      "closure": "Closure",
+      "frontal": "Frontal",
+      "beauty": "Beauté"
+    }
   },
   "stars": {
     "aria": "Noté {r} sur 5"
@@ -149,16 +156,28 @@
     "empty_text": "Choisissez votre texture, votre longueur et votre dentelle, ajoutez-les à votre commande, puis envoyez-la sur WhatsApp.",
     "shop": "Voir tous les cheveux",
     "qty_for": "Quantité pour {name}",
-    "remove": "Retirer"
+    "remove": "Retirer",
+    "loc_ask": "Quel point de vente est le plus proche de vous ?",
+    "loc_need": "Choisissez un point de vente pour envoyer votre commande.",
+    "details": "Ajoutez vos informations (facultatif)",
+    "f_name": "Votre nom",
+    "f_mode": "Retrait ou livraison",
+    "mode_pickup": "Retrait",
+    "mode_delivery": "Livraison",
+    "f_city": "Ville ou quartier"
   },
   "wa": {
     "hello": "Bonjour Maison Dorcin !",
     "order": {
       "intro": "Bonjour Maison Dorcin ! Je souhaite passer la commande suivante :",
-      "line": "{n}. {name} ({opts}) x{qty} - {price}",
+      "line": "{n}. {name} — {opts} × {qty} — {price}",
       "subtotal": "Sous-total : {total}",
       "location": "Boutique souhaitée : {loc}",
-      "outro": "Pourriez-vous me confirmer la disponibilité, le total final et les modalités de paiement ? Merci !"
+      "outro": "Pourriez-vous me confirmer la disponibilité, le total final et les modalités de paiement ? Merci !",
+      "line_noopt": "{n}. {name} × {qty} — {price}",
+      "d_name": "Nom : {v}",
+      "d_mode": "Retrait ou livraison : {v}",
+      "d_city": "Ville / quartier : {v}"
     },
     "wholesale": "Bonjour Maison Dorcin ! La vente en gros (An Gwo) m'intéresse. Pourriez-vous m'indiquer vos tarifs de gros, les commandes minimales et les disponibilités ? Merci !",
     "updates": "Bonjour Maison Dorcin ! Merci de m'ajouter à votre liste d'information sur les nouveautés.",
@@ -193,19 +212,19 @@
     "close": "Fermer la recherche",
     "beauty": "Beauté",
     "from": "à partir de",
-    "none": "Aucun résultat pour l'instant. Essayez « body wave » ou « sans colle »."
+    "none": "Aucun résultat pour l'instant. Essayez « body wave » ou « closure »."
   },
   "home": {
-    "hero_eyebrow": "Ti-Clémance · New York",
+    "hero_what": "Perruques, mèches et closures en cheveux humains",
+    "hero_order": "Commandez sur WhatsApp · New York · Haïti",
     "hero_h1": "Des cheveux à porter<br>comme <span class=\"gold-text nowrap\">une couronne</span>",
     "hero_lead": "Perruques en cheveux humains, mèches, closures et essentiels beauté, de New York et d'Haïti, pour le quotidien comme pour votre salon.",
     "hero_cta1": "Voir les perruques",
-    "hero_cta2": "Vente en gros",
-    "hero_rule": "Cheveux naturels et produits de beauté",
+    "hero_cta2": "Commander sur WhatsApp",
     "hero_alt": "Mannequin aux longs cheveux noirs brillants en Body Wave, dans un cadre doré",
     "hero_tag": "Cheveux naturels • Beauté • Lifestyle",
     "trust_aria": "Pourquoi acheter chez nous",
-    "trust1_t": "100 % cheveux humains",
+    "trust1_t": "100 % cheveux humains",
     "trust1_s": "Aspect et toucher naturels",
     "trust2_t": "Gros et détail",
     "trust2_s": "An Gwo & An Detay",
@@ -347,10 +366,10 @@
     "full": "Ouvrir en grand",
     "shop": "Acheter cette collection",
     "note": "Les flyers sont en français.",
-    "alt_lace-front-wigs": "Flyer Maison Dorcin : Perruques Lace Front",
-    "alt_bob-wigs": "Flyer Maison Dorcin : Perruques Bob Colorées",
-    "alt_pixie-wigs": "Flyer Maison Dorcin : Perruques Pixie",
-    "alt_bundles": "Flyer Maison Dorcin : Mèches / Bundles",
-    "alt_closures": "Flyer Maison Dorcin : Closures et Frontals"
+    "alt_lace-front-wigs": "Flyer Maison Dorcin : Perruques Lace Front",
+    "alt_bob-wigs": "Flyer Maison Dorcin : Perruques Bob Colorées",
+    "alt_pixie-wigs": "Flyer Maison Dorcin : Perruques Pixie",
+    "alt_bundles": "Flyer Maison Dorcin : Mèches / Bundles",
+    "alt_closures": "Flyer Maison Dorcin : Closures et Frontals"
   }
 }

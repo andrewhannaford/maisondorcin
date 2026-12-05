@@ -127,7 +127,14 @@
     "quick": "Ajoute rapid",
     "quick_aria": "Ajoute rapid: {name}",
     "from": "Apati de",
-    "view_details": "Gade tout detay yo"
+    "view_details": "Gade tout detay yo",
+    "type": {
+      "wig": "Perik",
+      "bundles": "Bundles",
+      "closure": "Closure",
+      "frontal": "Frontal",
+      "beauty": "Bote"
+    }
   },
   "stars": {
     "aria": "Nòt {r} sou 5"
@@ -148,16 +155,28 @@
     "empty_text": "Chwazi tekstir, longè ak lace ou, ajoute l nan kòmand ou, epi voye l sou WhatsApp.",
     "shop": "Wè tout cheve yo",
     "qty_for": "Kantite pou {name}",
-    "remove": "Retire"
+    "remove": "Retire",
+    "loc_ask": "Ki kote ki pi pre ou?",
+    "loc_need": "Chwazi yon kote pou voye kòmand ou.",
+    "details": "Ajoute enfòmasyon ou (opsyonèl)",
+    "f_name": "Non ou",
+    "f_mode": "Pran sou plas oswa livrezon",
+    "mode_pickup": "Pran sou plas",
+    "mode_delivery": "Livrezon",
+    "f_city": "Vil oswa katye"
   },
   "wa": {
     "hello": "Bonjou Maison Dorcin!",
     "order": {
       "intro": "Bonjou Maison Dorcin! Mwen ta renmen pase yon kòmand:",
-      "line": "{n}. {name} ({opts}) x{qty} - {price}",
+      "line": "{n}. {name} — {opts} × {qty} — {price}",
       "subtotal": "Sou-total: {total}",
       "location": "Kote mwen prefere: {loc}",
-      "outro": "Tanpri konfime disponiblite a, total final la ak kijan pou m peye. Mèsi!"
+      "outro": "Tanpri konfime disponiblite a, total final la ak kijan pou m peye. Mèsi!",
+      "line_noopt": "{n}. {name} × {qty} — {price}",
+      "d_name": "Non: {v}",
+      "d_mode": "Pran sou plas oswa livrezon: {v}",
+      "d_city": "Vil / katye: {v}"
     },
     "wholesale": "Bonjou Maison Dorcin! Mwen enterese nan vant an gwo (An Gwo). Eske nou ka voye pri an gwo, kantite minimòm yo ak sa ki disponib? Mèsi!",
     "updates": "Bonjou Maison Dorcin! Tanpri ajoute m nan lis nouvo pwodwi nou yo.",
@@ -192,15 +211,15 @@
     "close": "Fèmen rechèch la",
     "beauty": "Bote",
     "from": "apati de",
-    "none": "Poko gen rezilta. Eseye \"body wave\" oswa \"san lakòl\"."
+    "none": "Poko gen rezilta. Eseye \"body wave\" oswa \"closure\"."
   },
   "home": {
-    "hero_eyebrow": "Ti-Clémance · New York",
+    "hero_what": "Perik, mèch ak closure an cheve moun",
+    "hero_order": "Kòmande sou WhatsApp · New York · Ayiti",
     "hero_h1": "Cheve ki merite<br>pote tankou <span class=\"gold-text nowrap\">yon kouwòn</span>",
     "hero_lead": "Perik cheve moun, bundles, closures ak esansyèl bote ki soti New York ak Ayiti, pou chak jou ak pou salon ou.",
     "hero_cta1": "Wè perik yo",
-    "hero_cta2": "Demann an gwo",
-    "hero_rule": "",
+    "hero_cta2": "Kòmande sou WhatsApp",
     "hero_alt": "Modèl ak long cheve nwa klere Body Wave, nan yon kadr an lò",
     "hero_tag": "New York · Ayiti",
     "trust_aria": "Poukisa achte nan men nou",
@@ -225,18 +244,18 @@
     "story_alt2": "Sak Maison Dorcin nwa mat ak logo an lò",
     "story_eyebrow": "Istwa nou",
     "story_title": "Ti-Clémance, soti New York rive Ayiti",
-    "story_p1": "Maison Dorcin se yon kay cheve natirèl ak bote ki gen yon baz nan New York e ki gen rasin li nan Ayiti. Nou ba ou bon jan cheve, pwodwi swen ak yon fason chalè e pèsonèl pou achte.",
+    "story_p1": "Maison Dorcin se yon kay cheve natirèl ak bote ki gen yon baz nan New York e ki gen rasin li nan Ayiti. Nou ba ou bon jan cheve, pwodwi swen ak yon fason akeyan e pèsonèl pou achte.",
     "story_p2": "Kit ou ap chwazi premye perik ou oswa ap ranpli yon salon, nou la pou ede w jwenn bon tekstir la, bon longè a ak bon finisyon an, an pèsòn oswa sou WhatsApp.",
     "route1": "New York",
     "route2": "Ayiti",
     "salon_eyebrow": "Salon an",
     "salon_title": "Vin vizite nou",
-    "salon_lead": "Yon espas kalm e chalè pou gade, eseye epi pale sou look ou ak yon moun ki konn cheve.",
+    "salon_lead": "Yon espas kalm e akeyan pou gade, eseye epi pale sou look ou ak yon moun ki konn cheve.",
     "salon_li1": "Eseye tekstir ak longè anvan ou deside",
     "salon_li2": "Pwodwi bote ak swen cheve, an pèsòn",
     "salon_li3": "Kat kote nan New York ak Ayiti",
     "salon_cta": "Jwenn yon kote",
-    "salon_alt": "Andedan yon salon beige ki chalè, ak miwa awondi ki gen limyè dèyè ak chèz krèm sou baz an lò",
+    "salon_alt": "Andedan yon salon beige ki akeyan, ak miwa awondi ki gen limyè dèyè ak chèz krèm sou baz an lò",
     "whole_eyebrow": "Pou salon ak revandè",
     "whole_title": "An gwo ak an detay",
     "whole_lead": "Ou ap ranpli yon salon oswa ap bati pwòp biznis cheve ou? Mande nou sou bundles, closures, frontals ak pwodwi bote an gwo.",
@@ -320,7 +339,7 @@
     "sub": "Voye yon mesaj ba nou sou WhatsApp oswa rele kote ki pi pre ou a. Cheve Natirèl ak Pwodwi Bote.",
     "form_eyebrow": "Voye yon mesaj",
     "form_title": "Di nou sa ou bezwen",
-    "form_lead": "Sa a louvri WhatsApp ak mesaj ou pare pou voye. Nou pa sere anyen sou sit sa a.",
+    "form_lead": "Sa a louvri WhatsApp ak mesaj ou pare pou voye. Nou pa anrejistre anyen sou sit sa a.",
     "f_loc": "Kote",
     "f_name": "Non ou",
     "f_msg": "Mesaj",
