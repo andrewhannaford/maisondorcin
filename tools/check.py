@@ -111,15 +111,6 @@ for p in sorted(SITE.glob("*.html")):
     if h not in hashes: err("%s: inline script hash sha256-%s is not in deploy/nginx.conf" % (p.name, h))
 ok("CSP sha256 matches the inline script of every page", n0)
 
-# the analytics script must be on every page and talk only to the same origin (CSP connect-src 'self')
-n0 = len(errors)
-for p in sorted(SITE.glob("*.html")):
-    s = p.read_text(encoding="utf-8")
-    m = re.search(r'<script src="/?assets/js/count\.js" defer data-goatcounter="([^"]+)"', s)
-    if not m: err("%s: missing the count.js analytics script" % p.name)
-    elif m.group(1) != "https://maisondorcin.com/count": err("%s: data-goatcounter must be https://maisondorcin.com/count (same origin)" % p.name)
-ok("count.js analytics tag on every page (same-origin endpoint)", n0)
-
 # ---------- 5. sitemap ----------
 n0 = len(errors)
 base = re.search(r'BASE_URL = "([^"]+)"', (ROOT / "tools/seo_base_url.py").read_text(encoding="utf-8")).group(1)

@@ -287,29 +287,6 @@
   };
   /* options for a message line: `18" (45 cm)` becomes `18" / 45 cm` so a line never has nested parentheses */
   MD.optTextWA = function (p, sel) { return MD.optText(p, sel).replace(/\s*\(([^()]*)\)/g, " / $1"); };
-  /* Anonymous, cookie-less analytics (self-hosted GoatCounter, loaded from assets/js/count.js). Everything here is optional: when count.js is
-     blocked or missing nothing happens, and nothing ever delays or cancels a click (the wa.me link opens exactly as before). */
-  MD.track = function (path, title) {   /* a custom event, e.g. "wa-order/hinche" */
-    try { var g = window.goatcounter; if (g && g.count) g.count({ path: path, title: title || "", event: true }); } catch (e) { /* ignore */ }
-  };
-  MD.trackView = function (path) {   /* a page view under a clean path (used by the product page: /product/<id>) */
-    var go = function () { try { var g = window.goatcounter; if (g && g.count) g.count({ path: path, title: document.title }); } catch (e) { /* ignore */ } };
-    if (window.goatcounter && window.goatcounter.count) go(); else window.addEventListener("load", go, { once: true });
-  };
-  document.addEventListener("click", function (e) {   /* every WhatsApp link: what was it for, and which location (by phone number) */
-    try {
-      var a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
-      if (!a) return;
-      var num = (/^https:\/\/wa\.me\/(\d+)/.exec(a.getAttribute("href")) || [])[1], key = "other", i;
-      for (i = 0; i < C.locations.length; i++) if (C.locations[i].wa === num) key = C.locations[i].key;
-      var ask = a.closest("[data-ask]");
-      if (a.closest("[data-order]")) MD.track("wa-order/" + key, MD.lang + " · " + count() + " items");
-      else if (a.closest("[data-wholesale]")) MD.track("wa-wholesale/" + key);
-      else if (a.closest("[data-updates]")) MD.track("wa-updates");
-      else if (ask) MD.track("wa-ask/" + ask.getAttribute("data-ask"));
-      else MD.track("wa-hello/" + key);
-    } catch (x) { /* ignore */ }
-  });
   MD.productUrl = function (p) { return String(C.siteUrl || "https://maisondorcin.com").replace(/\/+$/, "") + "/product.html?id=" + encodeURIComponent(p.id); };
   /* the order message; `withLinks` adds the product-page link on its own line under every order line (dropped by orderLink() when the wa.me URL would get too long) */
   MD.orderText = function (locKey, withLinks) {
@@ -582,7 +559,7 @@
       '<div><h4>' + th("foot.shop") + '</h4><ul>' + MD.TEXTURES.slice(0, 5).map(function (t) { return '<li><a href="' + q({ texture: t.key }) + '">' + esc(t.label) + "</a></li>"; }).join("") + '<li><a href="' + ROOT + 'shop.html">' + th("nav.shop_all") + '</a></li></ul></div>' +
       '<div><h4>' + th("foot.maison") + '</h4><ul><li><a href="' + q({ category: "wigs" }) + '">' + th("nav.wigs") + '</a></li><li><a href="' + q({ category: "bundles" }) + '">' + th("nav.bundles") + '</a></li><li><a href="' + q({ category: "beauty" }) + '">' + th("nav.beauty") + '</a></li><li><a href="' + ROOT + 'index.html#wholesale">' + th("nav.wholesale") + '</a></li><li><a href="' + ROOT + 'catalogue.html">' + th("nav.catalogue") + '</a></li><li><a href="' + ROOT + 'contact.html">' + th("nav.contact") + '</a></li></ul></div>' +
       '<div><h4>' + th("foot.contact") + '</h4><ul>' + C.locations.map(function (L) { return '<li><a href="tel:+' + esc(L.wa) + '">' + esc(L.name) + " · " + esc(L.phone) + "</a></li>"; }).join("") + '</ul></div></div>' +
-      '<div class="foot__bar"><span>© ' + y + ' Maison Dorcin · Ti-Clémance, New York</span><span>' + th("loc.address") + '</span></div><p class="foot__privacy">' + th("foot.privacy") + "</p></div></footer>";
+      '<div class="foot__bar"><span>© ' + y + ' Maison Dorcin · Ti-Clémance, New York</span><span>' + th("loc.address") + "</span></div></div></footer>";
   }
 
   var searchEl, megaOpen = false, megaT;
@@ -703,9 +680,8 @@
       document.addEventListener("click", function (e) {
         var lb = e.target.closest("[data-lang]");
         if (lb) {
-          var code = lb.dataset.lang, inRow = !!lb.closest(".mnav__lang"), inMenu = !!lb.closest(".lang__menu"), was = MD.lang;
+          var code = lb.dataset.lang, inRow = !!lb.closest(".mnav__lang"), inMenu = !!lb.closest(".lang__menu");
           MD.setLang(code).then(function () {
-            if (MD.lang === code && was !== code) MD.track("lang/" + code);
             var f = inRow ? $('.mnav__lang [data-lang="' + code + '"]') : inMenu ? $(".lang__tog") : $('.lang--seg [data-lang="' + code + '"]');
             if (f) f.focus({ preventScroll: true });
           });

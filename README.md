@@ -104,16 +104,6 @@ Run this before every upload (Python 3, nothing to install; it exits with an err
 - WhatsApp messages (orders, wholesale, questions, updates, contact form) are written in the selected language. Phone numbers are not translated.
 - **The French and Kreyòl texts are machine-drafted and need review by native speakers** (`"_meta": {"reviewed": false}` in both files). Brand phrases (Maison Dorcin, Ti-Clémance, "Cheve Natirèl ak Pwodwi Bote", "An Gwo & An Detay") stay as they are.
 
-### Analytics (self-hosted GoatCounter, no cookies)
-
-Visits are counted anonymously by our own [GoatCounter](https://www.goatcounter.com) (container `goatcounter` on the docker-svc server, v2.7.0). No cookies, no IP addresses stored, no personal data, no third-party requests: the browser only talks to `https://maisondorcin.com/count`, which the web server forwards to GoatCounter (so the page security policy stays same-origin). The footer says so in all three languages (`foot.privacy`).
-
-- **Dashboard:** `https://stats.lanarchy.net`, reachable only from the home network / VPN (login: see the server's `/opt/docker/services/goatcounter/admin-credentials.txt`). Only the single path `/count` is public.
-- **Client:** `site/assets/js/count.js` is GoatCounter's own script (ISC licence, header kept), loaded on every page with `data-goatcounter="https://maisondorcin.com/count"`. One local change: `?nocount` in any address stops counting in that browser (`?nocount=0` turns it back on). Localhost / LAN addresses are never counted.
-- **Page views:** each page by its address; product pages count as `/product/<id>`.
-- **Events** (shown as events in the dashboard): `wa-order/<location>` (title: language and item count), `wa-hello/<location>` (Order on WhatsApp / chat / location buttons / contact form), `wa-ask/<product-id>`, `wa-wholesale/<location>`, `wa-updates`, `catalogue-download/<slug>`, `catalogue-view/<slug>`, `lang/<code>`. They only record that the click happened; the WhatsApp link opens as usual, and the site works the same if the script is blocked. Helpers: `MD.track()` / `MD.trackView()` in `app.js`.
-- **Upgrading:** replace `count.js` with the new version's `public/count.js` and re-apply the small `?nocount` block in `filter()`.
-
 ## 4. Preview locally
 
 ```
