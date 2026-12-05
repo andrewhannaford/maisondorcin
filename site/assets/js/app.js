@@ -58,7 +58,7 @@
   MD.loadFailed = false;
   MD.load = function () {
     if (!dataP) {
-      dataP = fetch(ROOT + "assets/data/products.json?v=6").then(function (r) { if (!r.ok) throw new Error("products " + r.status); return r.json(); }).then(function (d) {
+      dataP = fetch(ROOT + "assets/data/products.json?v=7").then(function (r) { if (!r.ok) throw new Error("products " + r.status); return r.json(); }).then(function (d) {
         if (!d || !Array.isArray(d.products)) throw new Error("products: bad data");
         var by = Object.create(null);
         d.products.forEach(function (p) { by[p.id] = p; });
