@@ -2,14 +2,16 @@
    - Dictionaries live in assets/i18n/{en,fr,ht}.json (English is the source; missing keys fall back to English).
    - Static HTML keeps its English text (for crawlers) and carries data-i18n* attributes; this file swaps them in place.
    - JS-rendered strings use MD.t(key, vars).
-   Choice order: ?lang=xx (then saved) > saved choice (localStorage md_lang_v1) > device time zone is Haiti (America/Port-au-Prince; Kreyòl, never saved)
-   > browser language > English. */
+   URLs: English lives at the root (/shop.html, /p/<id>.html), French under /fr/ and Kreyòl under /ht/ (same file names; tools/build.py writes them).
+   On a /fr/ or /ht/ page the URL decides the language. On an English (root) page the old choice order picks a language and, if it is
+   fr/ht, the visitor is sent to the equivalent localized URL (location.replace): ?lang=xx (then saved) > saved choice (localStorage md_lang_v1)
+   > device time zone is Haiti (America/Port-au-Prince; Kreyòl, never saved) > browser language > English. A saved "en" is never redirected. */
 (function () {
   "use strict";
   var MD = (window.MD = window.MD || {});
   var LANGS = ["en", "fr", "ht"], KEY = "md_lang_v1";
-  var ROOT = (document.body && document.body.dataset.root) || "";
-  var dicts = {}, cur = "en", enFallback = false;
+  var ROOT = (document.body && document.body.dataset.root) || "/";
+  var dicts = {}, cur = "en", enFallback = false, redirecting = false;
   MD.LANGS = LANGS;
 
   var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
@@ -25,17 +27,56 @@
     return out;
   }
 
+  /* ---------- where am I? /fr/p/x.html -> language "fr", page "p/x" ---------- */
+  var pm = /^\/(fr|ht)(\/.*)?$/.exec(location.pathname);
+  var PATHLANG = pm ? pm[1] : null, REST = pm ? (pm[2] || "/") : location.pathname;
+  var PAGE = null, PID = null, m2;
+  if (REST === "/" || REST === "/index.html") PAGE = "index";
+  else if ((m2 = /^\/(shop|catalogue|contact)\.html$/.exec(REST))) PAGE = m2[1];
+  else if ((m2 = /^\/p\/([a-z0-9-]+)\.html$/.exec(REST))) { PAGE = "p/" + m2[1]; PID = m2[1]; }
+  else if (REST === "/product.html") PAGE = "product";   /* legacy product.html?id=x: forwarded by product.js */
+  /* null = the 404 page (served under any address) */
+  MD.PATHLANG = PATHLANG; MD.page = PAGE; MD.pageId = PID;
+
+  /* MD.url("shop", {texture: "curly"}, "fr") -> "/fr/shop.html?texture=curly". page: "index" | "shop" | "catalogue" | "contact" | "p/<id>",
+     optionally followed by #hash. Always a root-absolute URL with an explicit file name (or "/", "/fr/" for the home page). */
+  MD.url = function (page, params, lang) {
+    lang = lang || MD.lang || "en";
+    var pre = lang === "en" ? "" : "/" + lang, hash = "", i = page.indexOf("#");
+    if (i > -1) { hash = page.slice(i); page = page.slice(0, i); }
+    var path = page === "index" ? pre + "/" : pre + "/" + page + ".html";
+    var qs = typeof params === "string" ? params.replace(/^\?/, "") : params ? Object.keys(params).map(function (k) { return k + "=" + encodeURIComponent(params[k]); }).join("&") : "";
+    return path + (qs ? "?" + qs : "") + hash;
+  };
+  function search() { try { var u = new URLSearchParams(location.search); u.delete("lang"); var s = u.toString(); return s; } catch (e) { return ""; } }
+  function save(code) { try { localStorage.setItem(KEY, code); } catch (e) { /* ignore */ } }
+  function go(code) { redirecting = true; location.replace(MD.url(PAGE, search(), code) + location.hash); }
+  /* strip a redundant ?lang= from the address bar without reloading */
+  function tidy() { try { if (history.replaceState) { var s = search(); history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash); } } catch (e) { /* ignore */ } }
+
   function detect() {
-    var q = null, saved = null, i;
-    try { q = norm(new URLSearchParams(location.search).get("lang")); } catch (e) { /* ignore */ }
-    if (q) { try { localStorage.setItem(KEY, q); } catch (e) { /* ignore */ } return q; }
-    try { saved = norm(localStorage.getItem(KEY)); } catch (e) { /* ignore */ }
-    if (saved) return saved;
-    /* A device set to Haiti's time zone defaults to Kreyòl, whatever the browser language. Not persisted: it stays a default, not a choice. */
-    try { if (Intl.DateTimeFormat().resolvedOptions().timeZone === "America/Port-au-Prince") return "ht"; } catch (e) { /* ignore */ }
-    var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
-    for (i = 0; i < prefs.length; i++) { var n = norm(prefs[i]); if (n) return n; }
-    return "en";
+    var q = null, saved = null, i, qs = location.search;
+    try { q = norm(new URLSearchParams(qs).get("lang")); } catch (e) { /* ignore */ }
+    var localizable = !!PAGE && PAGE !== "product";   /* pages that have a /fr/ and /ht/ twin (not the 404 page or legacy product.html) */
+    if (PATHLANG) {   /* the address decides */
+      if (q && q !== PATHLANG && localizable) { save(q); go(q); }
+      else if (q) tidy();
+      return PATHLANG;
+    }
+    if (q) { save(q); tidy(); }
+    var want = q;
+    if (!want) { try { want = norm(localStorage.getItem(KEY)); } catch (e) { /* ignore */ } }
+    if (!want) {
+      /* A device set to Haiti's time zone defaults to Kreyòl, whatever the browser language. Not persisted: it stays a default, not a choice. */
+      try { if (Intl.DateTimeFormat().resolvedOptions().timeZone === "America/Port-au-Prince") want = "ht"; } catch (e) { /* ignore */ }
+    }
+    if (!want) {
+      var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+      for (i = 0; i < prefs.length; i++) { var n = norm(prefs[i]); if (n) { want = n; break; } }
+    }
+    want = want || "en";
+    if (localizable) { if (want !== "en") go(want); return "en"; }   /* English page: fr/ht visitors are sent to their language's twin */
+    return want;   /* 404 and legacy product.html have no twin: the chosen language is applied in place */
   }
 
   /* English chrome strings used only when assets/i18n/en.json cannot be fetched (stalled or failed network), so the header, navigation,
@@ -100,18 +141,32 @@
       var k = el.getAttribute("data-i18n"), h = el.getAttribute("data-i18n-html"), a = el.getAttribute("data-i18n-attr");
       if (k) el.textContent = MD.t(k);
       if (h) el.innerHTML = MD.t(h);   /* first-party dictionary markup only (e.g. <br>, <span class="gold-text">) */
+      var u = el.getAttribute("data-url"); if (u) el.setAttribute("href", MD.url(u));   /* 404 page links follow the language */
       if (a) a.split(";").forEach(function (pair) { var i = pair.indexOf(":"); if (i > 0) el.setAttribute(pair.slice(0, i).trim(), MD.t(pair.slice(i + 1).trim())); });
     });
   };
 
+  var HTMLLANG = document.documentElement.lang;
   MD.lang = cur = detect();
+  MD.prerendered = !redirecting && HTMLLANG === cur;   /* tools/build.py already wrote this page's text in the active language */
   document.documentElement.lang = cur;
-  /* resolves once English (source) and the active language are loaded; never rejects */
-  MD.i18nReady = Promise.all([load("en"), cur === "en" ? null : load(cur)]).then(function (r) {
-    if (cur !== "en" && !Object.keys(dicts[cur] || {}).length) { MD.lang = cur = "en"; document.documentElement.lang = "en"; }   /* fr/ht file failed: show English */
+  /* resolves once English (source) and the active language are loaded; never rejects. Never resolves while a redirect is under way. */
+  MD.i18nReady = redirecting ? new Promise(function () {}) : Promise.all([load("en"), cur === "en" ? null : load(cur)]).then(function (r) {
+    if (cur !== "en" && !Object.keys(dicts[cur] || {}).length && !PATHLANG) { MD.lang = cur = "en"; document.documentElement.lang = "en"; }   /* fr/ht file failed: show English (a /fr/ page keeps its own language; missing chrome text falls back to English) */
     return r;
   });
 
+  /* header language buttons: pages with a localized twin navigate to it (query string and #hash kept, choice saved); the 404 page and legacy product.html switch in place */
+  MD.switchLang = function (code) {
+    code = norm(code);
+    if (!code) return Promise.resolve(false);
+    if (PAGE && PAGE !== "product") {
+      save(code);
+      if (code !== cur) { redirecting = true; location.assign(MD.url(PAGE, search(), code) + location.hash); return new Promise(function () {}); }
+      return Promise.resolve(true);
+    }
+    return MD.setLang(code);
+  };
   /* change language in place: no reload, bag + scroll untouched */
   MD.setLang = function (code, opts) {
     code = norm(code);
@@ -131,5 +186,5 @@
     });
   };
   /* another tab switched language */
-  window.addEventListener("storage", function (e) { if (e.key === KEY && norm(e.newValue) && norm(e.newValue) !== cur) MD.setLang(e.newValue, { save: false }); });
+  window.addEventListener("storage", function (e) { if (PAGE && PAGE !== "product") return; if (e.key === KEY && norm(e.newValue) && norm(e.newValue) !== cur) MD.setLang(e.newValue, { save: false }); });
 })();

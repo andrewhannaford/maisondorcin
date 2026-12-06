@@ -6,10 +6,13 @@
 
 Checks: all JSON parses; products.json schema (unique ids, required fields, every image file exists, option values
 have labels, fr/ht text per product); en/fr/ht key parity; the CSP sha256 in deploy/nginx.conf matches the inline
-script of every page; sitemap.xml matches the pages + product ids; every internal href/src/srcset in the HTML
-resolves to a file; no leftover ?v= cache-busters; the English fallback inside i18n.js matches en.json.
+script of every page (source AND generated /fr/, /ht/, /p/ pages: exactly that one inline script, JSON-LD aside, no inline
+event handlers); the generated pages are up to date (tools/build.py --check); every generated page has the right <html lang>,
+an absolute canonical, 4 hreflang alternates and, for products, an existing 1200x630 share image; sitemap.xml lists every page in
+every language; every internal href/src/srcset in the HTML resolves to a file and is root-absolute (the pages live at several
+depths); no leftover ?v= cache-busters; the English fallback inside i18n.js matches en.json.
 """
-import hashlib, base64, json, pathlib, re, sys
+import hashlib, base64, json, pathlib, re, subprocess, sys
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 
@@ -35,10 +38,11 @@ J = {}
 for p in sorted(SITE.rglob("*.json")):
     try: J[p.relative_to(SITE).as_posix()] = json.loads(p.read_text(encoding="utf-8"))
     except Exception as e: err("JSON %s: %s" % (p.relative_to(ROOT), e))
-for p in sorted(SITE.glob("*.html")):   # JSON-LD blocks
+HTML = sorted(SITE.rglob("*.html"))
+for p in HTML:   # JSON-LD blocks
     for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', p.read_text(encoding="utf-8"), re.S):
         try: json.loads(m.group(1))
-        except Exception as e: err("JSON-LD in %s: %s" % (p.name, e))
+        except Exception as e: err("JSON-LD in %s: %s" % (p.relative_to(SITE), e))
 ok("JSON files parse (%d files)" % len(J), n0)
 
 # ---------- 2. products.json ----------
@@ -103,25 +107,65 @@ n0 = len(errors)
 nginx = (ROOT / "deploy/nginx.conf").read_text(encoding="utf-8")
 hashes = set(re.findall(r"'sha256-([A-Za-z0-9+/=]+)'", nginx))
 if not hashes: err("no sha256 in deploy/nginx.conf")
-for p in sorted(SITE.glob("*.html")):
-    s = p.read_text(encoding="utf-8")
+ONE = "document.documentElement.classList.add('js')"
+for p in HTML:
+    s = p.read_text(encoding="utf-8"); rel = p.relative_to(SITE).as_posix()
     inl = [m.group(1) for m in re.finditer(r"<script>(.*?)</script>", s, re.S)]
-    if len(inl) != 1: err("%s: expected exactly 1 inline <script>, found %d" % (p.name, len(inl))); continue
+    if len(inl) != 1: err("%s: expected exactly 1 inline <script>, found %d" % (rel, len(inl))); continue
+    if inl[0] != ONE: err("%s: the inline script must be exactly %s" % (rel, ONE))
     h = base64.b64encode(hashlib.sha256(inl[0].encode("utf-8")).digest()).decode()
-    if h not in hashes: err("%s: inline script hash sha256-%s is not in deploy/nginx.conf" % (p.name, h))
+    if h not in hashes: err("%s: inline script hash sha256-%s is not in deploy/nginx.conf" % (rel, h))
+    for m in re.finditer(r"<script\b([^>]*)>", s):
+        a_ = m.group(1)
+        if a_.strip() and 'src="' not in a_ and 'application/ld+json' not in a_: err("%s: unexpected inline <script %s>" % (rel, a_.strip()))
+    if re.search(r"<[a-zA-Z][^>]*\son[a-z]+\s*=", s): err("%s: inline event handler attribute" % rel)
 ok("CSP sha256 matches the inline script of every page", n0)
 
-# ---------- 5. sitemap ----------
+# ---------- 5. generated pages, hreflang, share images, sitemap ----------
 n0 = len(errors)
-base = re.search(r'BASE_URL = "([^"]+)"', (ROOT / "tools/seo_base_url.py").read_text(encoding="utf-8")).group(1)
-want = {base + "/"} | {base + "/" + f for f in ("shop.html", "catalogue.html", "contact.html")} | {base + "/product.html?id=" + i for i in ids}
-got = set(re.findall(r"<loc>(.*?)</loc>", (SITE / "sitemap.xml").read_text(encoding="utf-8")))
-for u in sorted(want - got): err("sitemap.xml missing %s" % u)
-for u in sorted(got - want): err("sitemap.xml has unknown url %s" % u)
+sys.path.insert(0, str(ROOT / "tools"))
+import build as B
+base = B.BASE_URL
+r = subprocess.run([sys.executable, str(ROOT / "tools/build.py"), "--check"], capture_output=True, text=True)
+if r.returncode: err("tools/build.py --check failed:\n" + r.stdout.strip() + r.stderr.strip())
 for f in ("index.html", "shop.html", "product.html", "catalogue.html", "contact.html", "404.html"):
     if not (SITE / f).is_file(): err("page missing: " + f)
-if not re.search(r'siteUrl:\s*"%s"' % re.escape(base), (SITE / "assets/js/config.js").read_text(encoding="utf-8")): err("config.js siteUrl must equal BASE_URL (%s)" % base)
-ok("sitemap.xml matches pages + product ids", n0)
+if not re.search(r'siteUrl:\s*"%s"' % re.escape(base), (SITE / "assets/js/config.js").read_text(encoding="utf-8")): err("config.js siteUrl must equal BASE_URL in tools/build.py (%s)" % base)
+pages = list(B.STATIC_PAGES) + ["p/" + i for i in sorted(ids)]
+for pg in pages:
+    for lg in B.LANGS:
+        rel = B.path_to_file(B.page_url(pg, lg)); f = SITE / rel
+        if not f.is_file(): err("generated page missing: " + rel); continue
+        s_ = f.read_text(encoding="utf-8")
+        if not s_.startswith("<!doctype html>\n<html lang=\"%s\">" % lg): err("%s: <html lang> must be %s" % (rel, lg))
+        if '<link rel="canonical" href="%s">' % (base + B.page_url(pg, lg)) not in s_: err("%s: missing/incorrect canonical" % rel)
+        hl = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', s_)
+        want_hl = [(c, base + B.page_url(pg, c)) for c in B.LANGS] + [("x-default", base + B.page_url(pg, "en"))]
+        if hl != want_hl: err("%s: hreflang set is wrong: %s" % (rel, hl))
+        m = re.search(r'<meta property="og:image" content="([^"]+)">', s_)
+        if not m or not m.group(1).startswith(base + "/"): err("%s: og:image must be absolute" % rel)
+        elif not (SITE / m.group(1)[len(base) + 1:]).is_file(): err("%s: og:image file missing: %s" % (rel, m.group(1)))
+        if "Product" in s_ and re.search(r'"@type":\s*"(Product|Offer|AggregateRating)"', s_): err("%s: Product/Offer JSON-LD is not allowed (sample prices)" % rel)
+legacy = (SITE / "product.html").read_text(encoding="utf-8")
+if 'name="robots" content="noindex"' not in legacy: err("product.html must stay noindex")
+try:
+    from PIL import Image
+    for i in sorted(ids):
+        f = SHARE_IMG = SITE / "assets/img/share" / (i + ".jpg")
+        if not f.is_file(): err("share image missing: %s" % f.relative_to(SITE)); continue
+        if Image.open(f).size != (1200, 630): err("share image is not 1200x630: %s" % f.relative_to(SITE))
+        if f.stat().st_size > 80 * 1024: err("share image over 80 KB: %s" % f.relative_to(SITE))
+    if Image.open(SITE / "assets/img/og.jpg").size != (1200, 630): err("og.jpg is not 1200x630")
+except ImportError:
+    warns.append("Pillow not installed: share image sizes not checked")
+sm = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+got = set(re.findall(r"<loc>(.*?)</loc>", sm))
+want = {base + B.page_url(pg, lg) for pg in pages for lg in B.LANGS}
+for u in sorted(want - got): err("sitemap.xml missing %s" % u)
+for u in sorted(got - want): err("sitemap.xml has unknown url %s" % u)
+if "product.html" in sm: err("sitemap.xml must not list the legacy product.html")
+if sm.count('hreflang="x-default"') != len(want): err("sitemap.xml: every url needs hreflang alternates")
+ok("generated pages, hreflang, share images and sitemap (%d pages)" % (len(pages) * 3), n0)
 
 # ---------- 6. internal links ----------
 n0 = len(errors)
@@ -133,16 +177,19 @@ class P(HTMLParser):
             if k in ("href", "src") and not (tag == "a" and k == "href" and False): s.refs.append((k, v))
             elif k == "srcset": s.refs += [("srcset", x.strip().split()[0]) for x in v.split(",") if x.strip()]
 nrefs = 0
-for p in sorted(SITE.glob("*.html")):
+for p in HTML:
     ps = P(); ps.feed(p.read_text(encoding="utf-8"))
     for k, v in ps.refs:
         if re.match(r"^(https?:|mailto:|tel:|data:|#|//|javascript:)", v): continue
         path = unquote(urlsplit(v).path)
         if not path: continue
-        f = (SITE / path.lstrip("/")) if path.startswith("/") else (SITE / path)
+        rel = p.relative_to(SITE).as_posix()
+        if not path.startswith("/"): err("%s: %s=%r is not root-absolute (pages live at several depths)" % (rel, k, v)); continue
+        f = SITE / path.lstrip("/")
+        if f.is_dir() or path.endswith("/"): f = f / "index.html"
         nrefs += 1
-        if not f.exists(): err("%s: %s=%r does not resolve to a file" % (p.name, k, v))
-        if "?v=" in v: err("%s: leftover cache-buster in %r" % (p.name, v))
+        if not f.exists(): err("%s: %s=%r does not resolve to a file" % (rel, k, v))
+        if "?v=" in v: err("%s: leftover cache-buster in %r" % (rel, v))
 for p in sorted((SITE / "assets/js").glob("*.js")):
     if re.search(r"\?v=\d", p.read_text(encoding="utf-8")): err("%s: leftover ?v= cache-buster" % p.name)
 ok("internal href/src/srcset resolve (%d refs)" % nrefs, n0)

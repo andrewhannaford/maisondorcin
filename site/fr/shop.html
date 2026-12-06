@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="meta.shop.title">Boutique | Maison Dorcin</title>
+<meta name="description" content="Découvrez nos perruques, mèches, closures, frontals et produits de beauté par texture, longueur et type de dentelle." data-i18n-attr="content:meta.shop.desc">
+<meta name="theme-color" content="#0b0b0b">
+<!--seo-->
+<link rel="canonical" href="https://maisondorcin.com/fr/shop.html">
+<link rel="alternate" hreflang="en" href="https://maisondorcin.com/shop.html">
+<link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/shop.html">
+<link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/shop.html">
+<link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/shop.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maison Dorcin">
+<meta property="og:title" content="Boutique | Maison Dorcin">
+<meta property="og:description" content="Découvrez nos perruques, mèches, closures, frontals et produits de beauté par texture, longueur et type de dentelle.">
+<meta property="og:image" content="https://maisondorcin.com/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://maisondorcin.com/fr/shop.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ht_HT">
+<meta name="twitter:card" content="summary_large_image">
+<!--/seo-->
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="fetch" href="/assets/i18n/en.json" crossorigin>
+<link rel="preload" as="fetch" href="/assets/i18n/fr.json" crossorigin>
+<link rel="preload" as="fetch" href="/assets/data/products.json" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="shop">
+<noscript><div class="noscript"><p lang="en"><b>This shop needs JavaScript to browse and build an order.</b> You can still reach us directly:</p><p lang="fr"><b>Cette boutique a besoin de JavaScript pour parcourir les produits et préparer une commande.</b> Vous pouvez tout de même nous joindre directement :</p><p lang="ht"><b>Boutik sa a bezwen JavaScript pou ou ka gade pwodwi epi prepare kòmand ou.</b> Ou ka toujou kontakte nou dirèkteman:</p><ul><li>New York: <a href="https://wa.me/18627040412?text=Hello%20Maison%20Dorcin%21">WhatsApp</a> · <a href="tel:+18627040412">+1 862 704 0412</a></li><li>Hinche: <a href="https://wa.me/50940797914?text=Hello%20Maison%20Dorcin%21">WhatsApp</a> · <a href="tel:+50940797914">+509 40 79 7914</a></li></ul></div></noscript>
+<div id="md-header"></div>
+<section class="phero phero--shop"><div class="wrap"><p class="eyebrow" data-i18n="shop.eyebrow">La collection</p><h1 id="shop-title" data-i18n="shop.title_all">Toute la boutique</h1><div class="orn"><i></i></div><p id="shop-sub" data-i18n="shop.sub">Perruques, mèches, closures, frontals et produits de beauté.</p></div></section>
+<main id="main" class="wrap">
+  <div class="shop">
+    <aside class="filters" id="filters" aria-label="Filtres" data-i18n-attr="aria-label:shop.filters">
+      <div class="filters__head"><h2 class="drawer__title h-md" data-i18n="shop.filters">Filtres</h2><button class="icon-btn" type="button" data-fclose aria-label="Fermer les filtres" data-i18n-attr="aria-label:shop.close_filters" style="color:var(--text)"></button></div>
+      <div class="filters__scroll" id="fgroups"></div>
+      <div class="filters__foot"><button class="btn btn--line" type="button" data-clear data-i18n="shop.clear_all">Tout effacer</button><button class="btn btn--dark" type="button" data-fclose id="show-n">Show results</button></div>
+    </aside>
+    <section aria-label="Produits" data-i18n-attr="aria-label:shop.products_aria">
+      <div class="toolbar">
+        <button class="btn btn--line btn--sm filter-btn" type="button" id="open-filters" data-drawer="filters" aria-controls="filters" aria-expanded="false"></button>
+        <p class="toolbar__count" id="count" role="status" aria-live="polite"></p>
+        <label class="sort"><span data-i18n="shop.sort">Trier</span><select id="sort" aria-label="Trier les produits" data-i18n-attr="aria-label:shop.sort_aria"><option value="featured" data-i18n="shop.sort_featured">Sélection</option><option value="best" data-i18n="shop.sort_best">Meilleures ventes</option><option value="price-asc" data-i18n="shop.sort_asc">Prix croissant</option><option value="price-desc" data-i18n="shop.sort_desc">Prix décroissant</option><option value="new" data-i18n="shop.sort_new">Nouveautés</option></select></label>
+      </div>
+      <div class="active" id="active" aria-label="Filtres actifs" data-i18n-attr="aria-label:shop.active_aria"></div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden><h3 class="h-md" style="margin-bottom:10px" data-i18n="shop.empty_title">Aucun résultat</h3><p class="note" data-i18n="shop.empty_text">Essayez de retirer un ou deux filtres.</p><button class="btn btn--dark" type="button" data-clear data-i18n="shop.clear_filters">Effacer tous les filtres</button></div>
+    </section>
+  </div>
+</main>
+<div id="md-footer"></div>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/art.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/shop.js" defer></script>
+</body>
+</html>

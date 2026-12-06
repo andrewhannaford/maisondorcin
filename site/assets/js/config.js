@@ -3,7 +3,7 @@ window.MD_CONFIG = {
   brand: "Maison Dorcin",
   tagline: "Natural Hair • Beauty • Lifestyle",   /* English fallback; the shown tagline is brand.tagline in assets/i18n/*.json */
   currency: "USD",
-  siteUrl: "https://maisondorcin.com",   /* used for the product links inside WhatsApp orders; keep equal to BASE_URL in tools/seo_base_url.py */
+  siteUrl: "https://maisondorcin.com",   /* used for the product links inside WhatsApp orders; tools/build.py keeps it equal to its BASE_URL */
 
   /* Store locations. `wa` = digits only (country code + number) for wa.me links. */
   locations: [

@@ -4,11 +4,11 @@
 
 The website for **Maison Dorcin — Ti-Clémance** (natural hair, beauty and lifestyle; New York and Haiti), live at **https://maisondorcin.com**.
 
-It is a plain static site (HTML, CSS and JavaScript). There is no build step and no database: the files in `site/` are exactly what visitors receive.
+It is a static site (HTML, CSS and JavaScript) with no database. A small build script (`python3 tools/build.py`) writes the French and Kreyòl copies of every page and one page per product; the generated files are **committed**, and the files in `site/` are exactly what visitors receive.
 
 ```
 site/      the website (upload/serve this folder)
-tools/     seo_base_url.py - regenerates sitemap.xml and robots.txt
+tools/     build.py - generates the /fr/, /ht/ and /p/ pages, share images, sitemap.xml, robots.txt (see "URLs and the build")
            check.py - checks the site before an upload (see "Before uploading")
 deploy/    nginx.conf - web server configuration
 ```
@@ -27,7 +27,7 @@ Each entry in `products` has these fields:
 
 | Field | Meaning |
 |---|---|
-| `id` | Unique short name used in the page address (`product.html?id=...`). Lower-case, dashes, no spaces. |
+| `id` | Unique short name used in the page address (`/p/<id>.html`). Lower-case, dashes, no spaces. |
 | `name` | Product title. |
 | `category` | `lace-front-wigs`, `bob-wigs`, `pixie-wigs`, `bundles`, `closures` or `beauty` (used by the shop filters; `?category=wigs` in a link means all three wig types). Labels are `cat.<id>` in the language files. Add `"showCategory": true` to show the category (e.g. "Colored Bobs") instead of texture/lace on cards. |
 | `texture` | One of `straight`, `body-wave`, `deep-wave`, `curly`, `kinky-curly`, `jerry-curly`, `burmese-curl`, or `none` (labels are `tex.<id>`). A product sold in several textures (closure, frontal) also lists them in `textures` so every texture filter finds it. To add a texture: add it to the list in `site/assets/js/app.js` (`MD.TEXTURES` and `TEX_IMG`) and to `tex` in the three language files. |
@@ -72,15 +72,33 @@ Shows the five flyers (owner's own marketing, French text) with **View** (opens 
 
 - **Replace a flyer:** use new file names for the four files of that flyer (WebP 1199 px wide ~80 quality, 900 px and 600 px wide WebPs, JPG ~85 quality) and update the `src` / `srcset` in `catalogue.html`. The lightbox and download pick them up; no code change.
 - **Add a flyer:** copy one `<article class="flyer">` block in `catalogue.html`, change the slug / file names / `data-i18n` keys / shop link, and add its `cat.<id>` and `catalogue.alt_<id>` text to the three language files. Add the page title/description in the language files only if you change them (`meta.catalogue.*`).
-- The page is linked from the header, mobile menu and footer (`nav.catalogue`) and is in the sitemap (`tools/seo_base_url.py` knows about it).
+- The page is linked from the header, mobile menu and footer (`nav.catalogue`) and is in the sitemap (`tools/build.py` writes it).
 
-### After changing products
+### After changing products, translations or pages
 
 ```
-python3 tools/seo_base_url.py
+python3 tools/build.py
 ```
 
-This rewrites `site/sitemap.xml` and `site/robots.txt` from the product list and keeps the web address in the page metadata consistent (it is safe to run repeatedly). Optionally pass a different site folder: `python3 tools/seo_base_url.py path/to/site`.
+Run it after editing `products.json`, `assets/i18n/*.json` or any of `index.html`, `shop.html`, `catalogue.html`, `contact.html`, `product.html`. The public address lives in one place, `BASE_URL` in `tools/build.py` (it also keeps `siteUrl` in `config.js` equal to it).
+
+### URLs and the build
+
+| Page | English (root) | Français | Kreyòl |
+|---|---|---|---|
+| Home | `/` | `/fr/` | `/ht/` |
+| Shop, Catalogue, Contact | `/shop.html` ... | `/fr/shop.html` ... | `/ht/shop.html` ... |
+| Product | `/p/<id>.html` | `/fr/p/<id>.html` | `/ht/p/<id>.html` |
+
+Every page carries its own language in the HTML (title, description, text, canonical, `hreflang` en/fr/ht/x-default, Open Graph incl. `og:locale`), so Google can index French and Kreyòl and WhatsApp/Facebook/Instagram (which do not run JavaScript) show a proper preview. Product pages also have the name, main photo and description in the HTML and a 1200 x 630 share picture (`assets/img/share/<id>.jpg`: the product photo in an arch on ivory with the crown emblem, no text). There is no Product/Offer structured data (prices are samples); product pages only add a BreadcrumbList.
+
+- **Sources** are the English root pages and `product.html` (the template for product pages). Never edit the generated files (`fr/`, `ht/`, `p/`, `assets/img/share/`, `sitemap.xml`, the `<!--seo-->` block of each root page, `siteUrl`): the next build overwrites them.
+- `python3 tools/build.py` regenerates everything (it applies the same `data-i18n` / `data-i18n-html` / `data-i18n-attr` substitutions as `i18n.js`). `python3 tools/build.py --check` exits non-zero if anything is stale; `tools/check.py` runs it. Share images are rebuilt only when their photo or the design changed (`tools/share-manifest.json`); `--force-images` rebuilds all.
+- **Commit the generated files and upload the whole `site/` folder** (the server has no build step). The server only serves files, so link to `/fr/` (home) or explicit `.html` names, never a bare `/fr`.
+- All links and assets are root-absolute (`/assets/...`), because pages live at three depths. JavaScript builds every internal link with `MD.url(page, params, lang)`.
+- `product.html?id=<id>` (old links) stays, is `noindex`, is not in the sitemap and forwards to `/<lang>/p/<id>.html`. `?lang=fr|ht` on old links also keeps working.
+
+**How the language is chosen.** On a `/fr/` or `/ht/` page the address decides. On an English (root) page, `i18n.js` picks the visitor's language in this order: `?lang=` (also saved) > saved choice (`md_lang_v1`) > device time zone Haiti (Kreyòl, not saved) > browser language, and if that is French or Kreyòl it does `location.replace` to the same page in that language (query string and `#hash` kept, `lang` removed). A visitor who chose English (saved `en`) is never redirected. The header language buttons go to the same page in the other language and save the choice. The 404 page is single (English file) and switches language in place. Search engines are not special-cased: Googlebot has no saved choice, an English browser language and a US time zone, so it stays on the English pages and finds French/Kreyòl through the `hreflang` links and the sitemap.
 
 ### Caching (no version numbers to bump)
 
@@ -92,7 +110,7 @@ The web server sends `Cache-Control: no-cache` for HTML, CSS, JavaScript and JSO
 python3 tools/check.py
 ```
 
-Run this before every upload (Python 3, nothing to install; it exits with an error if anything fails). It checks that every JSON file parses; `products.json` (unique ids, required fields, every image file exists, option values have labels, French/Kreyòl text for each product); that `en.json`, `fr.json` and `ht.json` have the same keys; that the CSP hash in `deploy/nginx.conf` matches the inline script in every page; that `sitemap.xml` lists the pages and every product id; that every link/image/script in the HTML points to a real file; and that the built-in English fallback matches `en.json` (see "Languages"). After editing `en.json` run `python3 tools/check.py --update-fallback` once to refresh that fallback.
+Run this before every upload (Python 3, nothing to install; it exits with an error if anything fails). It checks that every JSON file parses; `products.json` (unique ids, required fields, every image file exists, option values have labels, French/Kreyòl text for each product); that `en.json`, `fr.json` and `ht.json` have the same keys; that the CSP hash in `deploy/nginx.conf` matches the inline script in every page; that the generated pages are up to date (hreflang, canonical, share images) and `sitemap.xml` lists every page in every language; that every link/image/script in the HTML points to a real file; and that the built-in English fallback matches `en.json` (see "Languages"). After editing `en.json` or `fr.json`/`ht.json` run `python3 tools/build.py`; after editing `en.json` also run `python3 tools/check.py --update-fallback` once to refresh that fallback.
 
 ### Languages (English / Français / Kreyòl ayisyen)
 
@@ -100,7 +118,7 @@ Run this before every upload (Python 3, nothing to install; it exits with an err
 - **Edit a translation:** open the language file, change the value (keep `{name}`, `{n}`, `{total}` style placeholders and the `<br>` / `<span>` in `home.hero_h1`), save (no cache numbers to bump), then run `python3 tools/check.py --update-fallback`. Keys ending `_one` / `_other` are the singular / plural forms. `announce.items` is the list of rotating top-bar messages.
 - **Static page text** keeps its English text in the HTML (so search engines see English) and carries `data-i18n="key"` (or `data-i18n-html`, or `data-i18n-attr="aria-label:key;placeholder:key"`). Text built by JavaScript uses `MD.t("key", {vars})`.
 - **Products:** each product in `products.json` may have `"i18n": {"fr": {...}, "ht": {...}}` with `name`, `laceLabel`, `badge`, `description`, `details` (list) and `care`. Shared option names and values (Length, Color, Texture, Bundle set, Size ...) are in the top-level `i18n.options` (keyed by option id, then by option value). Anything missing falls back to the English field, so a new product works untranslated.
-- **Which language shows:** `?lang=fr|ht|en` in the address (also saved) > the visitor's saved choice (`md_lang_v1` in the browser) > a device whose time zone is Haiti (`America/Port-au-Prince`) gets Kreyòl (this default is **not** saved, so it never overrides a later choice) > browser language (`fr*` -> French, `ht*` -> Kreyòl) > English. Each page asks for `en.json` and the active language file with a 4 second timeout; if `en.json` does not arrive, a small built-in English copy of the header/menu/footer/order wording (`FALLBACK_EN` in `assets/js/i18n.js`, kept in step by `tools/check.py`) is used so the page is never left without navigation, and if the French/Kreyòl file fails the page shows English. The switch is in the header (EN · FR · KR on desktop, a small "EN" menu on phones, and the full choice in the mobile menu). Switching changes the page in place and keeps the order.
+- **Which language shows:** on `/fr/` and `/ht/` pages the address; on English pages (see "URLs and the build") `?lang=fr|ht|en` in the address (also saved) > the visitor's saved choice (`md_lang_v1` in the browser) > a device whose time zone is Haiti (`America/Port-au-Prince`) gets Kreyòl (this default is **not** saved, so it never overrides a later choice) > browser language (`fr*` -> French, `ht*` -> Kreyòl) > English. Each page asks for `en.json` and the active language file with a 4 second timeout; if `en.json` does not arrive, a small built-in English copy of the header/menu/footer/order wording (`FALLBACK_EN` in `assets/js/i18n.js`, kept in step by `tools/check.py`) is used so the page is never left without navigation, and if the French/Kreyòl file fails the page shows English. The switch is in the header (EN · FR · KR on desktop, a small "EN" menu on phones, and the full choice in the mobile menu). Switching opens the same page in the other language and keeps the order.
 - WhatsApp messages (orders, wholesale, questions, updates, contact form) are written in the selected language. Phone numbers are not translated.
 - **The French and Kreyòl texts are machine-drafted and need review by native speakers** (`"_meta": {"reviewed": false}` in both files). Brand phrases (Maison Dorcin, Ti-Clémance, "Cheve Natirèl ak Pwodwi Bote", "An Gwo & An Detay") stay as they are.
 

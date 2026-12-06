@@ -16,12 +16,12 @@
   function render() {
     var cg = $("#coll-grid");
     cg.innerHTML = COLLECTIONS.map(function (c) {
-      return '<a class="coll rv" href="' + esc(ROOT + "shop.html?category=" + encodeURIComponent(c.cat)) + '"><div class="arch"><img src="' + esc(ROOT + "assets/img/products/" + c.img + ".webp") + '" alt="" width="320" height="400" loading="lazy"></div><div class="tex-tile__cap"><b>' + MD.th("cat." + c.cat) + "</b><span>" + MD.th("home.tile_shop") + "</span></div></a>";
+      return '<a class="coll rv" href="' + esc(MD.url("shop", { category: c.cat })) + '"><div class="arch"><img src="' + esc(ROOT + "assets/img/products/" + c.img + ".webp") + '" alt="" width="320" height="400" loading="lazy"></div><div class="tex-tile__cap"><b>' + MD.th("cat." + c.cat) + "</b><span>" + MD.th("home.tile_shop") + "</span></div></a>";
     }).join("");
     var grid = $("#tex-grid");
     grid.innerHTML = MD.TEXTURES.map(function (t) {
-      return '<a class="tex-tile rv" href="' + esc(ROOT + "shop.html?texture=" + encodeURIComponent(t.key)) + '"><div class="arch"><img src="' + esc(ROOT + t.img) + '" alt="" width="320" height="400" loading="lazy"></div><div class="tex-tile__cap"><b>' + esc(t.label) + "</b><span>" + MD.th("home.tile_shop") + "</span></div></a>";
-    }).join("") + '<a class="tex-tile tex-tile--all rv" href="' + ROOT + 'shop.html"><div class="arch"><span class="tex-tile__disc"><img src="' + ROOT + 'assets/img/emblem.webp" alt="" width="52" height="55"></span><b>' + MD.th("nav.shop_all") + '</b><span class="kreyol" style="font-size:11px">' + MD.th("home.tile_all_sub") + '</span></div></a>';
+      return '<a class="tex-tile rv" href="' + esc(MD.url("shop", { texture: t.key })) + '"><div class="arch"><img src="' + esc(ROOT + t.img) + '" alt="" width="320" height="400" loading="lazy"></div><div class="tex-tile__cap"><b>' + esc(t.label) + "</b><span>" + MD.th("home.tile_shop") + "</span></div></a>";
+    }).join("") + '<a class="tex-tile tex-tile--all rv" href="' + MD.url("shop") + '"><div class="arch"><span class="tex-tile__disc"><img src="' + ROOT + 'assets/img/emblem.webp" alt="" width="52" height="55"></span><b>' + MD.th("nav.shop_all") + '</b><span class="kreyol" style="font-size:11px">' + MD.th("home.tile_all_sub") + '</span></div></a>';
 
     /* Customer quotes are dormant: nothing is rendered unless config.showReviews is true AND testimonials has real entries. */
     var old = $("#reviews"); if (old) old.remove();
@@ -46,7 +46,7 @@
     MD.reveal(document);
   }
   function bestError() {
-    $("#best").innerHTML = '<p class="note best__err">' + MD.th("home.best_error") + ' <a href="' + esc(ROOT + "shop.html") + '">' + MD.th("home.best_browse") + "</a> " + MD.th("home.best_refresh") + "</p>";
+    $("#best").innerHTML = '<p class="note best__err">' + MD.th("home.best_error") + ' <a href="' + esc(MD.url("shop")) + '">' + MD.th("home.best_browse") + "</a> " + MD.th("home.best_refresh") + "</p>";
   }
   MD.whenReady(function () {
     render();

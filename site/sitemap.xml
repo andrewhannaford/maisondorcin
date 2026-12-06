@@ -1,24 +1,444 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://maisondorcin.com/</loc></url>
-  <url><loc>https://maisondorcin.com/shop.html</loc></url>
-  <url><loc>https://maisondorcin.com/catalogue.html</loc></url>
-  <url><loc>https://maisondorcin.com/contact.html</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=lace-front-jerry-curly-wig</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=lace-front-burmese-curl-wig</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=lace-front-body-wave-wig</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=lace-front-straight-wig</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=colored-bob-wig</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=pixie-mc-wig</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=pixie-13x4-lace-front-wig</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=bundles-straight</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=bundles-body-wave</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=bundles-deep-wave</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=bundles-curly</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=bundles-kinky-curly</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=closure-5x5-lace</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=frontal-13x4-lace</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=edge-control</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=hair-growth-oil</loc></url>
-  <url><loc>https://maisondorcin.com/product.html?id=moisture-shampoo</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://maisondorcin.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/shop.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/shop.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/shop.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/shop.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/shop.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/shop.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/shop.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/shop.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/shop.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/shop.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/shop.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/shop.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/shop.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/shop.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/shop.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/catalogue.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/catalogue.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/catalogue.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/catalogue.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/catalogue.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/catalogue.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/catalogue.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/catalogue.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/catalogue.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/catalogue.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/catalogue.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/catalogue.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/catalogue.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/catalogue.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/catalogue.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/lace-front-jerry-curly-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/lace-front-jerry-curly-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/lace-front-jerry-curly-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/lace-front-jerry-curly-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/lace-front-jerry-curly-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/lace-front-jerry-curly-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/lace-front-jerry-curly-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/lace-front-jerry-curly-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/lace-front-jerry-curly-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/lace-front-jerry-curly-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/lace-front-jerry-curly-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/lace-front-jerry-curly-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/lace-front-jerry-curly-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/lace-front-jerry-curly-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/lace-front-jerry-curly-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/lace-front-burmese-curl-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/lace-front-burmese-curl-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/lace-front-burmese-curl-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/lace-front-burmese-curl-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/lace-front-burmese-curl-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/lace-front-burmese-curl-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/lace-front-burmese-curl-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/lace-front-burmese-curl-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/lace-front-burmese-curl-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/lace-front-burmese-curl-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/lace-front-burmese-curl-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/lace-front-burmese-curl-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/lace-front-burmese-curl-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/lace-front-burmese-curl-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/lace-front-burmese-curl-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/lace-front-body-wave-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/lace-front-body-wave-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/lace-front-body-wave-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/lace-front-body-wave-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/lace-front-body-wave-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/lace-front-body-wave-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/lace-front-body-wave-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/lace-front-body-wave-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/lace-front-body-wave-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/lace-front-body-wave-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/lace-front-body-wave-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/lace-front-body-wave-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/lace-front-body-wave-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/lace-front-body-wave-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/lace-front-body-wave-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/lace-front-straight-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/lace-front-straight-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/lace-front-straight-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/lace-front-straight-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/lace-front-straight-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/lace-front-straight-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/lace-front-straight-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/lace-front-straight-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/lace-front-straight-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/lace-front-straight-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/lace-front-straight-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/lace-front-straight-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/lace-front-straight-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/lace-front-straight-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/lace-front-straight-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/colored-bob-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/colored-bob-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/colored-bob-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/colored-bob-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/colored-bob-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/colored-bob-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/colored-bob-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/colored-bob-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/colored-bob-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/colored-bob-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/colored-bob-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/colored-bob-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/colored-bob-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/colored-bob-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/colored-bob-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/pixie-mc-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/pixie-mc-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/pixie-mc-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/pixie-mc-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/pixie-mc-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/pixie-mc-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/pixie-mc-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/pixie-mc-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/pixie-mc-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/pixie-mc-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/pixie-mc-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/pixie-mc-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/pixie-mc-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/pixie-mc-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/pixie-mc-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/pixie-13x4-lace-front-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/pixie-13x4-lace-front-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/pixie-13x4-lace-front-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/pixie-13x4-lace-front-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/pixie-13x4-lace-front-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/pixie-13x4-lace-front-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/pixie-13x4-lace-front-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/pixie-13x4-lace-front-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/pixie-13x4-lace-front-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/pixie-13x4-lace-front-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/pixie-13x4-lace-front-wig.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/pixie-13x4-lace-front-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/pixie-13x4-lace-front-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/pixie-13x4-lace-front-wig.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/pixie-13x4-lace-front-wig.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/bundles-straight.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/bundles-straight.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/bundles-straight.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/bundles-straight.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/bundles-straight.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/bundles-straight.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/bundles-straight.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/bundles-straight.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/bundles-straight.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/bundles-straight.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/bundles-straight.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/bundles-straight.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/bundles-straight.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/bundles-straight.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/bundles-straight.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/bundles-body-wave.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/bundles-body-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/bundles-body-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/bundles-body-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/bundles-body-wave.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/bundles-body-wave.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/bundles-body-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/bundles-body-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/bundles-body-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/bundles-body-wave.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/bundles-body-wave.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/bundles-body-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/bundles-body-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/bundles-body-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/bundles-body-wave.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/bundles-deep-wave.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/bundles-deep-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/bundles-deep-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/bundles-deep-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/bundles-deep-wave.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/bundles-deep-wave.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/bundles-deep-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/bundles-deep-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/bundles-deep-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/bundles-deep-wave.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/bundles-deep-wave.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/bundles-deep-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/bundles-deep-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/bundles-deep-wave.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/bundles-deep-wave.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/bundles-curly.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/bundles-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/bundles-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/bundles-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/bundles-curly.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/bundles-curly.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/bundles-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/bundles-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/bundles-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/bundles-curly.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/bundles-curly.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/bundles-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/bundles-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/bundles-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/bundles-curly.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/bundles-kinky-curly.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/bundles-kinky-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/bundles-kinky-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/bundles-kinky-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/bundles-kinky-curly.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/bundles-kinky-curly.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/bundles-kinky-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/bundles-kinky-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/bundles-kinky-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/bundles-kinky-curly.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/bundles-kinky-curly.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/bundles-kinky-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/bundles-kinky-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/bundles-kinky-curly.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/bundles-kinky-curly.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/closure-5x5-lace.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/closure-5x5-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/closure-5x5-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/closure-5x5-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/closure-5x5-lace.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/closure-5x5-lace.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/closure-5x5-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/closure-5x5-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/closure-5x5-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/closure-5x5-lace.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/closure-5x5-lace.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/closure-5x5-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/closure-5x5-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/closure-5x5-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/closure-5x5-lace.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/frontal-13x4-lace.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/frontal-13x4-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/frontal-13x4-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/frontal-13x4-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/frontal-13x4-lace.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/frontal-13x4-lace.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/frontal-13x4-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/frontal-13x4-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/frontal-13x4-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/frontal-13x4-lace.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/frontal-13x4-lace.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/frontal-13x4-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/frontal-13x4-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/frontal-13x4-lace.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/frontal-13x4-lace.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/edge-control.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/edge-control.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/edge-control.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/edge-control.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/edge-control.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/edge-control.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/edge-control.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/edge-control.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/edge-control.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/edge-control.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/edge-control.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/edge-control.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/edge-control.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/edge-control.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/edge-control.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/hair-growth-oil.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/hair-growth-oil.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/hair-growth-oil.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/hair-growth-oil.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/hair-growth-oil.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/hair-growth-oil.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/hair-growth-oil.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/hair-growth-oil.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/hair-growth-oil.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/hair-growth-oil.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/hair-growth-oil.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/hair-growth-oil.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/hair-growth-oil.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/hair-growth-oil.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/hair-growth-oil.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/p/moisture-shampoo.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/moisture-shampoo.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/moisture-shampoo.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/moisture-shampoo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/moisture-shampoo.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/fr/p/moisture-shampoo.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/moisture-shampoo.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/moisture-shampoo.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/moisture-shampoo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/moisture-shampoo.html"/>
+  </url>
+  <url>
+    <loc>https://maisondorcin.com/ht/p/moisture-shampoo.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maisondorcin.com/p/moisture-shampoo.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maisondorcin.com/fr/p/moisture-shampoo.html"/>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://maisondorcin.com/ht/p/moisture-shampoo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maisondorcin.com/p/moisture-shampoo.html"/>
+  </url>
 </urlset>

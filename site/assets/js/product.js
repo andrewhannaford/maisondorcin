@@ -15,7 +15,7 @@
 
   function notFound(host) {
     unbindAll(); view = null;
-    host.innerHTML = '<div class="empty" style="margin:40px 0"><h1 class="h-md" style="margin-bottom:10px">' + MD.th("pdp.nf_title") + '</h1><p class="note">' + MD.th("pdp.nf_text") + '</p><a class="btn btn--dark" href="shop.html">' + MD.th("nav.shop_all") + '</a></div>';
+    host.innerHTML = '<div class="empty" style="margin:40px 0"><h1 class="h-md" style="margin-bottom:10px">' + MD.th("pdp.nf_title") + '</h1><p class="note">' + MD.th("pdp.nf_text") + '</p><a class="btn btn--dark" href="' + MD.url("shop") + '">' + MD.th("nav.shop_all") + '</a></div>';
     document.title = MD.t("pdp.nf_doc"); noindex();
     $("#crumb").textContent = MD.t("pdp.nf_crumb");
   }
@@ -34,8 +34,12 @@
     }).join("") + "</div></details>";
   }
 
+  /* product id: /p/<id>.html (and /fr/p/, /ht/p/); the legacy product.html?id=<id> address is forwarded to it */
+  function pageId() { return MD.pageId || new URLSearchParams(location.search).get("id"); }
+
   function render(p, host, keep) {
     unbindAll();
+    var oldImg = host.querySelector(".gallery__main .is-on img");   /* the photo tools/build.py wrote into the page: kept as is so hydrating does not flash */
     var nm = MD.pf(p, "name");
     document.title = nm + " | Maison Dorcin";
     var md = document.querySelector('meta[name="description"]'); if (md) md.content = MD.pf(p, "description");
@@ -73,9 +77,10 @@
       '<details><summary>' + MD.th("pdp.shipping") + '</summary><div class="acc__b"><p>' + MD.th("pdp.shipping_text") + '</p></div></details>' +
       reviewsHTML(p) + "</div></div></div>";
 
+    if (oldImg) { var newImg = host.querySelector(".gallery__main .is-on img"); if (newImg && newImg.getAttribute("src") === oldImg.getAttribute("src")) newImg.replaceWith(oldImg); }
     var priceEl = $("#price"), qty = $("#qty"), add = $("#add"), ask = $("#ask"), st = $("#sticky"), stBtn = $("#sticky-btn");
     var fromHTML = function (unit) { return (ranged && !touched ? "<small>" + MD.th("card.from") + "</small>" : "") + MD.money(unit); };
-    var askLink = function () { return MD.waLink(MD.currentLoc(), MD.noEmptyOpts(MD.t("wa.ask", { name: nm, opts: MD.optText(p, sel) }))); };
+    var askLink = function () { return MD.waLink(MD.currentLoc(), MD.noEmptyOpts(MD.t("wa.ask", { name: nm, opts: MD.optText(p, sel) })) + "\n" + MD.productUrl(p)); };
     /* choosing a colour / texture that carries its own photo switches the main image (and the thumbnail highlight) */
     var loadImg = function (ix) {   /* give the photo (main + thumbnail) its src; the browser fetches it now */
       Array.prototype.forEach.call(host.querySelectorAll('[data-v="' + ix + '"] img[data-src],[data-t="' + ix + '"] img[data-src]'), function (im) { im.src = im.getAttribute("data-src"); im.removeAttribute("data-src"); });
@@ -146,10 +151,15 @@
   }
 
   function run() {
-    var host = $("#pdp"), id = new URLSearchParams(location.search).get("id");
+    var host = $("#pdp"), id = pageId();
     MD.load().then(function () {
       var p = id ? MD.byId[id] : null;   /* byId has no prototype, so ?id=constructor / __proto__ is simply "not found" */
       if (!p) return notFound(host);
+      if (MD.page === "product") {   /* legacy product.html?id=x[&lang=y]: forward to /<lang>/p/x.html, other parameters kept */
+        var u = new URLSearchParams(location.search); u.delete("id"); u.delete("lang");
+        location.replace(MD.url("p/" + p.id, u.toString(), MD.lang) + location.hash);
+        return;
+      }
       render(p, host);
     }).catch(function (e) { console.warn(e); loadError(host); });
   }
@@ -158,7 +168,7 @@
     document.addEventListener("md:lang", function () {
       var host = $("#pdp");
       if (view) render(view.p, host, { sel: view.sel, touched: view.touched, qty: view.qty });
-      else if (MD.byId) { var p = MD.byId[new URLSearchParams(location.search).get("id")]; if (!p) notFound(host); }
+      else if (MD.byId) { var p = MD.byId[pageId()]; if (!p) notFound(host); }
     });
   });
 })();
